@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PVE 一键部署 · 继承者 HeirAgent</title>
+<meta name="description" content="继承者 HeirAgent：岗位能力传承智能体。五层架构、岗位模型、交接手册、验收包与部署方案。">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
+  --line:#e3e6e9; --accent:#0f766e; --accent-soft:#e6f2f0;
+  --code-bg:#f4f6f7; --warn:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14171a; --bg-soft:#1b1f23; --ink:#e7eaec; --ink-2:#9aa4ad;
+         --line:#2a3036; --accent:#5eead4; --accent-soft:#12302c; --code-bg:#1e2429; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
+aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+  padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
+.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
+.group{margin:22px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+nav a:hover{background:var(--bg-soft);text-decoration:none}
+nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+main{flex:1;min-width:0;padding:44px 52px 96px}
+h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:30px 0 8px}
+h4{font-size:15px;margin:22px 0 6px;color:var(--ink-2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:4px 0}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
+  background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
+blockquote p{margin:4px 0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+  padding:14px 16px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;font-size:13px;line-height:1.7}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;
+  display:block;overflow-x:auto;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft);font-weight:600;font-size:13px}
+td{white-space:normal}
+td:first-child{min-width:110px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 30px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
+.card b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em}
+.card span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.card em{display:block;margin-top:2px;font-size:12px;color:var(--ink-2);font-style:normal}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;
+  padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;
+  padding:10px 14px;margin:18px 0;font-size:14px;background:var(--bg-soft)}
+@media (max-width:820px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;border-right:0;
+    border-bottom:1px solid var(--line);padding:16px}
+  nav{display:flex;flex-wrap:wrap;gap:4px}
+  nav a{padding:4px 8px;font-size:13px}
+  .group{display:none}
+  main{padding:26px 18px 60px}
+  h1{font-size:24px}
+  table{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
+  <div class="group">起步</div><nav><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></nav>
+<div class="group">运行</div><nav><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a></nav>
+<div class="group">传承</div><nav><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="acceptance.html">验收包</a></nav>
+<div class="group">岗位</div><nav><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></nav>
+<div class="group">演进</div><nav><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></nav>
+<div class="group">部署</div><nav><a href="deploy.html">部署指南</a><a href="deploy-pve.html" class="on">PVE 一键部署</a></nav>
+</aside>
+<main>
+<h1>PVE 一键部署（容器侧）</h1>
+<p><code>deploy.sh</code> 在 <strong>PVE 宿主机</strong> 上跑一次，就把 HeirAgent 跑起来：建 LXC → 装 Docker → 取工程 → 起容器 → 自检。</p>
+<p>跟 <code>deploy/</code> 下那套的区别：</p>
+<table><thead><tr><th></th><th>适用</th><th>你需要做的</th></tr></thead><tbody><tr><td><code>deploy/scripts/init.sh</code></td><td>容器/虚拟机<strong>已经存在</strong>，Docker 也装好了</td><td>进容器、填 <code>.env</code>、<code>bash init.sh</code></td></tr><tr><td><code>deploy/pve/deploy.sh</code></td><td><strong>只有一台裸 PVE</strong>，什么都没有</td><td>在宿主机 root 下跑一行命令</td></tr></tbody></table>
+<h2>一条命令</h2>
+<pre><code class="language-bash"># 宿主机上（不是容器里）
+cd /root
+bash deploy.sh</code></pre>
+<p>想先看它会干什么：<code>bash deploy.sh --help</code></p>
+<h2>三种取代码的方式</h2>
+<p><strong>A. 从 GitHub 拉（推荐，后续更新最省事）</strong></p>
+<p>脚本会在容器里生成 SSH 密钥并打印公钥，你去仓库 <code>Settings → Deploy keys</code> 加一下（勾 <strong>Allow write access 不用勾</strong>，只读够克隆），回车继续。</p>
+<p>为什么不用你的个人 SSH key：容器是个独立机器，把个人密钥搬进去等于给了它你全部仓库的权限。Deploy Key 只对这一个仓库有效，泄了也只影响这一个。</p>
+<p><strong>B. 本地打包上传（断网/不想配密钥时用）</strong></p>
+<pre><code class="language-bash"># 你的电脑上
+git archive -o heir-agent.tar.gz HEAD        # 或直接压缩整个目录
+scp heir-agent.tar.gz root@&lt;PVE地址&gt;:/root/
+
+# PVE 宿主机
+bash deploy.sh --tar /root/heir-agent.tar.gz</code></pre>
+<p><strong>C. 宿主机上已有工程</strong></p>
+<pre><code class="language-bash">bash deploy.sh --dir /root/heir-agent</code></pre>
+<h2>它会创建什么</h2>
+<pre><code>LXC 容器 ID      200-299 里第一个空闲（或 PVE_CTID 指定）
+主机名           heir-agent
+系统             Debian 12（缺模板会自动 pveam download）
+规格             2 核 / 2G 内存 / 8G 磁盘 / vmbr0 DHCP
+特殊开关         features=nesting=1,keyctl=1  ← Docker 在 LXC 里能跑的关键
+容器内路径       /opt/heir-agent（完整工程）</code></pre>
+<p><code>nesting=1</code> 是必须的：不开启的话容器内 <code>dockerd</code> 起不来，报 <code>iptables: Permission denied</code> 或 <code>/dev/kmsg</code> 打不开。<code>keyctl=1</code> 是给部分镜像的密钥环调用留的口子。</p>
+<h2>参数</h2>
+<p>全都可以用环境变量覆盖，不用改脚本：</p>
+<pre><code class="language-bash">PVE_CTID=210 PVE_CORES=4 PVE_MEMORY=4096 PVE_STORAGE=local-lvm \
+PVE_BRIDGE=vmbr1 GIT_URL=git@github.com:MedianiGray/heir-agent.git \
+bash deploy.sh</code></pre>
+<table><thead><tr><th>变量</th><th>默认</th><th>说明</th></tr></thead><tbody><tr><td><code>PVE_CTID</code></td><td>自动</td><td>容器 ID</td></tr><tr><td><code>PVE_HOSTNAME</code></td><td><code>heir-agent</code></td><td>容器主机名</td></tr><tr><td><code>PVE_NODE</code></td><td>当前 <code>hostname</code></td><td>集群多节点时指定</td></tr><tr><td><code>PVE_CORES</code> / <code>PVE_MEMORY</code> / <code>PVE_DISK</code></td><td>2 / 2048 / 8</td><td>资源</td></tr><tr><td><code>PVE_STORAGE</code></td><td>自动挑</td><td><code>pvesm status</code> 里第一个 active 的 rootdir 存储</td></tr><tr><td><code>PVE_BRIDGE</code></td><td><code>vmbr0</code></td><td>网络桥</td></tr><tr><td><code>GIT_URL</code></td><td>本项目 SSH 地址</td><td>换 fork 就改这里</td></tr><tr><td><code>SKIP_START=1</code></td><td>不启用</td><td>填好密钥前先别启动</td></tr><tr><td><code>ASSUME_KEY_ADDED=1</code></td><td>不启用</td><td>跳过「等回车」，适合脚本化</td></tr></tbody></table>
+<h2>跑完之后你必须做的一件事</h2>
+<p><strong>填模型密钥。</strong> <code>.env</code> 里的 <code>OPENAI_API_KEY</code> 还是占位符，此时容器起来了但 Agent 不会应答：</p>
+<pre><code class="language-bash">pct exec 210 -- nano /opt/heir-agent/deploy/.env
+#   OPENAI_API_KEY=sk-...真实密钥
+#   TELEGRAM_BOT_TOKEN=...（想从 Telegram 用就填）
+pct exec 210 -- bash -lc 'cd /opt/heir-agent/deploy &amp;&amp; docker compose restart'</code></pre>
+<p>网关令牌 <code>GATEWAY_TOKEN</code> 脚本已经随机生成好了，不用管。</p>
+<h2>怎么访问</h2>
+<p>网关按设计只绑 <code>127.0.0.1:3000</code>，<strong>不从 LAN 直接暴露</strong>。从你的电脑开隧道：</p>
+<pre><code class="language-bash">ssh -L 3000:127.0.0.1:3000 root@&lt;容器IP&gt;
+# 然后浏览器 http://127.0.0.1:3000</code></pre>
+<p>想长期用域名访问，在 PVE 上另起一个 Nginx/Caddy 反代到容器 IP:3000，别把端口改成 <code>0.0.0.0</code>——那等于把没设防的 Agent 网关扔到内网。</p>
+<h2>日常运维</h2>
+<pre><code class="language-bash"># 看日志
+pct exec 210 -- bash -lc 'cd /opt/heir-agent/deploy &amp;&amp; docker compose logs -f'
+
+# 更新代码（拉最新 + 重启，.env 和数据卷都保留）
+bash deploy.sh --id 210
+
+# 诊断
+pct exec 210 -- bash -lc 'cd /opt/heir-agent/deploy &amp;&amp; bash scripts/doctor.sh'
+
+# 备份工作区记忆
+pct exec 210 -- bash -lc 'cd /opt/heir-agent/deploy &amp;&amp; bash scripts/backup.sh'
+
+# 只停不删（保留现场）
+bash destroy.sh --id 210 --keep
+
+# 彻底删除
+bash destroy.sh --id 210</code></pre>
+<h2>出问题先看这张表</h2>
+<table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td>容器拿不到 IP</td><td><code>vmbr0</code> 没 DHCP / 网桥配错</td><td><code>pct exec 210 -- ip a</code>；宿主机查 <code>/etc/network/interfaces</code></td></tr><tr><td>容器内 DNS 解析不了</td><td>LXC 继承了宿主机的坏 resolv.conf</td><td>脚本已自动写入 223.5.5.5 兜底；仍不行就查宿主机 DNS</td></tr><tr><td><code>docker compose up</code> 报 iptables 权限</td><td><code>nesting</code> 没开</td><td><code>pct set 210 --features nesting=1</code> 后重启容器</td></tr><tr><td>克隆时报 <code>Connection refused</code></td><td>22 端口被封</td><td>脚本已把 GitHub 指到 <code>ssh.github.com:443</code>；确认容器能出网</td></tr><tr><td><code>pveam download</code> 卡住不动</td><td>走的是境外镜像站</td><td>手动下模板再 <code>pveam</code> 导入，或换国内镜像源</td></tr><tr><td>网关 200 但页面白屏</td><td>镜像未更新完</td><td><code>docker compose pull &amp;&amp; docker compose up -d --force-recreate</code></td></tr><tr><td><code>pct exec</code> 报 container not running</td><td>容器启动失败</td><td><code>pct status 210</code>；<code>journalctl -u pvecontainer@210</code> 看内核态报错</td></tr></tbody></table>
+<h2>为什么不直接给虚拟机</h2>
+<p>LXC 省内存（VM 起步就要 2G 给内核，LXC 那 2G 全给业务）、启动快、<code>pct push</code> 传文件方便。代价是内核共享，某些需要自定义内核模块的场景不能跑——OpenClaw 只是普通用户态程序 + Docker，LXC 够用。真要跑 GPU 直通或需要独立内核，那就得换 VM，这套脚本不适用。</p>
+<div class="pager"><a href="deploy.html">← 部署指南</a><a href="skills.html">技能库 →</a></div>
+<footer>
+  本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。
+  线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
+</footer>
+</main>
+</div>
+</body>
+</html>

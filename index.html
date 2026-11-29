@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>概览 · 继承者 HeirAgent</title>
+<meta name="description" content="继承者 HeirAgent：岗位能力传承智能体。五层架构、岗位模型、交接手册、验收包与部署方案。">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
+  --line:#e3e6e9; --accent:#0f766e; --accent-soft:#e6f2f0;
+  --code-bg:#f4f6f7; --warn:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14171a; --bg-soft:#1b1f23; --ink:#e7eaec; --ink-2:#9aa4ad;
+         --line:#2a3036; --accent:#5eead4; --accent-soft:#12302c; --code-bg:#1e2429; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
+aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+  padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
+.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
+.group{margin:22px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+nav a:hover{background:var(--bg-soft);text-decoration:none}
+nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+main{flex:1;min-width:0;padding:44px 52px 96px}
+h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:30px 0 8px}
+h4{font-size:15px;margin:22px 0 6px;color:var(--ink-2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:4px 0}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
+  background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
+blockquote p{margin:4px 0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+  padding:14px 16px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;font-size:13px;line-height:1.7}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;
+  display:block;overflow-x:auto;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft);font-weight:600;font-size:13px}
+td{white-space:normal}
+td:first-child{min-width:110px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 30px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
+.card b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em}
+.card span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.card em{display:block;margin-top:2px;font-size:12px;color:var(--ink-2);font-style:normal}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;
+  padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;
+  padding:10px 14px;margin:18px 0;font-size:14px;background:var(--bg-soft)}
+@media (max-width:820px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;border-right:0;
+    border-bottom:1px solid var(--line);padding:16px}
+  nav{display:flex;flex-wrap:wrap;gap:4px}
+  nav a{padding:4px 8px;font-size:13px}
+  .group{display:none}
+  main{padding:26px 18px 60px}
+  h1{font-size:24px}
+  table{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
+  <div class="group">起步</div><nav><a href="index.html" class="on">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></nav>
+<div class="group">运行</div><nav><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a></nav>
+<div class="group">传承</div><nav><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="acceptance.html">验收包</a></nav>
+<div class="group">岗位</div><nav><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></nav>
+<div class="group">演进</div><nav><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></nav>
+<div class="group">部署</div><nav><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a></nav>
+</aside>
+<main>
+<div class="hero"><div class="card"><b>架构</b><span>五层 · L1–L5</span><em>记忆/建模/执行/传承/进化</em></div><div class="card"><b>岗位</b><span>2 个</span><em>学习委员 · 宣传委员</em></div><div class="card"><b>技能</b><span>8 个</span><em>通知/纪要/跟进/汇总/核对/填报/文稿/视觉</em></div><div class="card"><b>当前卡点</b><span>待起服</span><em>模型密钥需本人填</em></div></div><h1>继承者 HeirAgent · 可落地的岗位能力传承智能体</h1>
+<p>让一个岗位的经验不随人走，让每一届都站在上一届的肩膀上。</p>
+<p>本项目是"传位者"蓝图的<strong>工程落地版</strong>：基于开源个人 Agent 框架 OpenClaw， 在你现有的 PVE 上用 Docker 部署，先跑通一个有记忆、能执行、可迭代的智能体， 再逐步演进为主管管理多专家的组织进化系统。</p>
+<h2>核心决策：先骨架，再部署，在使用中迭代</h2>
+<p>面对"先在 PVE 搭，还是先设计人格/记忆"的选择，这里不走极端：</p>
+<ul><li>纯设计会陷入纸上谈兵，没有真实反馈；</li><li>纯搭建会让 Agent"没有灵魂"，边界不清容易失控。</li><li><strong>所以先花一小时立最小人格骨架（本项目已完成），立刻在 PVE 跑起来，在真实使用中迭代。</strong></li></ul>
+<p>系统长什么样、每层建到哪了，看 <code>docs/蓝图-v2.md</code>；什么时候做哪一层，看 <code>落地路线图.md</code>。</p>
+<h2>目录结构</h2>
+<pre><code>heir-agent/
+├── README.md                 # 本文件：项目入口
+├── 落地路线图.md             # 6 个阶段的目标、交付与验收
+├── docs/蓝图-v2.md           # 五层架构 + 每层落地状态对照（先看这个再改代码）
+├── docs/交接手册-学委-v1.md  # L4 传承层：给下一届的交接手册（已脱敏，v1.1）
+├── docs/交接手册-母版.md     # 八节骨架 + 每节"必须写成什么样"+ 反例，新岗位照此写
+├── docs/验收包/              # 把手册验收变成可跑的题：样例表 + 参考答案 + 评分标准
+├── docs/模板复用记录.md      # 岗位模板第二次使用的体检：暴露 4 处缺陷并已回改
+├── docs/阶段3-多智能体.md    # 多智能体拓扑、真实配置片段、授权矩阵、冲突判定
+├── workspace/                # OpenClaw 工作区（Agent 的"家"，挂载进容器）
+│   ├── SOUL.md               # 人格、信念、红线
+│   ├── AGENTS.md             # 操作规则、自主权分级、任务闭环、多岗位/多智能体边界
+│   ├── ROUTING.md            # 单 Agent 多岗位切换：先判岗位再动手，语体不串
+│   ├── USER.md               # 服务对象与协作偏好
+│   ├── IDENTITY.md           # 身份卡
+│   ├── MEMORY.md             # 精选长期记忆（待真实填充）
+│   ├── HEARTBEAT.md          # 周期心跳检查清单
+│   ├── memory/               # 每日记忆日志（含 README 与模板）
+│   ├── roles/                # 岗位能力模型（2 个岗位：学习委员、宣传委员）
+│   │   ├── role-template.yaml        # 岗位 DSL 模板（新增岗位从这里抄）
+│   │   ├── 学委-role.yaml / -SOP.md / -任务卡.md   # 学委：定义 / 流程 / T1-T10
+│   │   ├── 宣传-role.yaml / -SOP.md / -任务卡.md   # 宣传：定义 / 流程 / T1-T6
+│   │   ├── 学委-资料/                # 历史资料 + 自动生成的索引
+│   │   └── 宣传-资料/                # 素材与渠道索引（骨架）
+│   └── skills/               # 8 个技能：通知/纪要/跟进/汇总/统计核对/佐证填报/文稿写作/视觉需求单
+└── deploy/
+    ├── docker-compose.yml    # 容器编排（PVE 上直接用）
+    ├── .env.example          # 环境变量模板（模型/渠道/网关）
+    ├── 部署指南.md           # 从零到验证的精细化步骤
+    ├── scripts/              # init 初始化 / backup 备份 / doctor 诊断
+    │                         # verify 结构自检 / import-materials 资料导入
+    │                         # check-handover 交接手册结构校验
+    ├── pve/                  # 宿主机一键部署：deploy.sh / destroy.sh
+    └── multi-agent/          # 阶段 3：agents.json5 配置片段 / setup.sh 工作区预置</code></pre>
+<h2>岗位怎么"接"进来</h2>
+<p>一个岗位落地要做三件事，缺一件就跑不起来：</p>
+<table><thead><tr><th>步骤</th><th>产物</th><th>命令</th></tr></thead><tbody><tr><td>1 定义岗位</td><td><code>roles/&lt;岗位&gt;-role.yaml</code></td><td>抄 <code>role-template.yaml</code></td></tr><tr><td>2 拆成任务</td><td><code>roles/&lt;岗位&gt;-任务卡.md</code></td><td>每个任务一张卡，写清触发/产出/验收</td></tr><tr><td>3 喂进资料</td><td><code>roles/&lt;岗位&gt;-资料/</code> + 索引</td><td><code>bash deploy/scripts/import-materials.sh &lt;资料目录&gt;</code></td></tr></tbody></table>
+<p>改完跑一遍结构自检，确认没漏格式：</p>
+<pre><code class="language-bash">bash deploy/scripts/verify.sh</code></pre>
+<h2>快速开始</h2>
+<pre><code class="language-bash"># 1. 把项目放到 PVE 上的运行实例
+# 2. 配置环境变量
+cd deploy &amp;&amp; cp .env.example .env   # 填入模型密钥、渠道 token、网关随机串
+# 3. 启动
+docker compose up -d
+# 4. 验证
+docker compose ps &amp;&amp; docker compose logs -f</code></pre>
+<p>详细步骤、检查点、备份与排错见 <code>deploy/部署指南.md</code>。</p>
+<h2>技术底座</h2>
+<ul><li><strong>运行框架</strong>：OpenClaw（MIT 协议、本地优先、Markdown 落盘、多渠道、支持心跳与多 Agent）</li><li><strong>部署</strong>：Docker Compose，工作区与数据卷分离，可备份、可迁移</li><li><strong>模型</strong>：初期 BYOK 接硅基流动等 OpenAI 兼容 API，后续可加本地模型</li><li><strong>记忆</strong>：工作记忆 + 每日日志 + 长期精选，每条可追溯、可更正、可删除</li></ul>
+<h2>安全底线</h2>
+<ul><li>密钥只在 <code>.env</code>，不进工作区、不进 git。</li><li>初始默认分级授权：资金、对外承诺、隐私、不可逆操作一律人工确认。</li><li>重要知识更新由人确认后入库，系统不擅自改变自己。</li></ul>
+<h2>下一步</h2>
+<p>阶段 0、1 已完成（骨架 + 部署链路）。当前推进<strong>阶段 2 单岗位落地</strong>：</p>
+<ol><li>把本学期的真实资料导进 <code>roles/学委-资料/</code>，跑一次索引；</li><li>挑 1-2 张任务卡（建议先从 T2 通知传达、T3 纪要开始，风险最低）真实用起来；</li><li>每次用完在对话里说一句"这条记下来"，让记忆开始积累；</li><li>期末按《落地路线图》阶段 2 的检查点复盘：Agent 实际分担了多少重复劳动。</li></ol><div class="note"><b>线上版本说明</b>：这里是仓库文档的阅读版。个人档案（USER.md）、岗位实况、验收包参考答案<b>不在线上</b>，只留在私有仓库与本地。</div>
+<div class="pager"><span></span><a href="blueprint.html">五层蓝图 →</a></div>
+<footer>
+  本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。
+  线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
+</footer>
+</main>
+</div>
+</body>
+</html>

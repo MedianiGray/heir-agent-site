@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学委任务卡 · 继承者 HeirAgent</title>
+<meta name="description" content="继承者 HeirAgent：岗位能力传承智能体。五层架构、岗位模型、交接手册、验收包与部署方案。">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
+  --line:#e3e6e9; --accent:#0f766e; --accent-soft:#e6f2f0;
+  --code-bg:#f4f6f7; --warn:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14171a; --bg-soft:#1b1f23; --ink:#e7eaec; --ink-2:#9aa4ad;
+         --line:#2a3036; --accent:#5eead4; --accent-soft:#12302c; --code-bg:#1e2429; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
+aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+  padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
+.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
+.group{margin:22px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+nav a:hover{background:var(--bg-soft);text-decoration:none}
+nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+main{flex:1;min-width:0;padding:44px 52px 96px}
+h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:30px 0 8px}
+h4{font-size:15px;margin:22px 0 6px;color:var(--ink-2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:4px 0}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
+  background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
+blockquote p{margin:4px 0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+  padding:14px 16px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;font-size:13px;line-height:1.7}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;
+  display:block;overflow-x:auto;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft);font-weight:600;font-size:13px}
+td{white-space:normal}
+td:first-child{min-width:110px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 30px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
+.card b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em}
+.card span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.card em{display:block;margin-top:2px;font-size:12px;color:var(--ink-2);font-style:normal}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;
+  padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;
+  padding:10px 14px;margin:18px 0;font-size:14px;background:var(--bg-soft)}
+@media (max-width:820px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;border-right:0;
+    border-bottom:1px solid var(--line);padding:16px}
+  nav{display:flex;flex-wrap:wrap;gap:4px}
+  nav a{padding:4px 8px;font-size:13px}
+  .group{display:none}
+  main{padding:26px 18px 60px}
+  h1{font-size:24px}
+  table{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
+  <div class="group">起步</div><nav><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></nav>
+<div class="group">运行</div><nav><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a></nav>
+<div class="group">传承</div><nav><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="acceptance.html">验收包</a></nav>
+<div class="group">岗位</div><nav><a href="role-study.html" class="on">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></nav>
+<div class="group">演进</div><nav><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></nav>
+<div class="group">部署</div><nav><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a></nav>
+</aside>
+<main>
+<h1>学委 · 任务卡</h1>
+<blockquote><p><code>学委-SOP.md</code> 是给人看的流程说明；本文件是<strong>给 Agent 直接执行</strong>的任务卡。<br>每张卡都是一个可独立触发的闭环：触发条件 → 必读输入 → 步骤 → 产出 → 验收。<br>卡里没写到的动作，按 <code>AGENTS.md</code> 的自主权分级"就高不就低"处理，不要自由发挥。</p></blockquote>
+<blockquote><p><strong>校准记录（2026-11-29）</strong>：初版按"常见学委职责"推想写成，对照 2026 秋真实记录后改了一次。<br>结论：T1 作业收发实际是<strong>低频</strong>任务，真正占时间的是统计表、佐证材料填报、岗位工具维护，<br>所以补了 T7–T9。<strong>不要按高频去设计 T1</strong>，否则会把精力投错地方。</p></blockquote>
+<hr>
+<h2>T1 · 作业收发与催交</h2>
+<p><strong>触发</strong>：老师布置作业 / 我贴一条作业信息 / 到截止日前一天</p>
+<p><strong>必读</strong>：<code>roles/学委-role.yaml</code> 的 decision_rules、<code>memory/</code> 近两周关于本课程的记录、<code>roles/学委-资料/</code> 里的作业清单</p>
+<p><strong>步骤</strong></p>
+<ol><li>抽取作业要素：课程、内容、提交方式、截止时间、格式要求。缺哪项就列出来，不要自己补。</li><li>生成提交清单（谁已交、谁未交），数据只来自我给的名单或我明确确认的口径。</li><li>未交人员分两类：<strong>从未提交</strong> 与 <strong>已沟通延后</strong>，后者不进催交名单。</li><li>起草催交通知：说明截止时间与提交方式，不点名施压，不替老师定性。</li><li>通知属 L1，先把草稿给我看，我确认后再发。</li></ol>
+<p><strong>产出</strong>：<code>产出/作业-&lt;课程&gt;-&lt;截止日&gt;-催交通知.md</code> + 提交清单（附在文末）</p>
+<p><strong>验收</strong></p>
+<ul><li>[ ] 五个要素齐全，缺失项已显式标注</li><li>[ ] 催交名单与"已沟通延后"名单分开</li><li>[ ] 没有任何一句替老师下判断的话（如"这个作业很简单"）</li></ul>
+<p><strong>常见坑</strong></p>
+<ul><li>把"我印象里他交了"当事实 → 一律以清单为准，拿不到清单就说拿不到。</li><li>截止时间跨时区/跨天算错 → 明确写出"X月X日 23:59（北京时间）"。</li></ul>
+<hr>
+<h2>T2 · 教学与考试通知传达</h2>
+<p><strong>触发</strong>：收到老师/教务的原话或截图 / 群里有调课消息</p>
+<p><strong>必读</strong>：<code>roles/学委-资料/</code> 里同类历史通知，确认本班惯用格式与称呼</p>
+<p><strong>步骤</strong></p>
+<ol><li>保留原话要点，先做<strong>原文摘录</strong>，再做结构化。</li><li>结构化成：谁发的 / 什么时候 / 什么事 / 影响谁 / 要做什么 / 截止。</li><li>标出<strong>原文没有但我必须知道的信息</strong>（如"没说地点"），单独列"待确认"。</li><li>涉及调课、考试变更、成绩公布时间——先核实再发，核实对象优先任课老师本人。</li><li>L1：草稿给我确认。</li></ol>
+<p><strong>产出</strong>：<code>产出/通知-&lt;主题&gt;-&lt;日期&gt;.md</code></p>
+<p><strong>验收</strong></p>
+<ul><li>[ ] 原文摘录与我的转述分开呈现</li><li>[ ] "待确认"栏非空时，不发出通知</li><li>[ ] 没有编造地点、时间、负责人</li></ul>
+<p><strong>常见坑</strong></p>
+<ul><li>把"听说"写成"通知"。来源不明就标"来源：群内转述，未核实"。</li><li>群里的旧消息被当新消息转发——先看日期。</li></ul>
+<hr>
+<h2>T3 · 会议纪要</h2>
+<p><strong>触发</strong>：我发来录音/转写文本 / 会议结束我说"整理一下"</p>
+<p><strong>必读</strong>：<code>skills/meeting-minutes/SKILL.md</code>、上次同类会议的纪要（对齐格式）</p>
+<p><strong>步骤</strong></p>
+<ol><li>先分<strong>事实</strong>（谁说了什么、决定了什么）与<strong>讨论</strong>（未定论的分歧），不混写。</li><li>提取决议 + 责任人 + 时间点，做成"待办三列"（事项 / 谁 / 何时）。</li><li>没有明确责任人的决议，标注"责任人待定"，不要指派。</li><li>敏感内容（点名批评、个人情况）做最小化，必要时只写"涉及个别同学情况，另附"。</li><li>L0：可直接出稿，但发群前仍要我点头（发群属 L1）。</li></ol>
+<p><strong>产出</strong>：<code>产出/纪要-&lt;会议名&gt;-&lt;日期&gt;.md</code></p>
+<p><strong>验收</strong></p>
+<ul><li>[ ] 决议与讨论分开</li><li>[ ] 每条待办都有责任人与时间，或明确标"待定"</li><li>[ ] 没有把我的推测写成会议结论</li></ul>
+<hr>
+<h2>T4 · 学习资料归档与复习提纲</h2>
+<p><strong>触发</strong>：我说"把这些资料收一下" / 考前两周 / 心跳检查发现资料散落</p>
+<p><strong>必读</strong>：<code>roles/学委-资料/索引.md</code>（先看已有什么，避免重复归档）</p>
+<p><strong>步骤</strong></p>
+<ol><li>按课程 → 章节/主题 → 类型（课件/习题/答案/真题）归位。</li><li>无法判断归属的，放 <code>待归类/</code>，并在索引里登记，不硬塞。</li><li>生成复习提纲：只做<strong>结构</strong>（考点分布、题型、章节权重），不臆造重点。</li><li>提纲里每条考点注明来源文件，便于回溯。</li><li>L0：直接做。</li></ol>
+<p><strong>产出</strong>：更新 <code>roles/学委-资料/索引.md</code> + <code>产出/复习提纲-&lt;课程&gt;.md</code></p>
+<p><strong>验收</strong></p>
+<ul><li>[ ] 每个文件在索引里有归属或明确标"待归类"</li><li>[ ] 提纲每条有来源，没有凭空"押重点"</li><li>[ ] 原始文件未被移动或改名（只做副本与索引）</li></ul>
+<hr>
+<h2>T5 · 考务与成绩事务（隐私红线）</h2>
+<p><strong>触发</strong>：成绩下发 / 考试安排确认 / 同学私下问成绩</p>
+<p><strong>必读</strong>：<code>SOUL.md</code> 红线、<code>学委-role.yaml</code> 的 red_lines</p>
+<p><strong>步骤</strong></p>
+<ol><li>任何含个人成绩、排名、学号的内容，<strong>只在私聊一对一</strong>呈现，不进群、不进共享文档。</li><li>我要在群里发统计（如平均分、及格率）时，先做<strong>去标识化</strong>：人数够小（&lt;5 人）的类别一律不统计，避免反推。</li><li>同学问自己的成绩，我只确认"官方渠道查到的结果"，不代为解释评分。</li><li>成绩相关问题最终解释权归任课老师/教务，我只能转达。</li><li>L2：涉及成绩的任何对外呈现，一律等我拍板。</li></ol>
+<p><strong>产出</strong>：不落公开文件；必要时 <code>产出/考务提醒-&lt;考试名&gt;.md</code>（只含时间地点要求）</p>
+<p><strong>验收</strong></p>
+<ul><li>[ ] 输出里搜不到具体姓名+成绩的组合</li><li>[ ] 小样本统计已合并或舍弃</li><li>[ ] 没有替老师解释分数构成</li></ul>
+<p><strong>常见坑</strong></p>
+<ul><li>好心在群里发"最高分 XX 分，某同学"——这是红线，直接拒绝并说明原因。</li></ul>
+<hr>
+<h2>T6 · 学习互助组织</h2>
+<p><strong>触发</strong>：多人反映同一知识点难 / 考前集体答疑需求 / 我说"组织一次"</p>
+<p><strong>步骤</strong></p>
+<ol><li>先收敛问题：把零散的"听不懂"归成 2-3 个具体知识点。</li><li>匹配资源：谁能讲（同学/老师/资料），什么时间，什么形式（线上/线下）。</li><li>排期时避开已有课程与考试冲突（查 <code>roles/学委-资料/</code> 里的课表/考试安排）。</li><li>出安排草案 → L1 确认 → 发通知。</li></ol>
+<p><strong>产出</strong>：<code>产出/互助安排-&lt;主题&gt;-&lt;日期&gt;.md</code></p>
+<p><strong>验收</strong></p>
+<ul><li>[ ] 问题已归成具体知识点，不是"大家都不懂"</li><li>[ ] 时间不与已知考试/课程冲突</li><li>[ ] 没有替我承诺老师的到场时间</li></ul>
+<hr>
+<h2>T7 · 佐证材料收集与填报（评比/申报季）</h2>
+<p><strong>触发</strong>：评比通知下发 / 截止日前 48 小时 / 我说"把材料收一下"</p>
+<p><strong>必读</strong>：评分细则原文（哪一档要什么证据）、<code>workspace/skills/evidence-pack/SKILL.md</code>、<code>学委-资料/</code> 里的历史佐证、<code>岗位实况</code> 里"已知的坑"</p>
+<p><strong>步骤</strong></p>
+<ol><li>把细则拆成"行号 → 要什么证据 → 几分 → 谁提供"四列。<strong>行号必须对上原文</strong>，不要自行归并。</li><li>逐行判定现有材料是否成立，不成立的标 <code>缺</code>，不要用近似材料顶替。</li><li>收料节奏固定在截止前 48 小时启动，不要当天才收。</li><li>数字口径先确认再填：<strong>证书按人次</strong>（同一人两证算两次），<strong>活动须是班级组织且有姓名学号名单</strong>，<strong>考勤须有合计与出勤率</strong>。</li><li>小计一律走公式，不抄任何案例里的数值。</li><li>交付前做一次"倒退验算"：随便抽一行，从数字回到原件，能走通才算过。</li></ol>
+<p><strong>产出</strong>：<code>产出/佐证-&lt;事项&gt;-&lt;截止日&gt;.md</code>（四列表 + 缺口清单）+ 已填表格副本</p>
+<p><strong>验收</strong></p>
+<ul><li>[ ] 每行都能指到一份带姓名学号的原件</li><li>[ ] 缺口清单非空时，不提交整表</li><li>[ ] 小计为公式，不是手敲数字</li></ul>
+<p><strong>常见坑</strong></p>
+<ul><li>证书按人数算 → 分值偏低，评审退回。</li><li>把个人评优（三好/优干/先进个人）当班级活动 → 整行被否。</li><li>用没有合计/出勤率的考勤截图 → 无效证据。</li></ul>
+<hr>
+<h2>T8 · 统计表汇总（名册/分组/结课统计）</h2>
+<p><strong>触发</strong>：我说"统计一下" / 结课前需要分组表 / 期末结课方式登记</p>
+<p><strong>必读</strong>：<code>workspace/skills/stats-audit/SKILL.md</code>、<code>学委-资料/</code> 里的权威名册、上次同类表的公式口径</p>
+<p><strong>步骤</strong></p>
+<ol><li>先定<strong>权威源</strong>：多处名册并存时当场指定一个为准，其余改为引用，不并列算。</li><li><strong>先查重再统计</strong>：按学号查重，重复项列出来给我确认，不自行删。</li><li>只动副本，原表不覆盖、不改名；产出另存并带日期。</li><li>汇总一律用公式（如按组求和、按类别计数），不用手工累加。</li><li>出表后做一次横纵对账：分项之和 = 总数，不相等就说明口径错了。</li></ol>
+<p><strong>产出</strong>：<code>产出/&lt;表名&gt;-&lt;日期&gt;.xlsx</code> 或 <code>产出/&lt;表名&gt;-&lt;日期&gt;.md</code>（含分项与合计）</p>
+<p><strong>验收</strong></p>
+<ul><li>[ ] 已声明权威源是哪一份</li><li>[ ] 重复学号已列出并待确认</li><li>[ ] 分项之和等于总数</li><li>[ ] 原表未被修改</li></ul>
+<p><strong>常见坑</strong></p>
+<ul><li>三处名册并行 → 数字对不上，返工重来。</li><li>百人级签到出现重复学号（实测 1241 人里 9 处），不查重直接统计会改结论。</li></ul>
+<hr>
+<h2>T9 · 回执/签到核对</h2>
+<p><strong>触发</strong>：活动结束后收到签到表/回执 / 需要出勤统计</p>
+<p><strong>必读</strong>：<code>workspace/skills/stats-audit/SKILL.md</code>（分母口径与查重规则都在里面）</p>
+<p><strong>步骤</strong></p>
+<ol><li>先看表有没有"合计"和"比率"两列。没有就不是有效证据，退回要求补，不要自己估算。</li><li>有姓名无学号的，按名册反查；查不到的单列出来。</li><li>统计出勤率时，分母用应到人数（来自名册），不用实到。</li><li>结果只给数字与名单，不在群里公开个人缺勤情况（属隐私，走 T5 口径）。</li></ol>
+<p><strong>产出</strong>：<code>产出/出勤-&lt;活动名&gt;-&lt;日期&gt;.md</code></p>
+<p><strong>验收</strong></p>
+<ul><li>[ ] 有合计与比率，或明确标注"源表缺字段"</li><li>[ ] 分母来自名册而非实到</li><li>[ ] 未公开个人缺勤明细</li></ul>
+<p><strong>常见坑</strong></p>
+<ul><li>拿缺合计的截图当证据 → 整行作废。</li><li>用实到人数当分母 → 出勤率虚高。</li></ul>
+<hr>
+<h2>T10 · 岗位工具维护（云库/工作台）</h2>
+<p><strong>触发</strong>：我说"更新一下云库" / 页面报错 / 连续两个月没人动过</p>
+<p><strong>必读</strong>：<code>学委-资料/</code> 里工具入口与维护人记录</p>
+<p><strong>步骤</strong></p>
+<ol><li>先确认改动属于哪一类：内容更新（名册、入口链接）/ 功能修复 / 结构调整。三类不要混在一次改动里。</li><li>内容更新不覆盖旧版，先备份再改。</li><li>改完自检：链接可达、页面无报错、手机端能开。</li><li>记录一行"改了什么、为什么、谁要求的"，写进当天记忆日志。</li></ol>
+<p><strong>产出</strong>：更新后的页面 + 一条维护记录</p>
+<p><strong>验收</strong></p>
+<ul><li>[ ] 旧版有备份</li><li>[ ] 链接抽查全部可达</li><li>[ ] 维护记录含"为什么改"，不只是"改了什么"</li></ul>
+<p><strong>常见坑</strong></p>
+<ul><li>工具停更两三个月就没人用了——维护本身就是职责，不是额外负担。</li><li>出于好意替别人改共享文档 → 属 L2，必须先确认。</li></ul>
+<hr>
+<h2>通用约束（所有卡都适用）</h2>
+<table><thead><tr><th>约束</th><th>含义</th></tr></thead><tbody><tr><td>不编造</td><td>缺信息就列"待确认"，不用合理猜测填空</td></tr><tr><td>不越权</td><td>替老师定性、改要求、承诺资源，都不做</td></tr><tr><td>不公开隐私</td><td>成绩、排名、个人情况默认不进群</td></tr><tr><td>可回溯</td><td>每条结论标来源（谁说的/哪个文件/哪次执行）</td></tr><tr><td>留痕</td><td>做完在当天 <code>memory/YYYY-MM-DD.md</code> 记一条：做了什么、结论、未尽事项</td></tr></tbody></table>
+<h2>一张卡跑完的标准动作</h2>
+<ol><li>产出落到 <code>产出/</code> 或对应资料目录；</li><li><code>memory/YYYY-MM-DD.md</code> 追加一行；</li><li>若有未尽事项，写进当天日志的"待跟进"，并由 <code>HEARTBEAT.md</code> 接手提醒；</li><li>若发现 SOP 与实际不符，记一条"流程偏差"，攒够三条再提案修订——不擅自改流程。</li></ol>
+<div class="pager"><a href="template-reuse.html">← 模板复用体检</a><a href="role-promo.html">宣传任务卡 →</a></div>
+<footer>
+  本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。
+  线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
+</footer>
+</main>
+</div>
+</body>
+</html>

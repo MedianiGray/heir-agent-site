@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多智能体 · 继承者 HeirAgent</title>
+<meta name="description" content="继承者 HeirAgent：岗位能力传承智能体。五层架构、岗位模型、交接手册、验收包与部署方案。">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
+  --line:#e3e6e9; --accent:#0f766e; --accent-soft:#e6f2f0;
+  --code-bg:#f4f6f7; --warn:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14171a; --bg-soft:#1b1f23; --ink:#e7eaec; --ink-2:#9aa4ad;
+         --line:#2a3036; --accent:#5eead4; --accent-soft:#12302c; --code-bg:#1e2429; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
+aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+  padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
+.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
+.group{margin:22px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+nav a:hover{background:var(--bg-soft);text-decoration:none}
+nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+main{flex:1;min-width:0;padding:44px 52px 96px}
+h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:30px 0 8px}
+h4{font-size:15px;margin:22px 0 6px;color:var(--ink-2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:4px 0}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
+  background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
+blockquote p{margin:4px 0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+  padding:14px 16px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;font-size:13px;line-height:1.7}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;
+  display:block;overflow-x:auto;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft);font-weight:600;font-size:13px}
+td{white-space:normal}
+td:first-child{min-width:110px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 30px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
+.card b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em}
+.card span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.card em{display:block;margin-top:2px;font-size:12px;color:var(--ink-2);font-style:normal}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;
+  padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;
+  padding:10px 14px;margin:18px 0;font-size:14px;background:var(--bg-soft)}
+@media (max-width:820px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;border-right:0;
+    border-bottom:1px solid var(--line);padding:16px}
+  nav{display:flex;flex-wrap:wrap;gap:4px}
+  nav a{padding:4px 8px;font-size:13px}
+  .group{display:none}
+  main{padding:26px 18px 60px}
+  h1{font-size:24px}
+  table{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
+  <div class="group">起步</div><nav><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></nav>
+<div class="group">运行</div><nav><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a></nav>
+<div class="group">传承</div><nav><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="acceptance.html">验收包</a></nav>
+<div class="group">岗位</div><nav><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></nav>
+<div class="group">演进</div><nav><a href="multiagent.html" class="on">多智能体</a><a href="template-reuse.html">模板复用体检</a></nav>
+<div class="group">部署</div><nav><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a></nav>
+</aside>
+<main>
+<h1>阶段 3 · 多智能体</h1>
+<blockquote><p>本轮先把事实核实了：OpenClaw <strong>原生支持多 Agent</strong>，不是我们自己拼。<br>官方文档 <code>Multi-agent routing</code>（Status: active）写明：一个 Gateway 进程内可跑多个隔离 agent，<br>每个有自己的 workspace、<code>agentDir</code>、session 库；入站消息通过 <code>bindings</code> 路由，<strong>最具体的匹配优先</strong>。<br>所以我们不缺能力，缺的是"分工与授权说清楚"。</p></blockquote>
+<h2>两条路径，顺序不能反</h2>
+<table><thead><tr><th></th><th>A · 单 Agent 多岗位</th><th>B · 多 Agent 实例</th></tr></thead><tbody><tr><td>形态</td><td>一个 agent，按 <code>ROUTING.md</code> 切岗位口径</td><td>一个 Gateway 内 3 个 agent，各自 workspace</td></tr><tr><td>依赖</td><td>无（今天就能用）</td><td>需容器起来 + 3 套账号/绑定</td></tr><tr><td>成本</td><td>0</td><td>每个 agent 独立 session、独立记忆、独立技能白名单</td></tr><tr><td>风险</td><td>口径串味（写通知时混进宣传语体）</td><td>记忆不共享（组织记忆会分叉）</td></tr><tr><td>适合</td><td>一个人身兼多岗（当前处境）</td><td>多人/多岗并行、要权限隔离</td></tr></tbody></table>
+<p><strong>顺序：先 A 后 B。</strong> 理由不是"稳一点"，而是 B 的成本里有一项 A 能提前付掉：<strong>分工边界与冲突判定</strong>。 这两样在 A 形态下用一次真实任务就能试出来，写错了改一行字；在 B 形态下写错，要重建 workspace 和记忆。</p>
+<h2>B 的拓扑（照官方字段写，可直接粘）</h2>
+<pre><code>                    ┌─────────────────────────┐
+   用户（一个人）──→ │ heir · 继承者本体        │  默认入口、总协调、汇总
+                    │ workspace: workspace    │  记忆主库在这里
+                    └───────┬─────────┬───────┘
+              subagents 派活│         │
+                    ┌───────▼──┐  ┌───▼───────┐
+                    │ study    │  │ promo     │  两个岗位专家
+                    │ 学委     │  │ 宣传      │  只做本职，不越权
+                    └───────┬──┘  └───┬───────┘
+                            └────共享只读──→ shared/roles（岗位定义、任务卡、手册）
+                                             ↑ 专家只读，不改
+
+   任何 L2 动作（对外发布、承诺、隐私数据）→ 回到 heir → 回到人</code></pre>
+<p>关键取舍：<strong>组织记忆（<code>MEMORY.md</code>）只留在 heir</strong>。专家各自有 session 记忆但不写组织记忆， 否则三个库会分叉，换届时不知道该信哪一份。专家做完活把"事实 + 依据"交回 heir，由 heir 统一记账。</p>
+<h2>配置片段（<code>~/.openclaw/openclaw.json</code>）</h2>
+<blockquote><p>字段来源：官方 <code>Multi-agent routing</code> 与 <code>Configuration — per-agent entries and multi-agent routing</code>。<br>未在本机验证过（容器还没起），但字段名与语义是照文档写的，不是自己想出来的。</p></blockquote>
+<pre><code class="language-json5">{
+  agents: {
+    ownership: "explicit",
+    defaults: {
+      // 未命中任何 bindings 的消息落到这里，不要让它随机挑一个 agent
+      systemAgent: { agentId: "heir" },
+      // 共享基线技能；各 agent 若显式写 skills 会整体替换而非合并
+      skills: ["notice-writer", "info-summary"],
+    },
+    entries: {
+      heir: {
+        workspace: "/opt/heir-agent/workspace",
+        subagents: { allowAgents: ["study", "promo"], delegationMode: "prefer" },
+      },
+      study: {
+        workspace: "/opt/heir-agent/workspace-study",
+        skills: ["stats-audit", "evidence-pack", "task-tracker", "notice-writer"],
+        subagents: { allowAgents: [] },   // 专家不再往下派，避免链条失控
+      },
+      promo: {
+        workspace: "/opt/heir-agent/workspace-promo",
+        skills: ["post-writer", "visual-brief", "notice-writer"],
+        subagents: { allowAgents: [] },
+      },
+    },
+  },
+  bindings: [
+    // 一个 bot 一个 agent —— 最稳的绑法，accountId 是文档明示的匹配字段
+    { agentId: "study", match: { channel: "telegram", accountId: "study" } },
+    { agentId: "promo", match: { channel: "telegram", accountId: "promo" } },
+    // 兜底：其余都归 heir
+    { agentId: "heir",  match: { channel: "telegram", accountId: "*" } },
+  ],
+  channels: {
+    telegram: {
+      accounts: {
+        study: { botToken: "&lt;学委 bot token&gt;" },
+        promo: { botToken: "&lt;宣传 bot token&gt;" },
+      },
+    },
+  },
+  tools: {
+    // 跨 agent 会话默认开着；这里收窄成只允许 heir 找专家，专家之间不可互访
+    agentToAgent: { enabled: true, allow: [["heir", "study"], ["heir", "promo"]] },
+  },
+}</code></pre>
+<p><strong>几条硬约束（来自文档，别踩）</strong></p>
+<ol><li><strong>绝不复用 <code>agentDir</code></strong>：会导致鉴权与会话状态互相污染。默认布局已自动分开，不用手配。</li><li><code>agents.entries.*.skills</code> 是<strong>替换</strong>不是叠加。所以专家必须把自己需要的技能列全，</li></ol>
+<p>漏了就真没有——这正是"可以弱但不能没有"要防的那种静默缺失。</p>
+<ol><li><code>delegationMode: "prefer"</code> 只是<strong>提示</strong>，不是调度器。别指望它自动分活，路由仍靠 bindings + heir 判断。</li><li>一个 bindings 若同时写 <code>peer</code> 与 <code>guildId</code>，是 AND 语义；同一层级多条命中时<strong>按配置顺序取第一条</strong>。</li><li>多 agent 且未设 owner 时，未命中的消息<strong>不会</strong>随便给某个 agent，会挂住——所以 <code>systemAgent</code> 兜底必须设。</li></ol>
+<h2>分工与授权矩阵</h2>
+<table><thead><tr><th>动作</th><th>heir</th><th>study</th><th>promo</th><th>等级</th></tr></thead><tbody><tr><td>检索资料、整理草稿</td><td>✅</td><td>✅</td><td>✅</td><td>L0</td></tr><tr><td>汇总统计、拉公式核对</td><td>汇总</td><td>✅ 主责</td><td>—</td><td>L0</td></tr><tr><td>填佐证/评比表</td><td>审</td><td>✅ 主责</td><td>—</td><td>L1（表须人确认）</td></tr><tr><td>写通知发班级群</td><td>可</td><td>✅ 主责</td><td>可</td><td>L1</td></tr><tr><td>写推文/新闻稿</td><td>定稿</td><td>—</td><td>✅ 主责</td><td>L1</td></tr><tr><td>以组织名义<strong>发布</strong></td><td>❌ 出方案</td><td>❌</td><td>❌</td><td><strong>L2 人拍板</strong></td></tr><tr><td>涉及成绩/隐私的对外呈现</td><td>❌</td><td>❌</td><td>❌</td><td><strong>L2</strong></td></tr><tr><td>改岗位定义、红线、授权</td><td>❌ 出提案</td><td>❌</td><td>❌</td><td><strong>L2</strong></td></tr><tr><td>转账/报名缴费/签承诺</td><td>❌</td><td>❌</td><td>❌</td><td><strong>L3 禁止代办</strong></td></tr></tbody></table>
+<p><strong>"✅ 主责"不等于可以自己发布</strong>：专家能产出到"可发"状态，最后一步永远在人。</p>
+<h2>冲突与越权（这是阶段 3 最容易出错的地方）</h2>
+<p><strong>同一件事命中两个岗位时</strong>，按顺序判，判不出就问：</p>
+<ol><li><strong>看交付对象</strong>：交给老师/教务 → study；交给公众/学院宣传口 → promo。</li><li><strong>看发起方是谁</strong>：辅导员让发的 → 归 study 口径起草，promo 只做视觉。</li><li><strong>看时间归属</strong>：评比季的稿件 → study；活动本身的宣传 → promo。</li><li><strong>仍不清</strong> → 不猜，回 heir，heir 问人。</li></ol>
+<p><strong>跨岗请求的处理</strong>：promo 被要求"顺手统计一下签到"→ 不要自己做，回 heir 转派 study。 理由不是死板，是<strong>口径必须单一</strong>：两个人两套算法，数字对不上比算错更难查。</p>
+<p><strong>越权拦截</strong>：任何 agent 想执行 L2 动作，一律停手，产出"方案 + 风险 + 建议"交 heir，由 heir 找人。 链路长不是理由——文档明确要求 L2 在<strong>任何层级</strong>都回到人工。</p>
+<h2>只在起服后能验证的四点</h2>
+<p>我不假装这些已经验过：</p>
+<ol><li><code>bindings</code> 的 <code>accountId</code> 匹配在本机实际是否按预期生效（尤其 <code>accountId: "*"</code> 兜底）。</li><li>三个 bot 是否都能独立收发（Telegram 侧要三个 token）。</li><li><code>agents.entries.*.skills</code> 替换语义的实际效果（专家是否真的只看到白名单里的技能）。</li><li>跨 agent 调用时，<code>MEMORY.md</code> 只写 heir 这条约定<strong>靠的是提示词自觉</strong>，不是代码强制——</li></ol>
+<p>这一点必须靠真实运行观察，必要时用 <code>tools.agentToAgent.allow</code> 进一步收窄。</p>
+<h2>升级触发条件（什么时候才真上 B）</h2>
+<p>三条同时满足再上，否则留在 A：</p>
+<ul><li>单岗位（学委）真实跑过 ≥4 周，任务卡 T1–T10 至少各命中一次；</li><li>出现"两件事同时来、必须并行"的实际场景 ≥2 次；</li><li>已经因为口径串味出过一次可复盘的小事故（说明 A 的天花板到了）。</li></ul>
+<p>现在的判断：<strong>A 都还没跑过，B 不该上。</strong> 配置先备好放这儿，等人和钱（密钥）到位。</p>
+<div class="pager"><a href="acceptance.html">← 验收包</a><a href="template-reuse.html">模板复用体检 →</a></div>
+<footer>
+  本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。
+  线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
+</footer>
+</main>
+</div>
+</body>
+</html>

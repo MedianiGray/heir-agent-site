@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学委交接手册 · 继承者 HeirAgent</title>
+<meta name="description" content="继承者 HeirAgent：岗位能力传承智能体。五层架构、岗位模型、交接手册、验收包与部署方案。">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
+  --line:#e3e6e9; --accent:#0f766e; --accent-soft:#e6f2f0;
+  --code-bg:#f4f6f7; --warn:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14171a; --bg-soft:#1b1f23; --ink:#e7eaec; --ink-2:#9aa4ad;
+         --line:#2a3036; --accent:#5eead4; --accent-soft:#12302c; --code-bg:#1e2429; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
+aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+  padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
+.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
+.group{margin:22px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+nav a:hover{background:var(--bg-soft);text-decoration:none}
+nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+main{flex:1;min-width:0;padding:44px 52px 96px}
+h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:30px 0 8px}
+h4{font-size:15px;margin:22px 0 6px;color:var(--ink-2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:4px 0}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
+  background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
+blockquote p{margin:4px 0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+  padding:14px 16px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;font-size:13px;line-height:1.7}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;
+  display:block;overflow-x:auto;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft);font-weight:600;font-size:13px}
+td{white-space:normal}
+td:first-child{min-width:110px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 30px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
+.card b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em}
+.card span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.card em{display:block;margin-top:2px;font-size:12px;color:var(--ink-2);font-style:normal}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;
+  padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;
+  padding:10px 14px;margin:18px 0;font-size:14px;background:var(--bg-soft)}
+@media (max-width:820px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;border-right:0;
+    border-bottom:1px solid var(--line);padding:16px}
+  nav{display:flex;flex-wrap:wrap;gap:4px}
+  nav a{padding:4px 8px;font-size:13px}
+  .group{display:none}
+  main{padding:26px 18px 60px}
+  h1{font-size:24px}
+  table{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
+  <div class="group">起步</div><nav><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></nav>
+<div class="group">运行</div><nav><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a></nav>
+<div class="group">传承</div><nav><a href="handover-template.html">交接手册母版</a><a href="handover-study.html" class="on">学委交接手册</a><a href="acceptance.html">验收包</a></nav>
+<div class="group">岗位</div><nav><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></nav>
+<div class="group">演进</div><nav><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></nav>
+<div class="group">部署</div><nav><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a></nav>
+</aside>
+<main>
+<h1>学习委员交接手册 v1</h1>
+<blockquote><p>这份手册解决一个问题：<strong>一个没干过学委的人，读完能独立接住前两周的任务。</strong><br>素材来自 2026 年秋季学期的真实执行记录（统计表、评比填报、通知、工具维护），<br>已脱敏：不留人名、不留成绩、不留联系方式。需要具体名单时找在任学委要，不写进手册。</p></blockquote>
+<h2>一、这个岗位真实在干什么</h2>
+<p>想象里的学委是"收发作业、催交"。实际占时间的不是这个。按真实记录，重心是三块：</p>
+<table><thead><tr><th>重心</th><th>占时间</th><th>产出形态</th></tr></thead><tbody><tr><td><strong>统计表与公式</strong></td><td>最多</td><td>45 人级别的名册合并、去重、自动汇总</td></tr><tr><td><strong>佐证材料与填报</strong></td><td>次多</td><td>评比/申报的"证书人次、活动名单、考勤率"三类数字</td></tr><tr><td><strong>岗位工具维护</strong></td><td>持续</td><td>班级云库、办公工作台这类基础设施</td></tr></tbody></table>
+<p>作业收发是<strong>低频</strong>的，别按高频去设计流程；真正的坑都在前两块。</p>
+<h2>二、一学年时间轴</h2>
+<table><thead><tr><th>时段</th><th>必做的事</th><th>硬截止</th></tr></thead><tbody><tr><td>开学前两周</td><td>名册核对（人数、学号、重复）、课表下发、群内通知渠道确认</td><td>第一节课前</td></tr><tr><td>每月</td><td>考勤/回执核对、班会记录表归档</td><td>当月月底</td></tr><tr><td>期中</td><td>教学检查座谈会发言材料、期中成绩相关事务（隐私）</td><td>座谈会当天</td></tr><tr><td>期末前四周</td><td>复习资料整理、分组类统计表（口语实践/结课方式）、考试安排确认</td><td>结课前一周</td></tr><tr><td>期末</td><td>成绩事务（一对一）、学风建设填报</td><td>教务截止</td></tr><tr><td>评比季</td><td>佐证材料收集、按 48 小时节奏推进</td><td>申报截止当日 12:00</td></tr></tbody></table>
+<p><strong>评比季的固定节奏</strong>（踩过点才定的，别改）：</p>
+<pre><code>截止前 48 小时  → 向各责任人收料
+周日 10:00      → 对数（谁交了什么、缺什么）
+周日 11:30      → 贴表（数字进正式表格）
+周日 12:00      → 交付</code></pre>
+<h2>三、五类必会任务</h2>
+<p>详细步骤见 <code>workspace/roles/学委-任务卡.md</code>，这里只给"做到什么算过关"：</p>
+<table><thead><tr><th>任务</th><th>过关标准（一句话）</th></tr></thead><tbody><tr><td>T2 通知传达</td><td>原文摘录与你的转述分开；"待确认"没清空前不发</td></tr><tr><td>T3 会议纪要</td><td>决议与讨论分开；每条待办有责任人或明写"待定"</td></tr><tr><td>T7 佐证材料</td><td>每个数字都能指到一份带姓名学号的原件</td></tr><tr><td>T8 统计表汇总</td><td>先查重、再算，且小计走公式不抄案例值</td></tr><tr><td>T9 回执/签到核对</td><td>有合计与比率，缺合计的截图不算证据</td></tr></tbody></table>
+<h2>四、隐性知识（只有干过才知道）</h2>
+<p>这十条是真实返工换来的，新人最容易在这里栽：</p>
+<ol><li><strong>证书按"人次"，不按"人数"</strong>。同一人两个证算两次。按人数算会把分值算低，评审退回。</li><li><strong>截图不是证据</strong>。考勤必须有"合计 + 出勤率"的原始表。没有这两个字段的截图，整行作废。</li><li><strong>个人评优不算"班级活动"</strong>。三好、优干、先进个人属于个人荣誉，填活动栏会被否。活动必须是班级组织、有姓名学号名单的。</li><li><strong>小计必须走公式</strong>。照抄案例里的数字（比如某个常见小计值）是高频错误，一改明细全错。</li><li><strong>先查重再统计</strong>。百人级签到表出现重复学号是常态（实测一次 1241 人里有 9 处），不查重会直接改结论。</li><li><strong>名册只有一个权威源</strong>。云库、分组表、结课统计三处并行时，必须当场指定一个为准，其余改为引用。</li><li><strong>口径先确认，再动手</strong>。跟老师在"程序/口径"上没谈拢就开始填，返工概率极高——这条曾长期悬着没解决。</li><li><strong>截止前 48 小时收料</strong>，不要当天收。当天收必然缺件。</li><li><strong>统计表只动副本</strong>。原始名册不覆盖、不改名，产出另存并标日期。</li><li><strong>工具停更就死</strong>。云库/工作台这类页面一旦两三个月没人动，就没人再用了。维护本身是职责。</li></ol>
+<h2>五、新人第一周路径</h2>
+<table><thead><tr><th>天</th><th>做什么</th><th>验收</th></tr></thead><tbody><tr><td>Day 1</td><td>读本手册 + <code>学委-任务卡.md</code> + 岗位实况；找在任学委要走当前名册与群列表</td><td>能说出三块重心分别是什么</td></tr><tr><td>Day 2</td><td>接一次<strong>只读</strong>核对（如签到表查重），不改任何原表</td><td>查出重复并说明处理建议</td></tr><tr><td>Day 3</td><td>接一次统计表汇总（用副本），小计走公式</td><td>汇总数与明细手工核对一致</td></tr><tr><td>Day 4</td><td>起草一份通知（T2），先给在任学委看，不直接发群</td><td>"待确认"栏清空或明写来源不明</td></tr><tr><td>Day 5</td><td>复述一遍时间轴，标出自己这学期会撞上的三个截止点</td><td>三个截止点写对</td></tr></tbody></table>
+<p><strong>不许第一周做的事</strong>：改共享文档、发群通知、碰成绩数据。这三件事都要求先有判断力，不是熟练度问题。</p>
+<h2>六、交接清单</h2>
+<p><strong>离任的人要交</strong>（少一样都不算交完）：</p>
+<ul><li>[ ] 当前权威名册（唯一一份，标注日期与来源）</li><li>[ ] 本学年时间轴（含已发生/未发生）</li><li>[ ] 正在悬而未决的事（尤其口径分歧、流程断点）</li><li>[ ] 工具与账号：云库、工作台、群管理权限归属</li><li>[ ] 历史材料位置（评比、班会、统计表的归档在哪）</li><li>[ ] 一句实话：哪件事最容易把人拖垮</li></ul>
+<p><strong>接手的人要问</strong>（不问就会踩）：</p>
+<ul><li>现在名册以哪份为准？</li><li>评比季的口径跟老师确认到哪一步了？</li><li>上一个截止点有没有遗留未交的东西？</li><li>哪些文件是"只能看不能改"的？</li></ul>
+<h2>七、交接时必须口头交代的三件事</h2>
+<p>这三条不属于任何一张任务卡，但丢掉就会重演：</p>
+<ol><li><strong>跟老师在程序/口径上的分歧</strong>——它决定你后面几个月会不会反复返工。</li><li><strong>共享文档的链接断点</strong>——曾经出现过"材料齐全但没人知道往哪交"。</li><li><strong>名册权威源未定</strong>——三处并行时，先定源再统计。</li></ol>
+<h2>八、验收</h2>
+<p>本手册合格的标准只有一条：</p>
+<blockquote><p>找一个没干过学委的人，只给他这份手册和名册，让他独立完成 Day 2 和 Day 3 的两项任务。<br>他能做出来，说明手册能用；他卡住，卡在哪就补哪。</p></blockquote>
+<p><strong>两道题已经备好，别再用口头描述了</strong>：<code>docs/验收包/</code> 里是刻意埋了噪声的签到表与分组表， 外加可复现的 <code>reference.py</code> 和标准答案。给测试者时<strong>不要给答案</strong>，做完再对照。</p>
+<p>同一套题也可以直接拿去跑 Agent：数字与答案不一致，就是没到位。</p>
+<h2>一页速查（新任者第一天只看这页）</h2>
+<pre><code>三块重心：统计表与公式 / 佐证材料填报 / 岗位工具维护
+          （作业收发是低频，别按高频去设计流程）
+
+本学期三个硬截止：
+  1 第一节课前 —— 名册核对完成（人数、学号、重复）
+  2 结课前一周 —— 分组类统计表与结课方式登记交齐
+  3 评比申报截止当日 12:00 —— 佐证材料整表交付
+
+第一周不许做：改共享文档 / 发群通知 / 碰成绩数据
+          （这三件不是熟练度问题，是判断力问题）
+
+出事找谁：
+  口径有分歧 → 任课老师（先确认再动手，别边做边猜）
+  授权与对外 → 辅导员
+  工具/系统故障 → 在任学委与工具维护人（云库、工作台停更就死）</code></pre>
+<h2>版本</h2>
+<ul><li>v1 · 2026-11-29 · 依据 2026 秋真实执行记录（统计表 3 类、评比填报 2 次、工具维护持续）</li><li>v1.1 · 2026-11-29 · 结构对齐 <code>docs/交接手册-母版.md</code>（八节 + 一页速查），</li></ul>
+<p>补一页速查；<code>bash deploy/scripts/check-handover.sh</code> 检查 0 失败</p>
+<ul><li>下一版应在<strong>跑完完整一届换届之后</strong>更新，把"新人卡住的地方"补进来——那才是手册真正缺的部分</li></ul>
+<div class="pager"><a href="handover-template.html">← 交接手册母版</a><a href="acceptance.html">验收包 →</a></div>
+<footer>
+  本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。
+  线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
+</footer>
+</main>
+</div>
+</body>
+</html>

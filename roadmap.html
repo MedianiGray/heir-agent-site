@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>落地路线图 · 继承者 HeirAgent</title>
+<meta name="description" content="继承者 HeirAgent：岗位能力传承智能体。五层架构、岗位模型、交接手册、验收包与部署方案。">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
+  --line:#e3e6e9; --accent:#0f766e; --accent-soft:#e6f2f0;
+  --code-bg:#f4f6f7; --warn:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14171a; --bg-soft:#1b1f23; --ink:#e7eaec; --ink-2:#9aa4ad;
+         --line:#2a3036; --accent:#5eead4; --accent-soft:#12302c; --code-bg:#1e2429; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
+aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+  padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
+.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
+.group{margin:22px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+nav a:hover{background:var(--bg-soft);text-decoration:none}
+nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+main{flex:1;min-width:0;padding:44px 52px 96px}
+h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:30px 0 8px}
+h4{font-size:15px;margin:22px 0 6px;color:var(--ink-2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:4px 0}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
+  background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
+blockquote p{margin:4px 0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+  padding:14px 16px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;font-size:13px;line-height:1.7}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;
+  display:block;overflow-x:auto;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft);font-weight:600;font-size:13px}
+td{white-space:normal}
+td:first-child{min-width:110px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 30px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
+.card b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em}
+.card span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.card em{display:block;margin-top:2px;font-size:12px;color:var(--ink-2);font-style:normal}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;
+  padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;
+  padding:10px 14px;margin:18px 0;font-size:14px;background:var(--bg-soft)}
+@media (max-width:820px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;border-right:0;
+    border-bottom:1px solid var(--line);padding:16px}
+  nav{display:flex;flex-wrap:wrap;gap:4px}
+  nav a{padding:4px 8px;font-size:13px}
+  .group{display:none}
+  main{padding:26px 18px 60px}
+  h1{font-size:24px}
+  table{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
+  <div class="group">起步</div><nav><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html" class="on">落地路线图</a></nav>
+<div class="group">运行</div><nav><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a></nav>
+<div class="group">传承</div><nav><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="acceptance.html">验收包</a></nav>
+<div class="group">岗位</div><nav><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></nav>
+<div class="group">演进</div><nav><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></nav>
+<div class="group">部署</div><nav><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a></nav>
+</aside>
+<main>
+<h1>落地路线图 · 从一个 Agent 到组织进化生态</h1>
+<blockquote><p>原则：先框架后填充、先稳定后迭代、顺流而下。每个阶段都有可用产品，<br>不为远期愿景牺牲近期价值。当前已完成阶段 0；阶段 1 骨架齐备、待真实起服；<br>阶段 2 进行中（学委 L4 手册 v1、验收包、8 个技能、2 个岗位已落地）。</p></blockquote>
+<h2>阶段总览</h2>
+<table><thead><tr><th>阶段</th><th>周期</th><th>目标</th><th>关键交付</th><th>验收标准</th></tr></thead><tbody><tr><td>0 人格骨架</td><td>已完成</td><td>立住"我是谁、怎么做事"</td><td>SOUL/AGENTS/USER/MEMORY 骨架</td><td>人格与红线清晰、可迭代</td></tr><tr><td>1 单机跑通</td><td>第 1 周</td><td>一个能对话、有记忆的 Agent</td><td>PVE + Docker 部署</td><td>对话、记忆、L0 执行可用</td></tr><tr><td>2 单岗位落地</td><td>第 2-6 周</td><td>承接一个真实岗位</td><td>岗位资料导入、任务跑通</td><td>一个学期真实使用</td></tr><tr><td>3 多智能体</td><td>第 2-3 月</td><td>主管 + 专家 worker</td><td>Supervisor 编排、分级授权</td><td>复杂任务自动拆解协作</td></tr><tr><td>4 自我进化</td><td>第 4-6 月</td><td>经验自动提炼迭代</td><td>进化闭环、版本管理</td><td>换届后能力不降级反升</td></tr><tr><td>5 生态外溢</td><td>第 2 年</td><td>岗位模板可复用</td><td>模板市场、跨组织复用</td><td>多组织接入、场景外溢</td></tr></tbody></table>
+<h2>阶段 1：单机跑通（本周）</h2>
+<ul><li>按《部署指南》在 PVE 建实例、装 Docker、起容器。</li><li>打通"消息渠道 → 单 Agent → 持久记忆"。</li><li><strong>检查点</strong>：重启容器后记忆仍在；Bot 能稳定响应。</li><li>此阶段模型走云端 API（硅基流动），不做本地推理，先验证闭环。</li></ul>
+<h2>阶段 2：单岗位落地（一个学期）</h2>
+<ul><li>选你最熟悉的学委岗位，导入历史资料与 SOP。</li><li>让 Agent 承担真实任务：作业催交、资料汇总、通知、会议纪要。</li><li>用真实反馈校准 <code>AGENTS.md</code> 的自主权分级。</li><li><strong>检查点</strong>：期末复盘，统计 Agent 实际分担了多少重复工作、哪些仍需人工。</li></ul>
+<p><strong>当前进度（2026-11-29）</strong></p>
+<ul><li>岗位 2 个：学习委员（T1–T10）、宣传委员（T1–T6），模板复用已验（见 <code>docs/模板复用记录.md</code>）。</li><li>L4 交接手册：母版已出（八节骨架 + 每节合格标准/反例 + <code>check-handover.sh</code> 结构校验），学委手册对齐为 v1.1；验收包可跑（<code>docs/验收包/</code>）。</li><li>技能 8 个：通知/纪要/跟进/汇总/统计核对/佐证填报/文稿/视觉需求单。</li><li>卡点：容器未起（<code>deploy/.env</code> 里模型密钥仍是占位符，只有本人能提供）。</li></ul>
+<h2>阶段 3：多智能体（第 2-3 月）</h2>
+<ul><li>引入 Supervisor 模式：主管接任务、拆解、派给检索/写作/运维等专家。</li><li>每个专家独立工作区与权限，结果汇总回主管。</li><li>高风险动作在任何层级都回到人工确认。</li><li><strong>检查点</strong>：一个复杂任务（如组织一次完整活动）能由多 Agent 协作完成。</li></ul>
+<p><strong>当前进度（2026-11-29）——只到"配置备好"，未起服</strong></p>
+<p>先核对了官方文档：OpenClaw 原生支持一个 Gateway 内跑多个隔离 agent（各自 workspace / <code>agentDir</code> / session，靠 <code>bindings</code> 路由，最具体匹配优先）。所以不缺能力，缺分工与授权的说法。</p>
+<ul><li><strong>形态 A（现在用）</strong>：单 agent 多岗位，靠 <code>workspace/ROUTING.md</code> 判岗位、切语体。零依赖，起服即可用。</li><li><strong>形态 B（备好待启）</strong>：<code>docs/阶段3-多智能体.md</code> + <code>deploy/multi-agent/agents.json5</code>（照官方字段）+ <code>setup.sh</code>（预置两个专家工作区，软链共享岗位定义）。</li><li><strong>顺序理由</strong>：B 的成本里有一项 A 能提前付掉——分工边界与冲突判定。A 形态下用一次真实任务就能试出对错，改一行字；B 形态下错了要重建工作区与记忆。</li><li><strong>升级条件</strong>：学委岗真实跑 ≥4 周且 T1–T10 各命中一次；出现"两件事必须并行"≥2 次；因口径串味出过一次可复盘的小事故。</li></ul>
+<h2>阶段 4：自我进化（第 4-6 月）</h2>
+<ul><li>上线使用日志分析与经验自动提炼，生成"知识更新建议"队列。</li><li>重要更新经人确认后入库，形成可追溯版本。</li><li>经历一次完整换届，验证核心假设：<strong>新一届 Agent 比上一届更懂组织</strong>。</li><li><strong>检查点</strong>：新手上手周期、重复踩坑率、重复工作量三项指标同比改善。</li></ul>
+<h2>阶段 5：生态外溢（第 2 年）</h2>
+<ul><li>沉淀岗位模板，支持跨班级、跨社团、跨校复用。</li><li>从学生场景外溢到小微企业、社区组织、基层岗位。</li><li>本地化：按需增加 N100/N150 迷你主机做 7×24 网关，隐私与路由本地处理，重推理走 API。</li><li><strong>检查点</strong>：模板可被陌生组织快速接入并产生价值。</li></ul>
+<h2>关键决策记录</h2>
+<ol><li><strong>载体先 PVE、后迷你主机</strong>：先用现有设备跑通，避免过早采购；硬件可替换，记忆结构才是核心。</li><li><strong>模型先云端 API、后本地</strong>：初期靠 BYOK 快速验证，稳定后再评估本地推理的成本与隐私收益。</li><li><strong>人格先于功能扩张</strong>：先把记忆与红线立住，再扩多智能体，防止"能力越强越失控"。</li><li><strong>进化不自动化决策</strong>：系统可自动提炼建议，但重要知识更新必须人工确认，守住质量底线。</li></ol>
+<div class="pager"><a href="blueprint.html">← 五层蓝图</a><a href="routing.html">多岗位路由 →</a></div>
+<footer>
+  本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。
+  线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
+</footer>
+</main>
+</div>
+</body>
+</html>

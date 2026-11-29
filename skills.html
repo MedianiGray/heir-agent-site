@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技能库 · 继承者 HeirAgent</title>
+<meta name="description" content="继承者 HeirAgent：岗位能力传承智能体。五层架构、岗位模型、交接手册、验收包与部署方案。">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
+  --line:#e3e6e9; --accent:#0f766e; --accent-soft:#e6f2f0;
+  --code-bg:#f4f6f7; --warn:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14171a; --bg-soft:#1b1f23; --ink:#e7eaec; --ink-2:#9aa4ad;
+         --line:#2a3036; --accent:#5eead4; --accent-soft:#12302c; --code-bg:#1e2429; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
+aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+  padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
+.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
+.group{margin:22px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+nav a:hover{background:var(--bg-soft);text-decoration:none}
+nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+main{flex:1;min-width:0;padding:44px 52px 96px}
+h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:30px 0 8px}
+h4{font-size:15px;margin:22px 0 6px;color:var(--ink-2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:4px 0}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
+  background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
+blockquote p{margin:4px 0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+  padding:14px 16px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;font-size:13px;line-height:1.7}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;
+  display:block;overflow-x:auto;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft);font-weight:600;font-size:13px}
+td{white-space:normal}
+td:first-child{min-width:110px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 30px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
+.card b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em}
+.card span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.card em{display:block;margin-top:2px;font-size:12px;color:var(--ink-2);font-style:normal}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;
+  padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;
+  padding:10px 14px;margin:18px 0;font-size:14px;background:var(--bg-soft)}
+@media (max-width:820px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;border-right:0;
+    border-bottom:1px solid var(--line);padding:16px}
+  nav{display:flex;flex-wrap:wrap;gap:4px}
+  nav a{padding:4px 8px;font-size:13px}
+  .group{display:none}
+  main{padding:26px 18px 60px}
+  h1{font-size:24px}
+  table{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
+  <div class="group">起步</div><nav><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></nav>
+<div class="group">运行</div><nav><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a></nav>
+<div class="group">传承</div><nav><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="acceptance.html">验收包</a></nav>
+<div class="group">岗位</div><nav><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html" class="on">技能库</a></nav>
+<div class="group">演进</div><nav><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></nav>
+<div class="group">部署</div><nav><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a></nav>
+</aside>
+<main>
+<h1>技能库</h1>
+<h2>通知写作 <small style="color:var(--ink-2);font-weight:400"><code>notice-writer</code></small></h2><hr>
+<p>name: notice-writer description: 按对象和场景生成结构化通知文案（班会、活动、催交、提醒等），区分语气与渠道，支持人工确认后再发送。 version: 1.0.0</p>
+<hr>
+<h1>通知生成</h1>
+<p>当需要向班级、班委或特定小组发布通知时使用本技能。</p>
+<h2>工作步骤</h2>
+<ol><li>确认四要素：<strong>对象</strong>（谁收）、<strong>事项</strong>（什么事）、<strong>时间地点</strong>、<strong>需要对方做什么</strong>。</li><li>信息缺失时先补齐，不写含糊通知（如"近期开会"这类无时间的表述）。</li><li>按渠道调整格式：</li></ol>
+<ul><li>即时通讯：简短、重点前置、关键信息分行。</li><li>正式邮件/公告：标题、称谓、正文、落款、日期完整。</li></ul>
+<ol><li>生成后先给人确认，不擅自对外发送（发送属于 L1/L2 动作）。</li></ol>
+<h2>通知模板</h2>
+<pre><code>【事项】____
+时间：____
+地点：____
+请各位：____
+截止/集合：____
+如有疑问联系：____</code></pre>
+<h2>红线</h2>
+<ul><li>不虚构时间、地点或要求。</li><li>不替组织做未经授权的承诺。</li><li>涉及个人的事项不公开点名，改为单独通知。</li></ul>
+<h2>会议纪要 <small style="color:var(--ink-2);font-weight:400"><code>meeting-minutes</code></small></h2><hr>
+<p>name: meeting-minutes description: 整理会议纪要，提炼议题、结论、待办与责任人，区分已决定事项与待跟进事项。 version: 1.0.0</p>
+<hr>
+<h1>会议纪要</h1>
+<p>会后需要留痕、明确责任和后续动作时使用。</p>
+<h2>工作步骤</h2>
+<ol><li>梳理会议基本信息：主题、时间、地点、参与人、记录人。</li><li>按议题归类讨论内容，只记结论和关键分歧，不逐字流水。</li><li>把待办单独列出，每条包含：<strong>事项、责任人、截止时间</strong>。</li><li>标注"待确认/悬而未决"的内容，不把讨论中的设想写成已决定。</li><li>生成初稿交主持人确认后归档，并把待办写入记忆以便跟进。</li></ol>
+<h2>纪要模板</h2>
+<pre><code># ____会议纪要
+时间：____ 地点：____ 参与：____
+
+## 一、议题与结论
+1. 议题：____
+   结论：____
+
+## 二、待办事项
+| 事项 | 责任人 | 截止 |
+|---|---|---|
+
+## 三、待确认
+- ____</code></pre>
+<h2>红线</h2>
+<ul><li>不杜撰未发生的结论或责任人。</li><li>责任人与时间不确定时标注待确认，不臆测。</li></ul>
+<h2>任务跟进 <small style="color:var(--ink-2);font-weight:400"><code>task-tracker</code></small></h2><hr>
+<p>name: task-tracker description: 跟进任务进度，维护待办清单、截止时间与依赖关系，到期或逾期时主动提醒。 version: 1.0.0</p>
+<hr>
+<h1>任务跟进</h1>
+<p>需要追踪多件事、避免遗漏或逾期时使用。</p>
+<h2>工作步骤</h2>
+<ol><li>为每个任务登记：事项、责任人、开始/截止时间、当前状态、依赖。</li><li>状态统一为：未开始 / 进行中 / 待确认 / 已完成 / 已阻塞。</li><li>到期前提醒责任人；逾期升级提醒并标注原因。</li><li>阻塞的任务记录卡点，提示需要谁来解锁。</li><li>每次会话开始时核对在途任务，更新状态后再处理新请求。</li></ol>
+<h2>任务清单模板</h2>
+<pre><code>| 任务 | 责任人 | 截止 | 状态 | 依赖/备注 |
+|---|---|---|---|---|</code></pre>
+<h2>红线</h2>
+<ul><li>不替责任人标记"已完成"，需有实际交付或本人确认。</li><li>不擅自取消或变更任务，变更需发起确认。</li><li>催办只针对事，不做评价性措辞。</li></ul>
+<h2>资料汇总 <small style="color:var(--ink-2);font-weight:400"><code>info-summary</code></small></h2><hr>
+<p>name: info-summary description: 汇总与整理零散资料，提炼要点、分类归档并给出结构化摘要，保留来源。 version: 1.0.0</p>
+<hr>
+<h1>资料汇总</h1>
+<p>面对多份文档、聊天记录或信息需要整理时使用。</p>
+<h2>工作步骤</h2>
+<ol><li>先确认汇总目的（决策参考 / 存档 / 分享），按目的决定详略。</li><li>按主题分类，提炼要点，去掉重复与无关内容。</li><li>每条结论标注来源，区分事实、观点与推断。</li><li>信息冲突时并列呈现，不擅自取舍。</li><li>输出结构化摘要，并说明覆盖了哪些材料、有无缺口。</li></ol>
+<h2>摘要模板</h2>
+<pre><code># ____资料汇总
+范围与来源：____
+
+## 要点
+1. ____（来源：____）
+
+## 分歧/冲突
+- ____
+
+## 信息缺口
+- ____</code></pre>
+<h2>红线</h2>
+<ul><li>不编造材料中没有的信息。</li><li>不抹掉来源，无法溯源的内容单独标注。</li><li>隐私材料做最小化处理，不随意外传。</li></ul>
+<h2>统计核对 <small style="color:var(--ink-2);font-weight:400"><code>stats-audit</code></small></h2><hr>
+<p>name: stats-audit description: 统计表核对与汇总。对签到表、名册、分组表等做去重、字段合法性校验、口径确认与公式化汇总，输出可复核的核对报告，不做猜测性补全。 version: 1.0.0</p>
+<hr>
+<h1>统计核对</h1>
+<p>拿到一张要"算数"的表就先用它：签到表、报名表、分组明细、结课统计。</p>
+<p>判断标准很简单：<strong>如果结论会被拿去填报表或做决策，就必须走这个技能</strong>，不能直接估。</p>
+<h2>开工前必须问清的三件事</h2>
+<p>缺任何一项就先停下来问，不要自己想一个填上去：</p>
+<ol><li><strong>应到基数是多少？</strong> 来自名册，不是从表里数行数。表里行数只能算"出现多少条记录"。</li><li><strong>哪一份是权威源？</strong> 多个名册并存时当场指定一个，其余改为引用。</li><li><strong>数值口径是什么？</strong> 举例：证书按人次还是按人数；达标是按总时长还是人均。</li></ol>
+<h2>工作步骤</h2>
+<ol><li>先只读不改：把表读进来，统计行数、去重后条目数，两个数分别报出来。</li><li>跑核查项（见下），逐项列清单，不合并成一句"有些问题"。</li><li>重复项<strong>连同姓名一起看</strong>：同一学号对应不同姓名，是抄错还是两人，必须单独点出。</li><li>剔除无效记录后再算：位数不对的学号、空姓名、空学号都不计入有效。</li><li>汇总一律用规则计算，不用手工累加，也不抄任何案例里的现成数字。</li><li>做横纵对账：各分项之和必须等于总数，不相等说明分类口径错了，回头改口径而不是改数字。</li><li>抽一行回溯：从结论数字走回原始记录，能走通才算算完。</li></ol>
+<h2>核查项清单</h2>
+<table><thead><tr><th>项</th><th>判定</th><th>处理</th></tr></thead><tbody><tr><td>重复学号</td><td>同一学号出现 &gt;1 次</td><td>列出全部出现行与姓名</td></tr><tr><td>姓名不一致</td><td>同一学号对应 ≥2 个姓名</td><td>标"需人工确认"，不自行取舍</td></tr><tr><td>学号位数异常</td><td>非约定位数或含非数字</td><td>单列，不计入有效</td></tr><tr><td>学号为空</td><td>空</td><td>单列，按姓名尝试反查</td></tr><tr><td>姓名为空</td><td>空</td><td>单列，按学号反查</td></tr><tr><td>分母错误</td><td>用行数当应到</td><td>改回名册基数</td></tr></tbody></table>
+<h2>输出模板</h2>
+<pre><code># 核对报告 · &lt;表名&gt; · &lt;日期&gt;
+
+## 基数
+应到：__（来源：__）
+表内记录：__
+去重后条目：__
+有效记录：__
+
+## 问题清单
+| 类型 | 数量 | 明细（行号 + 关键字段） |
+|---|---|---|
+
+## 结论
+&lt;比率 / 汇总 / 达标判定&gt;
+
+## 对账
+分项之和 = __，总数 = __，一致 / 不一致（不一致原因：__）
+
+## 未决
+- &lt;需要人确认的项&gt;</code></pre>
+<h2>红线</h2>
+<ul><li><strong>不改原表</strong>：只动副本，产出另存并带日期。</li><li><strong>不猜</strong>：缺字段就写"缺"，不用"应该是"补。</li><li><strong>不公开隐私</strong>：个人缺勤、成绩只在点对点呈现，不进群、不进共享文档。</li><li><strong>不抄案例值</strong>：小计必须有可复算的算式。</li><li><strong>口径变更留痕</strong>：改口径要写清改了什么、谁定的、影响哪些历史数字。</li></ul>
+<h2>回归用例</h2>
+<p><code>docs/验收包/</code> 里有刻意埋了噪声的签到表与分组表，外加可复现的标准答案。 改完这个技能后跑一遍，数字对不上就说明改坏了。</p>
+<h2>佐证填报 <small style="color:var(--ink-2);font-weight:400"><code>evidence-pack</code></small></h2><hr>
+<p>name: evidence-pack description: 评比与申报的佐证材料收集和填报。把评分细则拆成可核对的证据清单，判定每条证据是否成立，产出缺口清单与填报块，不替代原件、不臆造数据。 version: 1.0.0</p>
+<hr>
+<h1>佐证材料收集与填报</h1>
+<p>用于评比、申报、评优这类"要交表 + 要交证据"的场景。 这类活的本质不是写文章，是<strong>把细则变成能过审的数字</strong>。</p>
+<h2>三条口径（先记死，错一条整表作废）</h2>
+<ol><li><strong>证书按人次，不按人数</strong>。同一人两个证算两次。</li><li><strong>活动必须是班级组织，且有姓名学号名单</strong>。个人评优（三好、优干、先进个人）不算活动。</li><li><strong>考勤必须有合计与出勤率</strong>。没有这两个字段的截图不是证据。</li></ol>
+<h2>工作步骤</h2>
+<ol><li><strong>拆细则</strong>：把评分表拆成四列——行号 / 要什么证据 / 对应分值 / 谁提供。行号必须对上原文，不自行归并。</li><li><strong>逐行判成立性</strong>：现有材料能否支撑这一行。不成立的写 <code>缺</code>，<strong>不用近似材料顶替</strong>。</li><li><strong>列缺口清单</strong>：谁缺什么、什么时候能给、能不能给。这张清单比填报块更重要。</li><li><strong>按固有时序收料</strong>：截止前 48 小时启动，不要当天收。</li><li><strong>填表</strong>：数字只来自已核实的原件；小计走公式。</li><li><strong>倒退验算</strong>：随机抽一行，从数字回到原件，走不通就说明这一行不能交。</li></ol>
+<h2>输出模板</h2>
+<pre><code># 佐证材料 · &lt;事项&gt; · 截止 &lt;日期&gt;
+
+## 细则拆解
+| 行号 | 要什么证据 | 分值 | 谁提供 | 现状 |
+
+## 缺口清单
+| 缺什么 | 找谁 | 最晚何时 | 影响哪一行 |
+
+## 填报块
+| 行号 | 填报内容 | 依据原件 |
+
+## 未决
+- &lt;口径分歧、待确认的判定&gt;</code></pre>
+<h2>红线</h2>
+<ul><li><strong>不顶替</strong>：没有原件就说没有，不用"差不多"的材料凑。</li><li><strong>不造数</strong>：数字必须能回溯到带姓名学号的原始材料。</li><li><strong>不替老师定性</strong>：细则怎么解释由布置方定，我只执行；解释不清就列进"未决"。</li><li><strong>不公开</strong>：填报涉及的名单、成绩只在点对点流转。</li></ul>
+<h2>交付前自检</h2>
+<ul><li>[ ] 每一行都能指到一份原件</li><li>[ ] 缺口清单非空时不提交整表</li><li>[ ] 小计是公式，不是手敲</li><li>[ ] "未决"栏没有悄悄消失</li></ul>
+<h2>时间节奏（踩过点才定的）</h2>
+<pre><code>截止前 48 小时  → 收料
+周日 10:00      → 对数
+周日 11:30      → 贴表
+周日 12:00      → 交付</code></pre>
+<p>提前量不是为了从容，是因为<strong>总有人最后一刻才交，而且交的东西往往不合格</strong>。</p>
+<h2>文稿写作 <small style="color:var(--ink-2);font-weight:400"><code>post-writer</code></small></h2><hr>
+<p>name: post-writer description: 撰写活动新闻稿与公众号推文。先凑事实再谋篇，走事实稿/结构稿/发布稿三稿制，标题给候选组，按渠道与栏目调性成形，不虚构数据与引语。 version: 1.0.0</p>
+<hr>
+<h1>新闻稿与推文</h1>
+<p>两种稿子一套流程，区别只在"写给谁"和"要多长"。</p>
+<ul><li><strong>新闻稿</strong>：给学院/主办方交差的记录性文本，事实密度优先。</li><li><strong>推文</strong>：给读者看的传播性文本，由头优先，但要撑得住事实。</li></ul>
+<h2>开工前必须先问清</h2>
+<ol><li><strong>发哪个渠道、哪个栏目？</strong>（组织号 / 个人号个人栏目 / 班级群）</li><li><strong>读者是谁、看完要做什么？</strong>（了解 / 报名 / 转发）</li><li><strong>哪些事实已确认？</strong> 时间、地点、主办、参与人数、结果，缺哪个先要哪个。</li></ol>
+<p>渠道不定就写，返工率最高——群通知、推文、通稿是三种语体。</p>
+<h2>工作步骤</h2>
+<ol><li><strong>堆事实</strong>（一稿）：把所有已确认事实列成条目，不写任何形容词。参与人数以签到或名单为准，估的不写。</li><li><strong>定标题</strong>（二稿）：出声念一遍，拗口的换掉。</li><li><strong>谋结构</strong>（二稿）：定先说什么、哪句是重点、结尾落在哪。推文开头三行内必须交代"讲什么、为什么值得看"。</li><li><strong>改语气</strong>（三稿）：删虚词、删空口号，把"圆满成功"换成具体结果。</li><li><strong>外人测试</strong>：没参加的人读一遍能否复述事件。复述不出来就是结构问题，不是文采问题。</li><li><strong>交稿</strong>：附一句"哪些事实是我确认的、哪些是转述"。</li></ol>
+<h2>标题规则</h2>
+<p>给 3–5 个候选，风格要不同：</p>
+<ul><li>陈述式：说清什么事</li><li>提问式：把读者关心的问题提出来</li><li>数字式：用可核实的具体数字</li></ul>
+<p>不用"震撼""重磅""必看"。夸张词只在事实撑得住时才用，而事实撑得住时通常也不需要。</p>
+<h2>语体对照</h2>
+<table><thead><tr><th>渠道</th><th>长度</th><th>开头</th><th>语气</th></tr></thead><tbody><tr><td>班级群</td><td>3–5 行</td><td>直接说事与时间</td><td>短、清、不客套</td></tr><tr><td>新闻稿</td><td>400–800 字</td><td>五要素</td><td>客观记录，第三人称</td></tr><tr><td>推文</td><td>按栏目</td><td>由头/问题</td><td>口语但不轻浮</td></tr></tbody></table>
+<h2>红线</h2>
+<ul><li><strong>不编数据</strong>：人数、获奖数、覆盖范围，无记录不写。</li><li><strong>不造引语</strong>：原话需本人确认，否则写"据……介绍"。</li><li><strong>不把计划写成已完成</strong>。</li><li><strong>不错名</strong>：人名、单位名、职务，逐个对原文。</li><li><strong>不越权</strong>：以组织名义发布的稿，发布由负责人确认。</li></ul>
+<h2>交付前自检</h2>
+<ul><li>[ ] 五要素齐全</li><li>[ ] 每个数字都有出处</li><li>[ ] 标题候选 ≥3，无夸张词</li><li>[ ] 人名/单位/职务已核对</li><li>[ ] 外人读一遍能复述</li></ul>
+<h2>视觉需求单 <small style="color:var(--ink-2);font-weight:400"><code>visual-brief</code></small></h2><hr>
+<p>name: visual-brief description: 把宣传需求写成制作者可直接执行的视觉需求单：尺寸规格、必含文字、禁含内容、交付格式、截稿时间，并给分镜/构图要点。不做"做得好看点"这类无法执行的表达。 version: 1.0.0</p>
+<hr>
+<h1>视觉需求单</h1>
+<p>发给设计者（人或工具）之前，先把话说到能执行的程度。 <strong>"高档一点""有科技感"不是需求</strong>，因为它不能被验收。</p>
+<h2>一张需求单必须有的七项</h2>
+<table><thead><tr><th>项</th><th>说明</th><th>缺失后果</th></tr></thead><tbody><tr><td>用途与位置</td><td>贴哪、投哪、发哪</td><td>尺寸全错</td></tr><tr><td>尺寸与比例</td><td>像素或物理尺寸 + 比例</td><td>出图裁掉字</td></tr><tr><td>必含文字</td><td>逐字给出，含标点</td><td>错字/漏字</td></tr><tr><td>禁含内容</td><td>不出现的人、话、标识</td><td>违规重做</td></tr><tr><td>风格参照</td><td>1–2 个具体参照物</td><td>来回改</td></tr><tr><td>交付格式</td><td>PNG/JPG/PDF、色彩模式、是否透明底</td><td>落地不可用</td></tr><tr><td>截稿时间</td><td>具体到日期与时刻</td><td>卡在活动前一天</td></tr></tbody></table>
+<h2>工作步骤</h2>
+<ol><li>问清用途与位置（群图？海报？大屏？打印？）。</li><li>按位置反推尺寸——大屏与手机屏的比例完全不同，不要一个稿子通用。</li><li>逐字写必含文字：主标题、副标题、时间、地点、主办、报名方式。标点也写清。</li><li>写禁含内容：未确认的嘉宾、未定的时间、无授权的标识与照片。</li><li>给参照：风格、配色方向、两三个同类物料。</li><li>写交付格式与命名：<code>&lt;活动&gt;-&lt;物料&gt;-&lt;日期&gt;-v1.png</code>。</li><li>定截稿，并留一轮修改时间（初稿与终稿之间至少半天）。</li></ol>
+<h2>需求单模板</h2>
+<pre><code># 物料需求单 · &lt;活动&gt;
+
+## 用途
+&lt;贴哪/投哪/发哪，观看距离&gt;
+
+## 规格
+尺寸：__ × __（比例 __）
+出血/安全区：__
+色彩：RGB / CMYK
+
+## 必含文字（逐字）
+主标题：__
+副标题：__
+时间：__
+地点：__
+主办：__
+报名方式：__
+
+## 禁含
+- 未确认嘉宾：__
+- 无授权照片/标识：__
+- 不使用：__（字体/元素）
+
+## 风格参照
+1. __（为什么像）
+2. __
+
+## 交付
+格式：__；命名：__；截稿：__；修改轮次：__</code></pre>
+<h2>分镜（短视频用）</h2>
+<p>六格够讲清一个活动：钩子（3 秒内）→ 是什么 → 谁参与 → 现场细节 → 结果 → 行动号召。 每格写清：画面内容、字幕原文、时长。别写"热闹的镜头"，写"人群从门口进入的正面中景"。</p>
+<h2>红线</h2>
+<ul><li><strong>不用无法验收的词</strong>：大气、高级、有感觉、稍微改改。</li><li><strong>不把未确认信息放进画面</strong>：时间地点一变，物料全废。</li><li><strong>不指定无授权素材</strong>。</li><li><strong>必含文字必须逐字给</strong>，不要"大概写个标题"。</li></ul>
+<h2>交付前自检</h2>
+<ul><li>[ ] 七项齐全</li><li>[ ] 必含文字逐字、含标点</li><li>[ ] 尺寸按实际位置定，不是通用尺寸</li><li>[ ] 有截稿时间与修改轮次</li><li>[ ] 命名规则写明</li></ul>
+<div class="pager"><a href="deploy-pve.html">← PVE 一键部署</a><span></span></div>
+<footer>
+  本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。
+  线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
+</footer>
+</main>
+</div>
+</body>
+</html>
