@@ -86,7 +86,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <div class="group">传承</div><nav><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="acceptance.html">验收包</a></nav>
 <div class="group">岗位</div><nav><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></nav>
 <div class="group">演进</div><nav><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></nav>
-<div class="group">部署</div><nav><a href="deploy.html">部署指南</a><a href="deploy-pve.html" class="on">PVE 一键部署</a></nav>
+<div class="group">部署</div><nav><a href="deploy.html">部署指南</a><a href="deploy-pve.html" class="on">PVE 一键部署</a><a href="startup.html">起服清单</a></nav>
 </aside>
 <main>
 <h1>PVE 一键部署（容器侧）</h1>
@@ -159,7 +159,7 @@ bash destroy.sh --id 210</code></pre>
 <table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td>容器拿不到 IP</td><td><code>vmbr0</code> 没 DHCP / 网桥配错</td><td><code>pct exec 210 -- ip a</code>；宿主机查 <code>/etc/network/interfaces</code></td></tr><tr><td>容器内 DNS 解析不了</td><td>LXC 继承了宿主机的坏 resolv.conf</td><td>脚本已自动写入 223.5.5.5 兜底；仍不行就查宿主机 DNS</td></tr><tr><td><code>docker compose up</code> 报 iptables 权限</td><td><code>nesting</code> 没开</td><td><code>pct set 210 --features nesting=1</code> 后重启容器</td></tr><tr><td>克隆时报 <code>Connection refused</code></td><td>22 端口被封</td><td>脚本已把 GitHub 指到 <code>ssh.github.com:443</code>；确认容器能出网</td></tr><tr><td><code>pveam download</code> 卡住不动</td><td>走的是境外镜像站</td><td>手动下模板再 <code>pveam</code> 导入，或换国内镜像源</td></tr><tr><td>网关 200 但页面白屏</td><td>镜像未更新完</td><td><code>docker compose pull &amp;&amp; docker compose up -d --force-recreate</code></td></tr><tr><td><code>pct exec</code> 报 container not running</td><td>容器启动失败</td><td><code>pct status 210</code>；<code>journalctl -u pvecontainer@210</code> 看内核态报错</td></tr></tbody></table>
 <h2>为什么不直接给虚拟机</h2>
 <p>LXC 省内存（VM 起步就要 2G 给内核，LXC 那 2G 全给业务）、启动快、<code>pct push</code> 传文件方便。代价是内核共享，某些需要自定义内核模块的场景不能跑——OpenClaw 只是普通用户态程序 + Docker，LXC 够用。真要跑 GPU 直通或需要独立内核，那就得换 VM，这套脚本不适用。</p>
-<div class="pager"><a href="deploy.html">← 部署指南</a><a href="skills.html">技能库 →</a></div>
+<div class="pager"><a href="deploy.html">← 部署指南</a><a href="startup.html">起服清单 →</a></div>
 <footer>
   本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。
   线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
