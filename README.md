@@ -5,7 +5,9 @@
 
 ## 在线地址
 
-启用 Pages 后为：`https://medianigray.github.io/heir-agent-site/`
+https://medianigray.github.io/heir-agent-site/
+
+发布方式：Settings → Pages → Deploy from a branch → `main` / `(root)`（纯静态 HTML，不走 Jekyll，靠 `.nojekyll` 保证原样输出）。
 
 ## 收录了什么
 
