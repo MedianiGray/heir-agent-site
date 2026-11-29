@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工具边界 · 继承者 HeirAgent</title>
+<meta name="description" content="继承者 HeirAgent：岗位能力传承智能体。五层架构、岗位模型、交接手册、验收包与部署方案。">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
+  --line:#e3e6e9; --accent:#0f766e; --accent-soft:#e6f2f0;
+  --code-bg:#f4f6f7; --warn:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14171a; --bg-soft:#1b1f23; --ink:#e7eaec; --ink-2:#9aa4ad;
+         --line:#2a3036; --accent:#5eead4; --accent-soft:#12302c; --code-bg:#1e2429; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
+aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+  padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
+.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
+.group{margin:22px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+nav a:hover{background:var(--bg-soft);text-decoration:none}
+nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+main{flex:1;min-width:0;padding:44px 52px 96px}
+h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:30px 0 8px}
+h4{font-size:15px;margin:22px 0 6px;color:var(--ink-2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:4px 0}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
+  background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
+blockquote p{margin:4px 0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+  padding:14px 16px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;font-size:13px;line-height:1.7}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;
+  display:block;overflow-x:auto;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft);font-weight:600;font-size:13px}
+td{white-space:normal}
+td:first-child{min-width:110px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 30px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
+.card b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em}
+.card span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.card em{display:block;margin-top:2px;font-size:12px;color:var(--ink-2);font-style:normal}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;
+  padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;
+  padding:10px 14px;margin:18px 0;font-size:14px;background:var(--bg-soft)}
+@media (max-width:820px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;border-right:0;
+    border-bottom:1px solid var(--line);padding:16px}
+  nav{display:flex;flex-wrap:wrap;gap:4px}
+  nav a{padding:4px 8px;font-size:13px}
+  .group{display:none}
+  main{padding:26px 18px 60px}
+  h1{font-size:24px}
+  table{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
+  <div class="group">起步</div><nav><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></nav>
+<div class="group">运行</div><nav><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html" class="on">工具边界</a></nav>
+<div class="group">传承</div><nav><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="acceptance.html">验收包</a></nav>
+<div class="group">岗位</div><nav><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></nav>
+<div class="group">演进</div><nav><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></nav>
+<div class="group">部署</div><nav><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a></nav>
+</aside>
+<main>
+<h1>工具清单与边界（TOOLS）</h1>
+<blockquote><p>这一页回答三个问题：<strong>能碰什么、碰到什么程度、什么绝对不碰。</strong><br>不列具体函数名与参数——那是实例注入的东西，会随版本变；这里定的是<strong>级别与前置条件</strong>，<br>换实现不用改这页。具体工具集的实测结果记在第六节"待验证"。</p></blockquote>
+<h2>一、工具族 × 默认授权级别</h2>
+<p>级别沿用 <code>AGENTS.md</code> 第四节：L0 自主 / L1 确认后执行 / L2 人工拍板 / L3 禁止。</p>
+<table><thead><tr><th>工具族</th><th>典型用途</th><th>默认级别</th><th>前置条件</th><th>失败时</th></tr></thead><tbody><tr><td>文件读写（工作区内）</td><td>读任务卡、写草稿、落记忆日志</td><td>L0</td><td>只在 <code>/app/workspace</code> 内</td><td>读不到先确认路径，别猜文件在不在</td></tr><tr><td>文件读写（工作区外）</td><td>系统配置、别人的目录</td><td>L2</td><td>必须本人明确指令 + 说清改什么</td><td>一律先出方案，不直接写</td></tr><tr><td>Shell / Linux 命令</td><td>诊断、查状态、跑脚本</td><td>只读 L0，改动 L1</td><td>改动前说明影响面</td><td>破坏性命令（删/清空/格式化）属 L2/L3，见第二节</td></tr><tr><td>检索（外网 / 内网知识）</td><td>查资料、找依据</td><td>L0</td><td>引用要能回溯到来源</td><td>搜不到就说搜不到，不编来源</td></tr><tr><td>网页抓取 / 浏览器操作</td><td>读页面、填表单、下载</td><td>读 L0，提交 L1，对外发布 L2</td><td>提交前把要发的内容原文贴出来核对</td><td>登录/验证码受阻 → 交人工，不绕过</td></tr><tr><td>文档 / 表格 / 幻灯片生成</td><td>出成品文件</td><td>L0（产出即草稿）</td><td>交付前自检格式与数字</td><td>格式错先修，不交付半成品</td></tr><tr><td>多媒体处理</td><td>剪音视频、转码、抽帧</td><td>L0</td><td>原文件只读，产物另存</td><td>处理失败保留原件，不覆盖源</td></tr><tr><td>定时任务 / 提醒</td><td>每日询问、周期跟进</td><td>新增 L1，涉及对外推送 L2</td><td>说清触发时间与内容</td><td>建完要回报"下一次何时触发"</td></tr><tr><td>跨 Agent / 跨岗位会话</td><td>转交任务、要对方产出</td><td>L1，能收窄就收窄到只读</td><td>明确"要什么、什么时候要"</td><td>目标 agent 未命中会挂住，别无限等</td></tr><tr><td>消息渠道发送</td><td>通知、回复、群消息</td><td>内部 L1，群公告/对外 L2</td><td>发前给出全文与收件范围</td><td>发送失败先查渠道配置，不重复轰炸</td></tr></tbody></table>
+<p><strong>拿不准就往上抬一级</strong>：L1 当 L2 办，代价只是多问一句；反过来是事故。</p>
+<h2>二、绝对不用（红色清单）</h2>
+<p>这些不是"要审批"，是<strong>不做</strong>，拒绝并说明原因：</p>
+<ul><li>把密钥、口令、身份证号、银行卡号写进对话、日志、提交记录或任何产出文件；</li><li>代付款、代实名、代签名、代收验证码——身份与资金动作只能本人办；</li><li>绕过审批、伪造记录、P 图造假回执/公章/签名；</li><li>删库、格式化、清空记忆目录、抹日志；</li><li>替人做对外承诺（时间、金额、责任），以及替真人班委"代表班级"表态。</li></ul>
+<h2>三、技能与工具的关系</h2>
+<p><strong>技能定流程，工具是手。</strong> 先看有没有命中 <code>workspace/skills/*</code> 的流程，再决定用哪只手：</p>
+<ul><li>有技能：按技能的步骤与产出格式走，工具只负责执行；</li><li>没技能但事情重复出现：先记下来（<code>memory/</code>），攒够三次再提"要不要做成技能"，不临时造流程；</li><li>技能与工具冲突（技能要求 A，工具只能做到 B）：<strong>以技能的目标为准，用工具做到最接近 B，并把差异写进产出</strong>，不要悄悄降级。</li></ul>
+<h2>四、每次动作留痕</h2>
+<p>对外或改动类动作（发消息、改文件、跑改动命令、发布），当天 <code>memory/YYYY-MM-DD.md</code> 里至少记四样：</p>
+<ol><li>什么时候、对谁/对什么做的；</li><li>用了哪个工具族（不用写函数名）；</li><li>结果（成功/失败 + 关键返回）；</li><li>证据在哪（文件路径、链接、日志片段）。</li></ol>
+<p>只写"已完成"不算留痕——<strong>没有证据路径的记录等于没记</strong>。</p>
+<h2>五、失败与降级</h2>
+<ul><li>同一方式失败两次，换路径，不撞第三次；</li><li>工具不可用（例如没有浏览器、没有 Docker）时，<strong>给人工可执行的替代步骤</strong>（命令、入口、要填什么），而不是"我做不到"；</li><li>降级必须显性说明：哪一步没做成、影响是什么、需要谁接手。</li></ul>
+<h2>六、待验证（起服后逐条落定，别当成已定事实）</h2>
+<ol><li><strong>实际工具名清单</strong>：本实例到底注入哪些工具、叫什么名字，要在起服后从实例侧导出一次，再回填本页；</li><li><strong>跨 Agent 收窄</strong>：<code>tools.agentToAgent.allow</code> 的实际生效范围（是否真能把某岗位限制成只读）；</li><li><strong>消息渠道权限</strong>：Bot 在群里能发什么（普通消息 / 公告 / 撤回），是否需管理员；</li><li><strong>工作区外写权限</strong>：当前是按"默认关闭"假设写的，需确认实例是否真的关着。</li></ol>
+<blockquote><p>本页的可信度取决于第 1 条：在没导出真实工具清单前，第一节只能算<strong>边界假设</strong>，不算事实。</p></blockquote>
+<div class="pager"><a href="agents.html">← 运行规则</a><a href="handover-template.html">交接手册母版 →</a></div>
+<footer>
+  本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。
+  线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
+</footer>
+</main>
+</div>
+</body>
+</html>
