@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>变更记录 · 继承者 HeirAgent</title>
+<meta name="description" content="继承者 HeirAgent：岗位能力传承智能体。五层架构、岗位模型、交接手册、验收包与部署方案。">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
+  --line:#e3e6e9; --accent:#0f766e; --accent-soft:#e6f2f0;
+  --code-bg:#f4f6f7; --warn:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14171a; --bg-soft:#1b1f23; --ink:#e7eaec; --ink-2:#9aa4ad;
+         --line:#2a3036; --accent:#5eead4; --accent-soft:#12302c; --code-bg:#1e2429; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
+aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+  padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
+.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
+.group{margin:22px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+nav a:hover{background:var(--bg-soft);text-decoration:none}
+nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+main{flex:1;min-width:0;padding:44px 52px 96px}
+h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:30px 0 8px}
+h4{font-size:15px;margin:22px 0 6px;color:var(--ink-2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:4px 0}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
+  background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
+blockquote p{margin:4px 0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+  padding:14px 16px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;font-size:13px;line-height:1.7}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;
+  display:block;overflow-x:auto;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft);font-weight:600;font-size:13px}
+td{white-space:normal}
+td:first-child{min-width:110px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 30px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
+.card b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em}
+.card span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.card em{display:block;margin-top:2px;font-size:12px;color:var(--ink-2);font-style:normal}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;
+  padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;
+  padding:10px 14px;margin:18px 0;font-size:14px;background:var(--bg-soft)}
+@media (max-width:820px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;border-right:0;
+    border-bottom:1px solid var(--line);padding:16px}
+  nav{display:flex;flex-wrap:wrap;gap:4px}
+  nav a{padding:4px 8px;font-size:13px}
+  .group{display:none}
+  main{padding:26px 18px 60px}
+  h1{font-size:24px}
+  table{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
+  <div class="group">起步</div><nav><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></nav>
+<div class="group">运行</div><nav><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a></nav>
+<div class="group">传承</div><nav><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a></nav>
+<div class="group">岗位</div><nav><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></nav>
+<div class="group">演进</div><nav><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></nav>
+<div class="group">部署</div><nav><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a></nav>
+</aside>
+<main>
+<h1>变更记录</h1>
+<blockquote><p>只记"工程能力/结构"的变，不记错别字与排版微调。每条能回答一句话：<strong>这一版多能做什么</strong>。<br>逐条明细看 <code>git log</code>；本文件是给人看的摘要，也是换届时判断"上一届到底做到哪"的依据。</p></blockquote>
+<h2>v0.6 · 2026-11-30 · L4 传承层收口</h2>
+<ul><li>新增 <code>docs/交接手册-宣传-v1.md</code>：八节骨架、隐性知识 10 条（两套排版不可互套、落款固定结构、配图与图说规则、人名职务须核定、字数按版面倒推、原文抓不到须索取、图文顺序、审校不跳级、相机借还留表、值班交接易断档）。</li><li>新增 <code>docs/验收包/宣传-排版校验题.md</code>：题一（限时十分钟指出八处格式/事实问题 + 标准答案与判分）、题二（同素材双版，八项判分表，事实一致性一票否决）。</li><li><code>selftest.sh</code> 第 2 项改为<strong>遍历所有已定稿手册</strong>（<code>docs/交接手册-*-v1*.md</code>），新岗位写手册后无需改脚本即可纳入回归；当前两本全过（学委 12 条、宣传 10 条隐性知识）。</li><li><code>workspace/roles/宣传-资料/索引.md</code> 由空骨架升为可用索引：填法约定（日期格式、渠道三选、稿件六档环节、授权四态）、渠道与审核表补齐官网一行、维护节奏。</li><li>同步 <code>README.md</code>（目录树与回归项说明）、<code>落地路线图.md</code>（阶段 2 进度）、<code>docs/蓝图-v2.md</code>（L4 状态行与"空白"注）。</li><li>站点增至 20 页（新增 <code>handover-promo.html</code>、<code>acceptance-promo.html</code>）。</li></ul>
+<h2>v0.5 · 2026-11-29 · 能起服、能自证</h2>
+<ul><li>新增 <code>docs/起服清单.md</code>：从"代码在仓库"到"Agent 在跑"的 8 节 runbook，含 5 句对话验收与失败对照表。</li><li>新增 <code>deploy/scripts/postcheck.sh</code>：起服后自检（容器健康、端口只绑本机、工作区骨架挂载、技能数、卷、日志鉴权报错）。</li><li>新增 <code>docs/验收包/首次对话验收-记录表.md</code>：把 5 句验收做成可当场填的表。</li><li>新增 <code>deploy/scripts/selftest.sh</code>：七项离线回归，不需要 Docker 与密钥；交叉引用项做过往返验证（改坏即 FAIL）。</li><li>新增 <code>deploy/scripts/publish-site.ps1</code>：构建 → 提交 → 推送三段式，带 <code>-BuildOnly</code> 与 <code>-Message</code>。</li><li>学委手册升 v1.2：隐性知识 12 条，补"分母先问名册""催收先出对账表"。</li></ul>
+<h2>v0.4 · 2026-11-29 · L4 母版与第一本手册</h2>
+<ul><li>新增 <code>docs/交接手册-母版.md</code>（八节 + 每节合格标准与反例）、<code>docs/交接手册-学委-v1.md</code>。</li><li>新增 <code>deploy/scripts/check-handover.sh</code>：八节、验收可执行、脱敏、占位、隐性知识条数五项硬校验。</li><li>新增 <code>docs/验收包/</code>：签到表与分组明细样例、<code>reference.py</code>、标准答案（25/30、83.33%、5/8）。</li></ul>
+<h2>v0.3 · 2026-11-29 · 第二个岗位与模板复用</h2>
+<ul><li>新增宣传岗三件套（<code>role.yaml</code> / <code>SOP.md</code> / <code>任务卡.md</code> T1–T6），验证岗位模板第二次使用。</li><li>新增 <code>docs/模板复用记录.md</code>：暴露 4 处模板缺陷并回改；反向查出学委 yaml 缺 <code>channels</code> 块。</li></ul>
+<h2>v0.2 · 2026-11-29 · 多智能体配置与在线站点</h2>
+<ul><li>新增 <code>docs/阶段3-多智能体.md</code>（拓扑、官方字段片段、授权矩阵、冲突判定）、<code>deploy/multi-agent/</code>。</li><li>建立公开站点仓库 <code>heir-agent-site</code> 与 <code>build-site.py</code>（Markdown → 单页站点 + 禁词扫描），Pages 分支发布生效。</li></ul>
+<h2>v0.1 · 2026-11-29 · 骨架与部署链路</h2>
+<ul><li>工作区八件（<code>AGENTS</code> / <code>SOUL</code> / <code>USER</code> / <code>IDENTITY</code> / <code>HEARTBEAT</code> / <code>MEMORY</code> / <code>ROUTING</code> / <code>TOOLS</code>）、<code>roles/</code> 模板与学委岗、<code>skills/</code> 8 个。</li><li><code>deploy/</code>：<code>docker-compose.yml</code>、<code>.env.example</code>、<code>部署指南.md</code>、<code>init</code>/<code>backup</code>/<code>doctor</code>/<code>verify</code>/<code>import-materials</code>、<code>pve/</code>。</li></ul>
+<h2>待办（下一版的前提）</h2>
+<ul><li>起服验证：<code>deploy/.env</code> 的模型密钥、PVE 上跑 <code>deploy/pve/deploy.sh</code>、<code>postcheck.sh</code>、首飞 5 句验收——三项都要真实执行记录。</li><li>两本手册各跑一次真实交接（按第八节判分），把"新人卡住处"补进 v2。</li><li>L5 进化：等 <code>workspace/memory/</code> 有足量真实日志再动，现在建等于空转。</li></ul>
+<div class="pager"><a href="handover-study.html">← 学委交接手册</a><a href="handover-promo.html">宣传交接手册 →</a></div>
+<footer>
+  本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。
+  线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
+</footer>
+</main>
+</div>
+</body>
+</html>

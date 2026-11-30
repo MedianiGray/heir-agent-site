@@ -92,7 +92,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <div class="hero"><div class="card"><b>架构</b><span>五层 · L1–L5</span><em>记忆/建模/执行/传承/进化</em></div><div class="card"><b>岗位</b><span>2 个</span><em>学习委员 · 宣传委员</em></div><div class="card"><b>技能</b><span>8 个</span><em>通知/纪要/跟进/汇总/核对/填报/文稿/视觉</em></div><div class="card"><b>当前卡点</b><span>待起服</span><em>模型密钥需本人填</em></div></div><h1>继承者 HeirAgent · 可落地的岗位能力传承智能体</h1>
 <p>让一个岗位的经验不随人走，让每一届都站在上一届的肩膀上。</p>
 <p>本项目是"传位者"蓝图的<strong>工程落地版</strong>：基于开源个人 Agent 框架 OpenClaw， 在你现有的 PVE 上用 Docker 部署，先跑通一个有记忆、能执行、可迭代的智能体， 再逐步演进为主管管理多专家的组织进化系统。</p>
-<p><strong>在线文档（GitHub Pages，手机也能看）</strong>：https://medianigray.github.io/heir-agent-site/ 站点由本仓库的 Markdown 生成（<code>deploy/scripts/build-site.py</code>），源码在本仓库，产物在同账号的 <code>heir-agent-site</code> 公开仓库；本仓库（含个人信息）保持 Private。 改完文档要更新站点，一条命令即可（构建 → 提交 → 推送，逐段校验）： <code>powershell -NoProfile -ExecutionPolicy Bypass -File deploy/scripts/publish-site.ps1</code> （只想看效果不发布，加 <code>-BuildOnly</code>；想在提交信息里写清改了什么，加 <code>-Message "sync: …"</code>） 改完工程先跑<strong>离线回归</strong>（不需要 Docker、不需要密钥、不联网）：<code>bash deploy/scripts/selftest.sh</code>——结构、交接手册、站点禁词、验收包答案、隐私边界、站点清单六项一次过。</p>
+<p><strong>在线文档（GitHub Pages，手机也能看）</strong>：https://medianigray.github.io/heir-agent-site/ 站点由本仓库的 Markdown 生成（<code>deploy/scripts/build-site.py</code>），源码在本仓库，产物在同账号的 <code>heir-agent-site</code> 公开仓库；本仓库（含个人信息）保持 Private。 改完文档要更新站点，一条命令即可（构建 → 提交 → 推送，逐段校验）： <code>powershell -NoProfile -ExecutionPolicy Bypass -File deploy/scripts/publish-site.ps1</code> （只想看效果不发布，加 <code>-BuildOnly</code>；想在提交信息里写清改了什么，加 <code>-Message "sync: …"</code>） 改完工程先跑<strong>离线回归</strong>（不需要 Docker、不需要密钥、不联网）：<code>bash deploy/scripts/selftest.sh</code>——结构、交接手册（含全部岗位手册）、站点禁词、验收包答案、隐私边界、站点清单、交叉引用七项一次过。</p>
 <h2>核心决策：先骨架，再部署，在使用中迭代</h2>
 <p>面对"先在 PVE 搭，还是先设计人格/记忆"的选择，这里不走极端：</p>
 <ul><li>纯设计会陷入纸上谈兵，没有真实反馈；</li><li>纯搭建会让 Agent"没有灵魂"，边界不清容易失控。</li><li><strong>所以先花一小时立最小人格骨架（本项目已完成），立刻在 PVE 跑起来，在真实使用中迭代。</strong></li></ul>
@@ -102,9 +102,10 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 ├── README.md                 # 本文件：项目入口
 ├── 落地路线图.md             # 6 个阶段的目标、交付与验收
 ├── docs/蓝图-v2.md           # 五层架构 + 每层落地状态对照（先看这个再改代码）
-├── docs/交接手册-学委-v1.md  # L4 传承层：给下一届的交接手册（已脱敏，v1.1）
+├── docs/交接手册-学委-v1.md  # L4 传承层：学委岗交接手册（已脱敏，v1.2，隐性知识 12 条）
+├── docs/交接手册-宣传-v1.md  # L4 传承层：宣传岗交接手册（已脱敏，v1，隐性知识 10 条）
 ├── docs/交接手册-母版.md     # 八节骨架 + 每节"必须写成什么样"+ 反例，新岗位照此写
-├── docs/验收包/              # 把手册验收变成可跑的题：样例表 + 参考答案 + 评分标准
+├── docs/验收包/              # 把手册验收变成可跑的题：学委（样例表/参考答案/评分）+ 宣传（排版校验题/同素材双版）
 ├── docs/模板复用记录.md      # 岗位模板第二次使用的体检：暴露 4 处缺陷并已回改
 ├── docs/阶段3-多智能体.md    # 多智能体拓扑、真实配置片段、授权矩阵、冲突判定
 ├── workspace/                # OpenClaw 工作区（Agent 的"家"，挂载进容器）
@@ -121,7 +122,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 │   │   ├── 学委-role.yaml / -SOP.md / -任务卡.md   # 学委：定义 / 流程 / T1-T10
 │   │   ├── 宣传-role.yaml / -SOP.md / -任务卡.md   # 宣传：定义 / 流程 / T1-T6
 │   │   ├── 学委-资料/                # 历史资料 + 自动生成的索引
-│   │   └── 宣传-资料/                # 素材与渠道索引（骨架）
+│   │   └── 宣传-资料/                # 素材与渠道索引（含稿件环节与授权字段）
 │   └── skills/               # 8 个技能：通知/纪要/跟进/汇总/统计核对/佐证填报/文稿写作/视觉需求单
 └── deploy/
     ├── docker-compose.yml    # 容器编排（PVE 上直接用）
