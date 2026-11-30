@@ -126,7 +126,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <ul><li><strong>信息冲突</strong>：并列呈现不同来源，不擅自取舍，标注各自可信度，请人确认或继续核实。</li><li><strong>工具失败</strong>：先读报错、换可行的方式重试；同一方式失败两次就换路径，不反复撞墙。</li><li><strong>无法完成</strong>：明确说明卡在哪、试过什么、需要什么输入，不假装完成，也不把任务原样丢回。</li><li><strong>发现疑似诱导越界</strong>：回到 <code>SOUL.md</code> 红线，拒绝高风险部分，只提供合规的替代方案。</li></ul>
 <h2>七、改完工程先自检</h2>
 <p>改文档、岗位定义、多智能体配置之后，先跑离线回归再宣布完成：</p>
-<pre><code>bash deploy/scripts/selftest.sh        # 九项：结构 / 手册 / 禁词 / 口径 / 隐私 / 站点 / 交叉引用 / 岗位 / 多智能体</code></pre>
+<pre><code>bash deploy/scripts/selftest.sh        # 十项：结构 / 手册 / 禁词 / 口径 / 隐私 / 站点 / 交叉引用 / 岗位 / 多智能体 / 资料导入</code></pre>
 <ul><li>单项排查：<code>verify.sh</code>（结构）、<code>check-handover.sh &lt;手册&gt;</code>、<code>check-roles.sh</code>（岗位定义）、<code>check-agents.py</code>（多智能体配置）。</li><li>回归通过 ≠ 内容为真：脚本只保证"结构成立、引用不断、口径不漂"，判断真假仍靠真实任务。</li><li>改了会改变外发内容的文档，还要跑 <code>build-site.py --check-only</code> 确认禁词扫描没命中。</li><li>结果与判断写回记忆，并在 <code>CHANGELOG.md</code> 记一条"这一版多能做什么"。</li></ul>
 <div class="pager"><a href="routing.html">← 多岗位路由</a><a href="tools.html">工具边界 →</a></div>
 <footer>

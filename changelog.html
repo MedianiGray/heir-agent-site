@@ -92,6 +92,8 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <main>
 <h1>变更记录</h1>
 <blockquote><p>只记"工程能力/结构"的变，不记错别字与排版微调。每条能回答一句话：<strong>这一版多能做什么</strong>。<br>逐条明细看 <code>git log</code>；本文件是给人看的摘要，也是换届时判断"上一届到底做到哪"的依据。</p></blockquote>
+<h2>v0.10 · 2026-11-30 · 资料导入脚本第一次真跑</h2>
+<ul><li><code>deploy/scripts/import-materials.sh</code> 写好后从未执行过。这次在临时目录实跑两轮，确认四件事：首次导入会把文件按源目录层级收进 <code>roles/学委-资料/</code> 并重建索引；同名但内容不同时<strong>另存时间戳副本，原件不被覆盖</strong>；内容相同的重跑会跳过，不堆重复；索引末尾「备注」区的人工记录能跨重跑保留。</li><li><code>selftest.sh</code> 增第 10 项：在临时目录自动复现上述四件事（首次导入行数、原件校验和不变、时间戳副本存在、备注保留），回归由九项变十项。</li><li>顺带确认一个已知边角：索引里所有文件大小都显示 <code>1.0K</code>（<code>du -h</code> 对小文件的最小粒度为 1K），属正常，不是 bug。</li><li>README / AGENTS 第七节 / HEARTBEAT 的"九项"表述同步为"十项"。</li></ul>
 <h2>v0.9 · 2026-11-30 · 让运行期文档真的会用到新块</h2>
 <ul><li><code>workspace/ROUTING.md</code>：岗位切换清单补"三块必读"（<code>channels</code> / <code>approval</code> / <code>assets</code>），并给出<strong>动手前三问</strong>（发给谁在哪发 / 谁批到哪一级 / 素材授权留证在哪）；写明"这三块写错不报错，只会安静发错"。</li><li><code>workspace/AGENTS.md</code>：新增"岗位定义怎么读（条件块三问）"——三块各回答什么、缺了会怎样；发现缺块时按模板补齐并回写一条记录，不默默绕过。新增第七节"改完工程先自检"，把 <code>selftest.sh</code> 九项与四个单项脚本写进运行规则，并明确"回归通过 ≠ 内容为真"。</li><li><code>workspace/HEARTBEAT.md</code> 重写为三层：每次唤醒（到期/逾期/汇总/待跟进）、每天一次（当日日志、提炼稳定事实、看稿件是否卡在某一级）、每周一次（跑回归、跑备份、挑"同类问题出现两次以上"的提议写进手册隐性知识、核对素材授权与器材归还、检查 CHANGELOG 是否漏记）；并列出心跳里<strong>不做</strong>的事（改红线、群发对外内容、清理记忆）。</li><li>站点新增 <code>heartbeat.html</code>（21 → 22 页）。</li></ul>
 <h2>v0.8 · 2026-11-30 · 多智能体配置先静态验一遍</h2>
