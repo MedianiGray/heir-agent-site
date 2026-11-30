@@ -103,7 +103,12 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 按需加：channels（有对外渠道）/ approval（需他人审核）/ assets（管素材与版权）</code></pre>
 <h2>对学委岗位的反向检验</h2>
 <p>补完模板后回看 <code>学委-role.yaml</code>：它其实也需要 <code>channels</code>——通知发给谁、在哪个群、谁确认。 当时没写，是因为模板里没有这一项。<strong>这说明缺陷同样存在于已有岗位</strong>，只是没被触发。</p>
-<p>已把这条记进蓝图 L2 缺口，不急着改学委的 yaml（改了会牵动任务卡与手册，等下一次真实运行时一并调）。</p>
+<p>已把这条记进蓝图 L2 缺口。<strong>2026-11-30 已改</strong>：学委 yaml 补 <code>channels</code>（班级群 / 课程群 / 点对点 / 对账表四渠道，各写清账号性质、受众、谁批准、归属备注）与 <code>approval</code>（自审→确认→提交，含提前量与"本人不代签"）；宣传 yaml 补 <code>assets</code>。</p>
+<h2>从"提醒人别忘"改成"机器查得出"（2026-11-30）</h2>
+<p>模板里写了"按岗位类型加块"，但只要靠人记，第三次复用时必漏——这次就是证据：模板已经改了，学委 yaml 还是漏了，隔了两个月才有人回头看。</p>
+<p>于是加了 <code>deploy/scripts/check-roles.sh</code>，把模板的规矩变成可执行判定：</p>
+<table><thead><tr><th>判定</th><th>规则</th></tr></thead><tbody><tr><td>核心块</td><td>每个 <code>*-role.yaml</code> 必须有 role / responsibilities / stakeholders / recurring_tasks / decision_rules / competencies / red_lines / knowledge</td></tr><tr><td>role 段</td><td>六个子键齐全（name / slug / org / term / reports_to / peers）</td></tr><tr><td>条件块</td><td>职责里出现"推文/新闻稿/发布/通知全班"→ 必须写 <code>channels</code>；出现"素材/字体/版权/拍摄"→ 必须写 <code>assets</code>；出现"报送/确认/审校"→ 缺 <code>approval</code> 记警告</td></tr><tr><td>分级</td><td>每条周期任务都要有 autonomy，且只允许 L0–L2</td></tr><tr><td>边界</td><td>红线 ≥3 条</td></tr><tr><td>隐私</td><td>不得出现学号/手机号/邮箱样式字符串；不得残留占位</td></tr></tbody></table>
+<p>已做反向验证：删掉学委 yaml 的 <code>channels</code> 块，脚本报 FAIL 并 exit 1；恢复后 0 失败。该脚本已并入 <code>selftest.sh</code> 第 8 项，以后新增岗位写漏条件块会直接卡在回归里。</p>
 <h2>复用验收标准（下次做第 3 个岗位时按这个验）</h2>
 <ul><li>[ ] 能只读模板 + 一个同类岗位，30 分钟内填出可用定义</li><li>[ ] 不需要为"渠道/审核/资产"另起一份文档</li><li>[ ] 红线能落到具体行为，不是"注意保密"这种空话</li><li>[ ] 填完能直接写出任务卡，不用回头改 yaml</li></ul>
 <div class="pager"><a href="multiagent.html">← 多智能体</a><a href="role-study.html">学委任务卡 →</a></div>
