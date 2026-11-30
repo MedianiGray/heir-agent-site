@@ -83,7 +83,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
   <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
   <div class="group">总览</div><nav><a href="changelog.html">变更记录</a></nav>
 <div class="group">起步</div><nav><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></nav>
-<div class="group">运行</div><nav><a href="routing.html" class="on">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a></nav>
+<div class="group">运行</div><nav><a href="routing.html" class="on">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a></nav>
 <div class="group">传承</div><nav><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a></nav>
 <div class="group">岗位</div><nav><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></nav>
 <div class="group">演进</div><nav><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></nav>
@@ -99,15 +99,18 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <ol><li><strong>明文点岗</strong>："学委这边……" / "宣传的稿子……" → 直接定。</li><li><strong>交付对象</strong>：交给老师/教务 → study；交给公众/学院宣传口 → promo。</li><li><strong>触发关键词</strong>：见上表特征列。</li><li><strong>近期上下文</strong>：同一条线程里正在做哪件事，沿用该岗位口径（话题切换须明说）。</li><li><strong>仍判不出</strong> → <strong>不要猜</strong>。用一句话问："这属于学委的事还是宣传的事？"——问的成本远低于返工。</li></ol>
 <h2>三、切换时要加载什么</h2>
 <p>判完岗位，按这个清单换口径，不是只换个称呼：</p>
-<pre><code>study → roles/学委-role.yaml（红线）
+<pre><code>study → roles/学委-role.yaml（红线 / channels / approval 三块必读）
       → roles/学委-任务卡.md（命中哪张卡：T1..T10）
       → skills/stats-audit 或 evidence-pack（看是核对还是填报）
       → roles/学委-资料/（权威源与历史口径）
 
-promo → roles/宣传-role.yaml（channels / approval 两块必读）
+promo → roles/宣传-role.yaml（channels / approval / assets 三块必读）
       → roles/宣传-任务卡.md（T1..T6）
       → skills/post-writer 或 visual-brief
       → roles/宣传-资料/（素材与授权状态）</code></pre>
+<p><strong>为什么这三块必读</strong>：<code>channels</code> 决定"发在哪、给谁、谁批"，<code>approval</code> 决定"卡在哪一级、留多少提前量"，<code>assets</code> 决定"能用什么素材"。这三样写错不会报错，只会安静地发错——比写错一句文案严重得多。</p>
+<p><strong>动手前先答三句</strong>（答不出就回去查岗位定义，别硬猜）：</p>
+<ol><li>这个东西发给谁？在哪个渠道？（对应 <code>channels</code>）</li><li>谁批准？现在到哪一级了？（对应 <code>approval</code>）</li><li>用到的素材与字体授权了吗？留证在哪？（对应 <code>assets</code>）</li></ol>
 <p><strong>只读命中卡片，不要把整套都塞进上下文</strong>——任务卡是"用时翻"，不是"背书"。</p>
 <h2>四、语体不能串</h2>
 <p>同一个事实，两种岗位写法完全不同：</p>
