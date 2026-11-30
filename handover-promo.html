@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宣传交接手册 · 继承者 HeirAgent</title>
+<meta name="description" content="继承者 HeirAgent：岗位能力传承智能体。五层架构、岗位模型、交接手册、验收包与部署方案。">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
+  --line:#e3e6e9; --accent:#0f766e; --accent-soft:#e6f2f0;
+  --code-bg:#f4f6f7; --warn:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14171a; --bg-soft:#1b1f23; --ink:#e7eaec; --ink-2:#9aa4ad;
+         --line:#2a3036; --accent:#5eead4; --accent-soft:#12302c; --code-bg:#1e2429; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
+aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+  padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
+.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
+.group{margin:22px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+nav a:hover{background:var(--bg-soft);text-decoration:none}
+nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+main{flex:1;min-width:0;padding:44px 52px 96px}
+h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:30px 0 8px}
+h4{font-size:15px;margin:22px 0 6px;color:var(--ink-2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:4px 0}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
+  background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
+blockquote p{margin:4px 0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+  padding:14px 16px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;font-size:13px;line-height:1.7}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;
+  display:block;overflow-x:auto;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft);font-weight:600;font-size:13px}
+td{white-space:normal}
+td:first-child{min-width:110px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 30px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
+.card b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em}
+.card span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.card em{display:block;margin-top:2px;font-size:12px;color:var(--ink-2);font-style:normal}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;
+  padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;
+  padding:10px 14px;margin:18px 0;font-size:14px;background:var(--bg-soft)}
+@media (max-width:820px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;border-right:0;
+    border-bottom:1px solid var(--line);padding:16px}
+  nav{display:flex;flex-wrap:wrap;gap:4px}
+  nav a{padding:4px 8px;font-size:13px}
+  .group{display:none}
+  main{padding:26px 18px 60px}
+  h1{font-size:24px}
+  table{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
+  <div class="group">起步</div><nav><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></nav>
+<div class="group">运行</div><nav><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a></nav>
+<div class="group">传承</div><nav><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html" class="on">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a></nav>
+<div class="group">岗位</div><nav><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></nav>
+<div class="group">演进</div><nav><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></nav>
+<div class="group">部署</div><nav><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a></nav>
+</aside>
+<main>
+<h1>交接手册 · 宣传委员（v1）</h1>
+<blockquote><p>本手册按 <code>docs/交接手册-母版.md</code> 八节骨架写，面向"下一任宣传委员"。<br>与学委手册的区别：宣传岗的返工多发生在<strong>格式与流程</strong>上，不在数据口径上——所以第四节几乎全是排版与审校坑。</p></blockquote>
+<h2>一、这个岗位真实在干什么</h2>
+<p>宣传岗不是"写稿子的人"，是<strong>把一场活动变成两套合规成品的人</strong>。同一场活动要出两种产物，格式完全不同：</p>
+<table><thead><tr><th>产物</th><th>谁看</th><th>格式要点</th></tr></thead><tbody><tr><td>官网新闻稿</td><td>校内外公开、留档</td><td>标题下署来源/编辑/作者/发布日期，走三级审校；<strong>文末不放任何东西</strong></td></tr><tr><td>公众号推文</td><td>学生与家长</td><td>标题即开头、配图统一放文末、图下带居中图说、末尾落款与二维码</td></tr></tbody></table>
+<p>除此之外还有三件常被当成"顺手"的活：活动拍摄（含相机借用登记）、值班排班与交接、历史推文归档统计。<strong>这三件不出彩，但缺一件就会在关键节点断档。</strong></p>
+<h2>二、一学年时间轴</h2>
+<table><thead><tr><th>时段</th><th>主要产出</th><th>风险点</th></tr></thead><tbody><tr><td>开学前两周</td><td>迎新、军训、开学典礼系列稿</td><td>活动扎堆，同一批照片被多篇复用，图说容易写错人名</td></tr><tr><td>学期中</td><td>日常活动稿、会议稿、培训稿</td><td>审校链条走不完，稿子压在某一环</td></tr><tr><td>评比与检查期</td><td>成果类稿、专题稿</td><td>需要历史推文与数据支撑，平时没归档就得现翻</td></tr><tr><td>期末</td><td>总结稿、换届交接</td><td>交接只交账号不交方法，下任从零开始</td></tr></tbody></table>
+<h2>三、五类必会任务</h2>
+<ol><li><strong>活动新闻稿</strong>：拿到活动要素（时间/地点/主办/参加人/主要内容/成果），按官网格式成稿。</li><li><strong>公众号推文</strong>：同一素材改写为推文语体，配图与图说按推文规范排。</li><li><strong>活动拍摄</strong>：现场取景清单（全景、主体、特写、合影），会后当场导出备份。</li><li><strong>审校送审</strong>：按编辑→一审→二审→三审顺序推进，每级留修改痕迹。</li><li><strong>归档与统计</strong>：按月归档稿子与原始照片，统计发布量与栏目分布，供评比与总结引用。</li></ol>
+<h2>四、隐性知识（只有干过才知道）</h2>
+<ol><li><strong>官网与公众号是两套排版，不能互相套用</strong>。官网文末必须干净，公众号文末必须有落款与二维码——把官网稿直接粘进公众号，一定返工。</li><li><strong>落款是固定结构，不是自由创作</strong>。文字、图片、排版三行编辑 + 三级审校署名，人员由部门固定指定，不得自行增减或调序。</li><li><strong>配图统一放文末，且图下必须有一行居中说明</strong>。图片插进正文中间、或图下不写说明，是最常见的退回原因。</li><li><strong>人名与职务以正式通知或官网发布为准</strong>。同一场活动，会议纪要与活动通知对主讲人写法常常不一致；发稿前必须向学工办核定一次，不能"看着像"就写。</li><li><strong>字数按版面倒推，不是按感觉写</strong>。八百字约两页、九百多字约三页；超了会被排版压缩，压到关键信息就白写。</li><li><strong>公众号原文抓不到</strong>。平台限制外部抓取，要模仿某种风格，必须让委托方提供原文或截图，凭印象仿写必错版式。</li><li><strong>图文的正确顺序是：文案定稿 → 按版面预留图位 → 选图 → 写图说</strong>。反过来做（先选图再配文）几乎必然二次返工。</li><li><strong>审校链不能跳级</strong>。编辑→一审→二审→三审，跳级送审会被退回重走一遍；急稿也要走完，只是每级停留时间压短。</li><li><strong>相机借用要留交接检查表</strong>（机身、镜头、电池、存储卡、包），还件当场验。缺登记，丢件时说不清。</li><li><strong>值班与交接比写作更容易出事</strong>。值班表合并后必须写明"本周谁接稿、交接给谁"，否则稿子在群里没人认领。</li></ol>
+<h2>五、新人第一周路径</h2>
+<table><thead><tr><th>天</th><th>做什么</th><th>验收</th></tr></thead><tbody><tr><td>Day 1</td><td>读本手册与 <code>宣传-任务卡.md</code>；要到近三个月的官网稿与推文各三篇</td><td>能说出两套排版的三处硬差别</td></tr><tr><td>Day 2</td><td>拿一篇已发布的官网稿，改写成公众号版（含图位与图说）</td><td>落款、配图位置、图说三处都对</td></tr><tr><td>Day 3</td><td>跟着走一次完整审校，记录每级改了什么</td><td>能说出哪一级最容易退回</td></tr></tbody></table>
+<h2>六、交接清单</h2>
+<ul><li>[ ] 账号与权限：公众号后台、官网发布入口、素材盘目录</li><li>[ ] 模板与规范：官网稿模板、推文排版模板、图说写法示例</li><li>[ ] 固定信息：落款结构与三级审校人员名单（写在部门内部文档里，不写进本手册）</li><li>[ ] 资产：相机与配件、存储卡、借用登记表当前状态</li><li>[ ] 历史资料：近一学年稿件与原始照片的归档位置与命名规则</li><li>[ ] 在办事项：未完成稿件的当前环节（谁在审、卡在哪）</li><li>[ ] 值班表：本周与下周的接稿人</li></ul>
+<h2>七、交接时必须口头交代的三件事</h2>
+<ol><li><strong>"哪一级最容易卡"</strong>——每位审校者的偏好不同，这件事只能口头说。</li><li><strong>"哪些活动必须到场拍"</strong>——哪些是规定动作、哪些可以事后补图。</li><li><strong>"上次被退回的原因"</strong>——最近三次退回的真实原因，比任何规范条文都有用。</li></ol>
+<h2>八、验收</h2>
+<p>新任者独立完成下面两道题，由在任者按标准答案批改，两题都过才算交接完成：</p>
+<ul><li><strong>题一（格式校验）</strong>：给一篇含错误的推文样例，要求在十分钟内指出全部格式问题（落款缺失、配图位置、图说写法、署名顺序）。见 <code>docs/验收包/宣传-排版校验题.md</code>。</li><li><strong>题二（同素材双版）</strong>：给同一份活动要素，要求分别产出官网稿与公众号版，两版格式各自正确、事实完全一致。</li></ul>
+<p>判分只看<strong>格式与事实一致性</strong>，不看文采——文采无法标准化，格式错误却会直接导致退回。</p>
+<h2>一页速查（新任者第一天只看这页）</h2>
+<pre><code>官网稿：标题 → 来源/编辑/作者/日期 → 正文 → 文末干净
+公众号：标题 → 正文 → 配图（文末）→ 图下居中说明 → 落款 + 二维码
+落款：文字/图片/排版 三行编辑 + 一审/二审/三审（人员固定，不自行增减）
+顺序：文案定稿 → 留图位 → 选图 → 图说 → 送审（不跳级）
+铁律：人名职务先核定；字数按版面倒推；相机借还留表</code></pre>
+<h2>版本</h2>
+<ul><li>v1 · 2026-11-30 · 依据 2026 秋真实执行记录（官网与公众号排版口径校准、审校链、培训文档成稿、拍摄与借用规范），</li></ul>
+<p>以及同期交接手册母版的八节骨架；<code>bash deploy/scripts/check-handover.sh docs/交接手册-宣传-v1.md</code> 检查通过</p>
+<ul><li>下一版应在<strong>完整走完一届活动周期并经历过至少一次退回</strong>之后更新——退回原因是最值钱的素材</li></ul>
+<div class="pager"><a href="handover-study.html">← 学委交接手册</a><a href="acceptance-promo.html">宣传排版校验题 →</a></div>
+<footer>
+  本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。
+  线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
+</footer>
+</main>
+</div>
+</body>
+</html>
