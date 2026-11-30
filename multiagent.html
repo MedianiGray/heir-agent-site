@@ -170,6 +170,10 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <ol><li><strong>看交付对象</strong>：交给老师/教务 → study；交给公众/学院宣传口 → promo。</li><li><strong>看发起方是谁</strong>：辅导员让发的 → 归 study 口径起草，promo 只做视觉。</li><li><strong>看时间归属</strong>：评比季的稿件 → study；活动本身的宣传 → promo。</li><li><strong>仍不清</strong> → 不猜，回 heir，heir 问人。</li></ol>
 <p><strong>跨岗请求的处理</strong>：promo 被要求"顺手统计一下签到"→ 不要自己做，回 heir 转派 study。 理由不是死板，是<strong>口径必须单一</strong>：两个人两套算法，数字对不上比算错更难查。</p>
 <p><strong>越权拦截</strong>：任何 agent 想执行 L2 动作，一律停手，产出"方案 + 风险 + 建议"交 heir，由 heir 找人。 链路长不是理由——文档明确要求 L2 在<strong>任何层级</strong>都回到人工。</p>
+<h2>起服前先静态验一遍（2026-11-30 补）</h2>
+<p><code>deploy/scripts/check-agents.py</code> 把能在离线阶段查的错全查了，别留到容器里排查（代价高一个量级）：</p>
+<table><thead><tr><th>检查项</th><th>为什么值得查</th></tr></thead><tbody><tr><td>JSON5 可解析</td><td>裸键名/尾逗号写错，粘进 <code>openclaw.json</code> 会整份配置失效</td></tr><tr><td><code>ownership = explicit</code></td><td>多 agent 下归属不显式，消息会找不到主</td></tr><tr><td><code>defaults.systemAgent.agentId</code> 存在</td><td>未命中 bindings 的消息要有兜底，否则挂住不派发</td></tr><tr><td>workspace 不重复</td><td>两个 agent 共用目录会互相踩记忆，且很难看出来</td></tr><tr><td>不复用 <code>agentDir</code></td><td>官方明令禁止，复用即事故</td></tr><tr><td><code>skills</code> 指向真实存在的技能</td><td><code>skills</code> 是<strong>替换</strong>不是合并，名字写错等于该专家没有这项能力</td></tr><tr><td><code>allowAgents</code> 无断链</td><td>指向不存在的 agent，委派静默失败</td></tr><tr><td>绑定有兜底条、agentId 与账号都在 <code>channels</code> 里</td><td>绑定写错表现为"某类消息永远不回"</td></tr><tr><td>没有真实 bot token 入库</td><td>一旦推送，等于公开泄露，必须轮换</td></tr></tbody></table>
+<p>已做反向验证：同时删掉兜底绑定、把 study 改成与 heir 共用 workspace、把技能名写成不存在的， 脚本报 3 条 FAIL 并 exit 1；恢复后 0 失败。该脚本已并入 <code>selftest.sh</code> 第 9 项。</p>
 <h2>只在起服后能验证的四点</h2>
 <p>我不假装这些已经验过：</p>
 <ol><li><code>bindings</code> 的 <code>accountId</code> 匹配在本机实际是否按预期生效（尤其 <code>accountId: "*"</code> 兜底）。</li><li>三个 bot 是否都能独立收发（Telegram 侧要三个 token）。</li><li><code>agents.entries.*.skills</code> 替换语义的实际效果（专家是否真的只看到白名单里的技能）。</li><li>跨 agent 调用时，<code>MEMORY.md</code> 只写 heir 这条约定<strong>靠的是提示词自觉</strong>，不是代码强制——</li></ol>
