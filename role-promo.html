@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>宣传任务卡 · 继承者 HeirAgent</title>
-<meta name="description" content="继承者 HeirAgent：岗位能力传承智能体。五层架构、岗位模型、交接手册、验收包与部署方案。">
+<meta name="description" content="宣传委员任务卡：选题、排版、审校、发布各环节的责任边界。">
+<link rel="canonical" href="https://medianigray.github.io/heir-agent-site/role-promo.html">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="share-300.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="继承者 HeirAgent">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="宣传任务卡 · 继承者 HeirAgent">
+<meta property="og:description" content="宣传委员任务卡：选题、排版、审校、发布各环节的责任边界。">
+<meta property="og:url" content="https://medianigray.github.io/heir-agent-site/role-promo.html">
+<meta property="og:image" content="https://medianigray.github.io/heir-agent-site/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
@@ -22,15 +34,34 @@ body{margin:0;background:var(--bg);color:var(--ink);
   "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;
+  padding:8px 16px;border-radius:0 0 6px 0;z-index:20;font-size:14px}
+.skip:focus{left:0;top:0;text-decoration:none}
 .layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
 aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
   padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
 .brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
-.group{margin:22px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.find{margin:14px 0 2px}
+.find input{width:100%;padding:6px 9px;font:inherit;font-size:13px;color:var(--ink);
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:6px}
+.group{margin:18px 0 4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
 nav a:hover{background:var(--bg-soft);text-decoration:none}
 nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+nav a[hidden]{display:none}
+.navd summary{display:none}
+@media (max-width:820px){
+  .navd{margin-top:8px}
+  .navd summary{display:flex;align-items:center;justify-content:space-between;
+    padding:9px 12px;font-size:14px;color:var(--ink);cursor:pointer;
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;list-style:none}
+  .navd summary::-webkit-details-marker{display:none}
+  .navd summary em{font-style:normal;color:var(--ink-2);font-size:12px}
+  .navd[open] summary{margin-bottom:6px}
+}
 main{flex:1;min-width:0;padding:44px 52px 96px}
 h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
 h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -47,12 +78,15 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospa
 pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
   padding:14px 16px;overflow-x:auto;margin:14px 0}
 pre code{background:none;padding:0;font-size:13px;line-height:1.7}
-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;
-  display:block;overflow-x:auto;white-space:nowrap}
+.tw{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
 th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
-td{white-space:normal}
-td:first-child{min-width:110px;white-space:nowrap}
+td:first-child{min-width:92px}
+.toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
+  padding:12px 16px;margin:18px 0 8px;font-size:14px}
+.toc b{display:block;font-size:12px;letter-spacing:.08em;color:var(--ink-2);margin-bottom:6px}
+.toc a{display:inline-block;margin:2px 12px 2px 0}
 hr{border:0;border-top:1px solid var(--line);margin:34px 0}
 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 30px}
 .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
@@ -67,35 +101,54 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 @media (max-width:820px){
   .layout{display:block}
   aside{position:static;width:auto;height:auto;border-right:0;
-    border-bottom:1px solid var(--line);padding:16px}
-  nav{display:flex;flex-wrap:wrap;gap:4px}
-  nav a{padding:4px 8px;font-size:13px}
-  .group{display:none}
-  main{padding:26px 18px 60px}
+    border-bottom:1px solid var(--line);padding:14px 12px}
+  nav{display:block}
+  nav a{display:inline-block;padding:4px 9px;font-size:13px;margin:0 2px 2px 0}
+  .group{margin:10px 0 2px;font-size:10px}
+  .find{margin:10px 0 0}
+  main{padding:24px 16px 56px}
   h1{font-size:24px}
-  table{white-space:normal}
+  table{min-width:0;font-size:13px}
+  th,td{padding:6px 8px}
+}
+@media print{
+  aside,.pager,.skip,.find,.toc{display:none!important}
+  .layout{display:block}
+  main{padding:0}
+  body{font-size:11pt;line-height:1.6}
+  h2{break-after:avoid}
+  a{color:#000;text-decoration:none}
+  pre{white-space:pre-wrap;border:1px solid #999}
+  table{font-size:9.5pt}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">跳到正文</a>
 <div class="layout">
 <aside>
   <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
-  <div class="group">总览</div><nav><a href="changelog.html">变更记录</a></nav>
-<div class="group">起步</div><nav><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></nav>
-<div class="group">运行</div><nav><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a></nav>
-<div class="group">传承</div><nav><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a></nav>
-<div class="group">岗位</div><nav><a href="role-study.html">学委任务卡</a><a href="role-promo.html" class="on">宣传任务卡</a><a href="skills.html">技能库</a></nav>
-<div class="group">演进</div><nav><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></nav>
-<div class="group">部署</div><nav><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a></nav>
+  <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
+<details class="navd" id="navd" open><summary>站点目录<em>22 页</em></summary>
+<nav aria-label="站点导航">
+<div class="gblock"><div class="group">总览</div><a href="changelog.html">变更记录</a></div>
+<div class="gblock"><div class="group">起步</div><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div>
+<div class="gblock"><div class="group">运行</div><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a></div>
+<div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a></div>
+<div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html" class="on" aria-current="page">宣传任务卡</a><a href="skills.html">技能库</a></div>
+<div class="gblock"><div class="group">演进</div><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></div>
+<div class="gblock"><div class="group">部署</div><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a></div>
+</nav></details>
+  <div class="group" id="q-empty" hidden>没有匹配的页面</div>
 </aside>
-<main>
-<h1>宣传委员 · 任务卡</h1>
+<main id="main">
+<h1 id="宣传委员-任务卡">宣传委员 · 任务卡</h1>
+<div class="toc"><b>本页目录</b><a href="#通用前置-每张卡都适用">通用前置（每张卡都适用）</a><a href="#t1-活动宣传物料">T1 · 活动宣传物料</a><a href="#t2-活动新闻稿">T2 · 活动新闻稿</a><a href="#t3-公众号推文">T3 · 公众号推文</a><a href="#t4-影像记录与素材归档">T4 · 影像记录与素材归档</a><a href="#t5-渠道与版权合规">T5 · 渠道与版权合规</a><a href="#t6-舆情与负面反馈应对">T6 · 舆情与负面反馈应对</a></div>
 <blockquote><p>给 Agent 执行的可触发任务卡。T1–T6 各自独立，命中触发语即按步骤走。<br>岗位边界与红线见 <code>宣传-role.yaml</code>；节奏与人话版见 <code>宣传-SOP.md</code>。<br>自主权分级（L0 自己做 / L1 草案待确认 / L2 必须人拍板）见 <code>workspace/AGENTS.md</code>。</p></blockquote>
-<h2>通用前置（每张卡都适用）</h2>
+<h2 id="通用前置-每张卡都适用">通用前置（每张卡都适用）</h2>
 <ol><li><strong>先定事实再动笔</strong>：时间、地点、对象、主办方、报名方式，五项缺一项就问，不猜。</li><li><strong>先定渠道再写</strong>：班级群 / 组织号 / 个人号，归属不清不动笔。</li><li><strong>凡是数字必须有据</strong>：参与人数、获奖数量，拿不出名单或记录就不写。</li><li><strong>以组织名义发布 = L2</strong>：稿件可以起草，发布必须人确认。</li></ol>
 <hr>
-<h2>T1 · 活动宣传物料</h2>
+<h2 id="t1-活动宣传物料">T1 · 活动宣传物料</h2>
 <p><strong>触发</strong>：活动立项 / "帮我写个海报文案" / "做个横幅" / 报名即将开始</p>
 <p><strong>必读</strong>：<code>workspace/skills/visual-brief/SKILL.md</code>、<code>workspace/skills/notice-writer/SKILL.md</code>、<code>宣传-资料/</code> 里同类活动的历史物料</p>
 <p><strong>步骤</strong></p>
@@ -106,7 +159,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <p><strong>常见坑</strong></p>
 <ul><li>时间写成"本周内"——看到的人不知道哪天。</li><li>海报上放二维码但没测过能不能扫。</li><li>报名方式只写"群里报名"，没说找谁、报什么信息。</li></ul>
 <hr>
-<h2>T2 · 活动新闻稿</h2>
+<h2 id="t2-活动新闻稿">T2 · 活动新闻稿</h2>
 <p><strong>触发</strong>：活动结束 / "写个新闻稿" / "给学院交个通稿"</p>
 <p><strong>必读</strong>：<code>workspace/skills/post-writer/SKILL.md</code>、活动方案原文、现场记录（影像/笔记）</p>
 <p><strong>步骤</strong></p>
@@ -117,7 +170,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <p><strong>常见坑</strong></p>
 <ul><li>人数写"百余人"但签到只有 60 人——这属于编数据，一查就露。</li><li>把计划写成已完成（"将开展"写成"已开展"）。</li><li>通篇形容词，事实只有一句。</li></ul>
 <hr>
-<h2>T3 · 公众号推文</h2>
+<h2 id="t3-公众号推文">T3 · 公众号推文</h2>
 <p><strong>触发</strong>：内容排期到点 / "写篇推文" / 临时选题</p>
 <p><strong>必读</strong>：<code>workspace/skills/post-writer/SKILL.md</code>、账号定位与栏目设置、过往同栏目推文</p>
 <p><strong>步骤</strong></p>
@@ -128,7 +181,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <p><strong>常见坑</strong></p>
 <ul><li>个人号发班级事务（或反过来）——归属一错，全篇白写。</li><li>标题党到正文兑现不了，读者流失且伤账号信用。</li><li>全篇"我们"，读者不知道"我们"是谁。</li></ul>
 <hr>
-<h2>T4 · 影像记录与素材归档</h2>
+<h2 id="t4-影像记录与素材归档">T4 · 影像记录与素材归档</h2>
 <p><strong>触发</strong>：活动前安排拍摄 / 活动后拿到一堆照片视频</p>
 <p><strong>必读</strong>：<code>workspace/skills/info-summary/SKILL.md</code>、素材命名规则、授权记录</p>
 <p><strong>步骤</strong></p>
@@ -139,7 +192,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <p><strong>常见坑</strong></p>
 <ul><li>全存"可用"，三个月后没人知道哪张能发。</li><li>合影里有明确拒绝出镜的人，直接发出去——这是硬伤。</li></ul>
 <hr>
-<h2>T5 · 渠道与版权合规</h2>
+<h2 id="t5-渠道与版权合规">T5 · 渠道与版权合规</h2>
 <p><strong>触发</strong>：要用外部素材 / 不确定能不能发 / 换账号发布</p>
 <p><strong>必读</strong>：<code>宣传-role.yaml</code> 的 <code>channels</code> 块、版权来源记录</p>
 <p><strong>步骤</strong></p>
@@ -150,7 +203,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <p><strong>常见坑</strong></p>
 <ul><li>"网上下的" = 没有来源，等于没有授权。</li><li>授权允许个人使用，却发到组织号（属商用/公开传播）。</li></ul>
 <hr>
-<h2>T6 · 舆情与负面反馈应对</h2>
+<h2 id="t6-舆情与负面反馈应对">T6 · 舆情与负面反馈应对</h2>
 <p><strong>触发</strong>：评论区出现投诉 / 有人质疑数据 / 稿件被指错误</p>
 <p><strong>必读</strong>：<code>宣传-role.yaml</code> 的 <code>decision_rules</code>、历史处理记录</p>
 <p><strong>步骤</strong></p>
@@ -162,10 +215,37 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <ul><li>半夜情绪化回复——第二天全变成截图。</li><li>悄悄改稿不说明，被截图对比后信任崩塌。</li></ul>
 <div class="pager"><a href="role-study.html">← 学委任务卡</a><a href="deploy.html">部署指南 →</a></div>
 <footer>
-  本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。
+  最近更新：<time datetime="2026-11-29">2026-11-29</time> · 本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。<br>
   线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
 </footer>
 </main>
 </div>
+
+<script>
+(function(){
+  // 手机上目录默认收起，桌面端 summary 不显示（媒体查询控制显隐）
+  var d = document.getElementById('navd');
+  if (d && window.matchMedia('(max-width:820px)').matches) d.removeAttribute('open');
+  var q = document.getElementById('q');
+  if (!q) return;
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.gblock'));
+  q.addEventListener('input', function(){
+    var v = q.value.trim().toLowerCase(), shownTotal = 0;
+    if (v && d) d.setAttribute('open', '');
+    blocks.forEach(function(b){
+      var shown = 0;
+      Array.prototype.slice.call(b.querySelectorAll('a')).forEach(function(a){
+        var hit = !v || a.textContent.toLowerCase().indexOf(v) > -1;
+        a.hidden = !hit;
+        if (hit) { shown++; shownTotal++; }
+      });
+      b.hidden = shown === 0;
+    });
+    var tip = document.getElementById('q-empty');
+    if (tip) tip.hidden = shownTotal > 0;
+  });
+})();
+</script>
+
 </body>
 </html>

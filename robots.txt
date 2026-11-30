@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://medianigray.github.io/heir-agent-site/sitemap.xml

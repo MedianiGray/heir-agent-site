@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>宣传排版校验题 · 继承者 HeirAgent</title>
-<meta name="description" content="继承者 HeirAgent：岗位能力传承智能体。五层架构、岗位模型、交接手册、验收包与部署方案。">
+<meta name="description" content="宣传排版校验题：限时找出八处格式与事实错误，同素材双版按八项判分。">
+<link rel="canonical" href="https://medianigray.github.io/heir-agent-site/acceptance-promo.html">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="share-300.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="继承者 HeirAgent">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="宣传排版校验题 · 继承者 HeirAgent">
+<meta property="og:description" content="宣传排版校验题：限时找出八处格式与事实错误，同素材双版按八项判分。">
+<meta property="og:url" content="https://medianigray.github.io/heir-agent-site/acceptance-promo.html">
+<meta property="og:image" content="https://medianigray.github.io/heir-agent-site/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
@@ -22,15 +34,34 @@ body{margin:0;background:var(--bg);color:var(--ink);
   "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;
+  padding:8px 16px;border-radius:0 0 6px 0;z-index:20;font-size:14px}
+.skip:focus{left:0;top:0;text-decoration:none}
 .layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
 aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
   padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
 .brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
-.group{margin:22px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.find{margin:14px 0 2px}
+.find input{width:100%;padding:6px 9px;font:inherit;font-size:13px;color:var(--ink);
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:6px}
+.group{margin:18px 0 4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
 nav a:hover{background:var(--bg-soft);text-decoration:none}
 nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+nav a[hidden]{display:none}
+.navd summary{display:none}
+@media (max-width:820px){
+  .navd{margin-top:8px}
+  .navd summary{display:flex;align-items:center;justify-content:space-between;
+    padding:9px 12px;font-size:14px;color:var(--ink);cursor:pointer;
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;list-style:none}
+  .navd summary::-webkit-details-marker{display:none}
+  .navd summary em{font-style:normal;color:var(--ink-2);font-size:12px}
+  .navd[open] summary{margin-bottom:6px}
+}
 main{flex:1;min-width:0;padding:44px 52px 96px}
 h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
 h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -47,12 +78,15 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospa
 pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
   padding:14px 16px;overflow-x:auto;margin:14px 0}
 pre code{background:none;padding:0;font-size:13px;line-height:1.7}
-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;
-  display:block;overflow-x:auto;white-space:nowrap}
+.tw{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
 th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
-td{white-space:normal}
-td:first-child{min-width:110px;white-space:nowrap}
+td:first-child{min-width:92px}
+.toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
+  padding:12px 16px;margin:18px 0 8px;font-size:14px}
+.toc b{display:block;font-size:12px;letter-spacing:.08em;color:var(--ink-2);margin-bottom:6px}
+.toc a{display:inline-block;margin:2px 12px 2px 0}
 hr{border:0;border-top:1px solid var(--line);margin:34px 0}
 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 30px}
 .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
@@ -67,57 +101,103 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 @media (max-width:820px){
   .layout{display:block}
   aside{position:static;width:auto;height:auto;border-right:0;
-    border-bottom:1px solid var(--line);padding:16px}
-  nav{display:flex;flex-wrap:wrap;gap:4px}
-  nav a{padding:4px 8px;font-size:13px}
-  .group{display:none}
-  main{padding:26px 18px 60px}
+    border-bottom:1px solid var(--line);padding:14px 12px}
+  nav{display:block}
+  nav a{display:inline-block;padding:4px 9px;font-size:13px;margin:0 2px 2px 0}
+  .group{margin:10px 0 2px;font-size:10px}
+  .find{margin:10px 0 0}
+  main{padding:24px 16px 56px}
   h1{font-size:24px}
-  table{white-space:normal}
+  table{min-width:0;font-size:13px}
+  th,td{padding:6px 8px}
+}
+@media print{
+  aside,.pager,.skip,.find,.toc{display:none!important}
+  .layout{display:block}
+  main{padding:0}
+  body{font-size:11pt;line-height:1.6}
+  h2{break-after:avoid}
+  a{color:#000;text-decoration:none}
+  pre{white-space:pre-wrap;border:1px solid #999}
+  table{font-size:9.5pt}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">跳到正文</a>
 <div class="layout">
 <aside>
   <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
-  <div class="group">总览</div><nav><a href="changelog.html">变更记录</a></nav>
-<div class="group">起步</div><nav><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></nav>
-<div class="group">运行</div><nav><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a></nav>
-<div class="group">传承</div><nav><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html" class="on">宣传排版校验题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a></nav>
-<div class="group">岗位</div><nav><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></nav>
-<div class="group">演进</div><nav><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></nav>
-<div class="group">部署</div><nav><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a></nav>
+  <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
+<details class="navd" id="navd" open><summary>站点目录<em>22 页</em></summary>
+<nav aria-label="站点导航">
+<div class="gblock"><div class="group">总览</div><a href="changelog.html">变更记录</a></div>
+<div class="gblock"><div class="group">起步</div><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div>
+<div class="gblock"><div class="group">运行</div><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a></div>
+<div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html" class="on" aria-current="page">宣传排版校验题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a></div>
+<div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></div>
+<div class="gblock"><div class="group">演进</div><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></div>
+<div class="gblock"><div class="group">部署</div><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a></div>
+</nav></details>
+  <div class="group" id="q-empty" hidden>没有匹配的页面</div>
 </aside>
-<main>
-<h1>宣传岗验收题 · 排版校验与同素材双版</h1>
+<main id="main">
+<h1 id="宣传岗验收题-排版校验与同素材双版">宣传岗验收题 · 排版校验与同素材双版</h1>
+<div class="toc"><b>本页目录</b><a href="#题一-推文格式校验-限时十分钟">题一：推文格式校验（限时十分钟）</a><a href="#题二-同素材双版-限时四十分钟">题二：同素材双版（限时四十分钟）</a><a href="#交付与留档">交付与留档</a></div>
 <blockquote><p>配套 <code>docs/交接手册-宣传-v1.md</code> 第八节。两题都过，交接才算完成。<br>判分只看<strong>格式与事实一致性</strong>，不看文采——文采不可标准化，格式错误会直接导致退回。</p></blockquote>
-<h2>题一：推文格式校验（限时十分钟）</h2>
+<h2 id="题一-推文格式校验-限时十分钟">题一：推文格式校验（限时十分钟）</h2>
 <p>下面是待发布的推文样例，<strong>含八处格式或事实问题</strong>。请逐条指出：问题在哪、为什么错、正确做法是什么。</p>
 <hr>
 <p><strong>样例（错误版，请勿按此排版）</strong></p>
 <blockquote><p><strong>信息工程学院举办公益讲座</strong><br>来源：信息工程学院 编辑：某某<br><br>近日，信息工程学院在实训楼举办"数字素养"公益讲座，主讲人张某某围绕网络素养与信息辨识展开讲解，现场约一百二十名同学参加。<br><br>〔配图：讲座现场全景〕<br><br>讲座结束后，同学们表示收获很大。学院表示将持续开展此类活动。<br><br>图片：某某<br>一审一校：某某<br><br>三审三校：某某<br>排版：某某</p></blockquote>
 <hr>
-<h3>标准答案（八处问题）</h3>
-<table><thead><tr><th>#</th><th>问题</th><th>为什么错</th><th>正确做法</th></tr></thead><tbody><tr><td>1</td><td>标题下设"来源 / 编辑"</td><td>那是<strong>官网稿</strong>的署名结构，推文不设这一条</td><td>删掉该行；推文署名只在文末落款</td></tr><tr><td>2</td><td>配图插在正文中间</td><td>推文配图统一放<strong>文末</strong>，正文保持纯文字</td><td>图片整体移到文末，按版面顺序排列</td></tr><tr><td>3</td><td>图下没有图说</td><td>图下必须有一行<strong>居中说明</strong>，否则读者不知图为何物</td><td>每张图下加一行说明（时间/场景/人物身份）</td></tr><tr><td>4</td><td>落款缺"二审二校"</td><td>落款是固定三段审校结构，<strong>不得缺级</strong></td><td>补齐一审、二审、三审三级署名</td></tr><tr><td>5</td><td>落款顺序颠倒（三审在前、排版在后）</td><td>固定顺序为：文字/图片/排版编辑在前，三级审校在后</td><td>按规范顺序重排</td></tr><tr><td>6</td><td>缺二维码</td><td>推文文末必须带二维码</td><td>文末补二维码</td></tr><tr><td>7</td><td>人名前后不一致（正文"张某某"、图说"张山"）</td><td>同一人两种写法，属事实错误</td><td>以正式通知为准统一写法，并留核定记录</td></tr><tr><td>8</td><td>正文未标注讲座时间</td><td>新闻要素缺失（何时），无法核实也无法留档</td><td>正文首句补"某月某日"</td></tr></tbody></table>
-<h3>判分</h3>
+<h3 id="标准答案-八处问题">标准答案（八处问题）</h3>
+<div class="tw"><table><thead><tr><th scope="col">#</th><th scope="col">问题</th><th scope="col">为什么错</th><th scope="col">正确做法</th></tr></thead><tbody><tr><td>1</td><td>标题下设"来源 / 编辑"</td><td>那是<strong>官网稿</strong>的署名结构，推文不设这一条</td><td>删掉该行；推文署名只在文末落款</td></tr><tr><td>2</td><td>配图插在正文中间</td><td>推文配图统一放<strong>文末</strong>，正文保持纯文字</td><td>图片整体移到文末，按版面顺序排列</td></tr><tr><td>3</td><td>图下没有图说</td><td>图下必须有一行<strong>居中说明</strong>，否则读者不知图为何物</td><td>每张图下加一行说明（时间/场景/人物身份）</td></tr><tr><td>4</td><td>落款缺"二审二校"</td><td>落款是固定三段审校结构，<strong>不得缺级</strong></td><td>补齐一审、二审、三审三级署名</td></tr><tr><td>5</td><td>落款顺序颠倒（三审在前、排版在后）</td><td>固定顺序为：文字/图片/排版编辑在前，三级审校在后</td><td>按规范顺序重排</td></tr><tr><td>6</td><td>缺二维码</td><td>推文文末必须带二维码</td><td>文末补二维码</td></tr><tr><td>7</td><td>人名前后不一致（正文"张某某"、图说"张山"）</td><td>同一人两种写法，属事实错误</td><td>以正式通知为准统一写法，并留核定记录</td></tr><tr><td>8</td><td>正文未标注讲座时间</td><td>新闻要素缺失（何时），无法核实也无法留档</td><td>正文首句补"某月某日"</td></tr></tbody></table></div>
+<h3 id="判分">判分</h3>
 <ul><li>指出 <strong>6 处及以上</strong>且"为什么错"说得清 → 通过；</li><li>只指出"落款不全""配图位置不对"这类表层问题、说不出规则依据 → 不通过；</li><li>把不涉及的问题也算进去（例如挑错别字当格式问题）→ 每多一条扣一分，扣完为止。</li></ul>
-<h2>题二：同素材双版（限时四十分钟）</h2>
+<h2 id="题二-同素材双版-限时四十分钟">题二：同素材双版（限时四十分钟）</h2>
 <p>给出同一份活动要素，要求产出<strong>官网稿</strong>与<strong>公众号版</strong>各一篇。</p>
-<h3>活动要素（示例，可按当次真实活动替换，但要素项不得减少）</h3>
-<table><thead><tr><th>要素</th><th>内容</th></tr></thead><tbody><tr><td>时间</td><td>某月某日上午</td></tr><tr><td>地点</td><td>学院实训楼</td></tr><tr><td>主办</td><td>学院学生工作办公室</td></tr><tr><td>参加人</td><td>各班级学生代表约一百人</td></tr><tr><td>主要内容</td><td>数字素养专题讲座，含案例讲解与现场答疑</td></tr><tr><td>成果</td><td>完成现场答疑十二例，形成问题清单一份</td></tr></tbody></table>
-<h3>判分表（八项，逐项打勾）</h3>
+<h3 id="活动要素-示例-可按当次真实活动替换-但要素项不得减少">活动要素（示例，可按当次真实活动替换，但要素项不得减少）</h3>
+<div class="tw"><table><thead><tr><th scope="col">要素</th><th scope="col">内容</th></tr></thead><tbody><tr><td>时间</td><td>某月某日上午</td></tr><tr><td>地点</td><td>学院实训楼</td></tr><tr><td>主办</td><td>学院学生工作办公室</td></tr><tr><td>参加人</td><td>各班级学生代表约一百人</td></tr><tr><td>主要内容</td><td>数字素养专题讲座，含案例讲解与现场答疑</td></tr><tr><td>成果</td><td>完成现场答疑十二例，形成问题清单一份</td></tr></tbody></table></div>
+<h3 id="判分表-八项-逐项打勾">判分表（八项，逐项打勾）</h3>
 <ul><li>[ ] 官网稿：标题下单列来源/编辑/作者/发布日期</li><li>[ ] 官网稿：文末干净，无落款、无二维码</li><li>[ ] 公众号版：无官网式署名条，署名只在文末落款</li><li>[ ] 公众号版：配图位置在文末，且每图有居中图说</li><li>[ ] 公众号版：落款三行编辑 + 三级审校齐全、顺序正确</li><li>[ ] 两版<strong>事实完全一致</strong>（时间、地点、主办、参加人数、成果口径不得一处一个说法）</li><li>[ ] 字数符合版面（官网约八百字内，推文按预留版面，不靠删信息凑字数）</li><li>[ ] 涉及人名与职务处，标注"已向学工办核定"或写明核定来源</li></ul>
-<h3>判分</h3>
+<h3 id="判分-2">判分</h3>
 <p>八项全过 → 通过；事实一致项不通过 → <strong>直接不通过</strong>（其余项再好也不能补）；其余项错一至两项 → 限期改后重判。</p>
-<h2>交付与留档</h2>
+<h2 id="交付与留档">交付与留档</h2>
 <ul><li>两题答卷与批改记录一并存档，作为交接完成的凭据；</li><li>若某条判据在实际批改中引起争议（例如"图说该写多长"），<strong>改判据本身</strong>，不要临场放宽标准；</li><li>批改中发现的共性问题，回填进交接手册第四节隐性知识，而不是只在新任者身上纠正一次。</li></ul>
 <div class="pager"><a href="handover-promo.html">← 宣传交接手册</a><a href="acceptance.html">验收包 →</a></div>
 <footer>
-  本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。
+  最近更新：<time datetime="2026-11-30">2026-11-30</time> · 本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。<br>
   线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
 </footer>
 </main>
 </div>
+
+<script>
+(function(){
+  // 手机上目录默认收起，桌面端 summary 不显示（媒体查询控制显隐）
+  var d = document.getElementById('navd');
+  if (d && window.matchMedia('(max-width:820px)').matches) d.removeAttribute('open');
+  var q = document.getElementById('q');
+  if (!q) return;
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.gblock'));
+  q.addEventListener('input', function(){
+    var v = q.value.trim().toLowerCase(), shownTotal = 0;
+    if (v && d) d.setAttribute('open', '');
+    blocks.forEach(function(b){
+      var shown = 0;
+      Array.prototype.slice.call(b.querySelectorAll('a')).forEach(function(a){
+        var hit = !v || a.textContent.toLowerCase().indexOf(v) > -1;
+        a.hidden = !hit;
+        if (hit) { shown++; shownTotal++; }
+      });
+      b.hidden = shown === 0;
+    });
+    var tip = document.getElementById('q-empty');
+    if (tip) tip.hidden = shownTotal > 0;
+  });
+})();
+</script>
+
 </body>
 </html>

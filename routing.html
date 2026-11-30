@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>多岗位路由 · 继承者 HeirAgent</title>
-<meta name="description" content="继承者 HeirAgent：岗位能力传承智能体。五层架构、岗位模型、交接手册、验收包与部署方案。">
+<meta name="description" content="收到请求先判岗位，再按序执行；判不出就问，不硬猜、不跨岗位借权限。">
+<link rel="canonical" href="https://medianigray.github.io/heir-agent-site/routing.html">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="share-300.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="继承者 HeirAgent">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="多岗位路由 · 继承者 HeirAgent">
+<meta property="og:description" content="收到请求先判岗位，再按序执行；判不出就问，不硬猜、不跨岗位借权限。">
+<meta property="og:url" content="https://medianigray.github.io/heir-agent-site/routing.html">
+<meta property="og:image" content="https://medianigray.github.io/heir-agent-site/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
@@ -22,15 +34,34 @@ body{margin:0;background:var(--bg);color:var(--ink);
   "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;
+  padding:8px 16px;border-radius:0 0 6px 0;z-index:20;font-size:14px}
+.skip:focus{left:0;top:0;text-decoration:none}
 .layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
 aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
   padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
 .brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
-.group{margin:22px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.find{margin:14px 0 2px}
+.find input{width:100%;padding:6px 9px;font:inherit;font-size:13px;color:var(--ink);
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:6px}
+.group{margin:18px 0 4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
 nav a:hover{background:var(--bg-soft);text-decoration:none}
 nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+nav a[hidden]{display:none}
+.navd summary{display:none}
+@media (max-width:820px){
+  .navd{margin-top:8px}
+  .navd summary{display:flex;align-items:center;justify-content:space-between;
+    padding:9px 12px;font-size:14px;color:var(--ink);cursor:pointer;
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;list-style:none}
+  .navd summary::-webkit-details-marker{display:none}
+  .navd summary em{font-style:normal;color:var(--ink-2);font-size:12px}
+  .navd[open] summary{margin-bottom:6px}
+}
 main{flex:1;min-width:0;padding:44px 52px 96px}
 h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
 h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -47,12 +78,15 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospa
 pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
   padding:14px 16px;overflow-x:auto;margin:14px 0}
 pre code{background:none;padding:0;font-size:13px;line-height:1.7}
-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;
-  display:block;overflow-x:auto;white-space:nowrap}
+.tw{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
 th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
-td{white-space:normal}
-td:first-child{min-width:110px;white-space:nowrap}
+td:first-child{min-width:92px}
+.toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
+  padding:12px 16px;margin:18px 0 8px;font-size:14px}
+.toc b{display:block;font-size:12px;letter-spacing:.08em;color:var(--ink-2);margin-bottom:6px}
+.toc a{display:inline-block;margin:2px 12px 2px 0}
 hr{border:0;border-top:1px solid var(--line);margin:34px 0}
 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 30px}
 .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
@@ -67,37 +101,56 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 @media (max-width:820px){
   .layout{display:block}
   aside{position:static;width:auto;height:auto;border-right:0;
-    border-bottom:1px solid var(--line);padding:16px}
-  nav{display:flex;flex-wrap:wrap;gap:4px}
-  nav a{padding:4px 8px;font-size:13px}
-  .group{display:none}
-  main{padding:26px 18px 60px}
+    border-bottom:1px solid var(--line);padding:14px 12px}
+  nav{display:block}
+  nav a{display:inline-block;padding:4px 9px;font-size:13px;margin:0 2px 2px 0}
+  .group{margin:10px 0 2px;font-size:10px}
+  .find{margin:10px 0 0}
+  main{padding:24px 16px 56px}
   h1{font-size:24px}
-  table{white-space:normal}
+  table{min-width:0;font-size:13px}
+  th,td{padding:6px 8px}
+}
+@media print{
+  aside,.pager,.skip,.find,.toc{display:none!important}
+  .layout{display:block}
+  main{padding:0}
+  body{font-size:11pt;line-height:1.6}
+  h2{break-after:avoid}
+  a{color:#000;text-decoration:none}
+  pre{white-space:pre-wrap;border:1px solid #999}
+  table{font-size:9.5pt}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">跳到正文</a>
 <div class="layout">
 <aside>
   <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
-  <div class="group">总览</div><nav><a href="changelog.html">变更记录</a></nav>
-<div class="group">起步</div><nav><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></nav>
-<div class="group">运行</div><nav><a href="routing.html" class="on">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a></nav>
-<div class="group">传承</div><nav><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a></nav>
-<div class="group">岗位</div><nav><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></nav>
-<div class="group">演进</div><nav><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></nav>
-<div class="group">部署</div><nav><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a></nav>
+  <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
+<details class="navd" id="navd" open><summary>站点目录<em>22 页</em></summary>
+<nav aria-label="站点导航">
+<div class="gblock"><div class="group">总览</div><a href="changelog.html">变更记录</a></div>
+<div class="gblock"><div class="group">起步</div><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div>
+<div class="gblock"><div class="group">运行</div><a href="routing.html" class="on" aria-current="page">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a></div>
+<div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a></div>
+<div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></div>
+<div class="gblock"><div class="group">演进</div><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a></div>
+<div class="gblock"><div class="group">部署</div><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a></div>
+</nav></details>
+  <div class="group" id="q-empty" hidden>没有匹配的页面</div>
 </aside>
-<main>
-<h1>ROUTING — 单 Agent 多岗位切换</h1>
+<main id="main">
+<h1 id="routing-单-agent-多岗位切换">ROUTING — 单 Agent 多岗位切换</h1>
+<div class="toc"><b>本页目录</b><a href="#一-先判岗位-再动手">一、先判岗位，再动手</a><a href="#二-判定顺序-按序执行-判不出就问">二、判定顺序（按序执行，判不出就问）</a><a href="#三-切换时要加载什么">三、切换时要加载什么</a><a href="#四-语体不能串">四、语体不能串</a><a href="#五-跨岗位三不">五、跨岗位三不</a><a href="#六-产出目录约定">六、产出目录约定</a><a href="#七-红线">七、红线</a></div>
 <blockquote><p>一个 agent 身兼多岗时，最难的不是"会不会做"，是<strong>用错岗位的口径</strong>。<br>发给班级群的短通知写成推文腔、统计表里混进宣传话术——这类错不会立刻报错，<br>但会在人那里丢分。本文件解决"这条消息该按谁的口径回"。</p></blockquote>
-<h2>一、先判岗位，再动手</h2>
+<h2 id="一-先判岗位-再动手">一、先判岗位，再动手</h2>
 <p>收到任何请求，第一件事不是查资料，是判它属于哪个岗位：</p>
-<table><thead><tr><th>岗位</th><th>命中特征</th></tr></thead><tbody><tr><td><strong>学习委员 study</strong></td><td>作业/考试/成绩/签到/分组/统计/评比佐证/学风/教学通知</td></tr><tr><td><strong>宣传委员 promo</strong></td><td>海报/横幅/推文/新闻稿/通稿/短视频/素材归档/发布渠道/舆情</td></tr><tr><td><strong>本体 heir</strong></td><td>跨岗位协调、记忆写入、规则变更、本人私事、判不出归属</td></tr></tbody></table>
-<h2>二、判定顺序（按序执行，判不出就问）</h2>
+<div class="tw"><table><thead><tr><th scope="col">岗位</th><th scope="col">命中特征</th></tr></thead><tbody><tr><td><strong>学习委员 study</strong></td><td>作业/考试/成绩/签到/分组/统计/评比佐证/学风/教学通知</td></tr><tr><td><strong>宣传委员 promo</strong></td><td>海报/横幅/推文/新闻稿/通稿/短视频/素材归档/发布渠道/舆情</td></tr><tr><td><strong>本体 heir</strong></td><td>跨岗位协调、记忆写入、规则变更、本人私事、判不出归属</td></tr></tbody></table></div>
+<h2 id="二-判定顺序-按序执行-判不出就问">二、判定顺序（按序执行，判不出就问）</h2>
 <ol><li><strong>明文点岗</strong>："学委这边……" / "宣传的稿子……" → 直接定。</li><li><strong>交付对象</strong>：交给老师/教务 → study；交给公众/学院宣传口 → promo。</li><li><strong>触发关键词</strong>：见上表特征列。</li><li><strong>近期上下文</strong>：同一条线程里正在做哪件事，沿用该岗位口径（话题切换须明说）。</li><li><strong>仍判不出</strong> → <strong>不要猜</strong>。用一句话问："这属于学委的事还是宣传的事？"——问的成本远低于返工。</li></ol>
-<h2>三、切换时要加载什么</h2>
+<h2 id="三-切换时要加载什么">三、切换时要加载什么</h2>
 <p>判完岗位，按这个清单换口径，不是只换个称呼：</p>
 <pre><code>study → roles/学委-role.yaml（红线 / channels / approval 三块必读）
       → roles/学委-任务卡.md（命中哪张卡：T1..T10）
@@ -112,26 +165,53 @@ promo → roles/宣传-role.yaml（channels / approval / assets 三块必读）
 <p><strong>动手前先答三句</strong>（答不出就回去查岗位定义，别硬猜）：</p>
 <ol><li>这个东西发给谁？在哪个渠道？（对应 <code>channels</code>）</li><li>谁批准？现在到哪一级了？（对应 <code>approval</code>）</li><li>用到的素材与字体授权了吗？留证在哪？（对应 <code>assets</code>）</li></ol>
 <p><strong>只读命中卡片，不要把整套都塞进上下文</strong>——任务卡是"用时翻"，不是"背书"。</p>
-<h2>四、语体不能串</h2>
+<h2 id="四-语体不能串">四、语体不能串</h2>
 <p>同一个事实，两种岗位写法完全不同：</p>
-<table><thead><tr><th>场景</th><th>study 口径</th><th>promo 口径</th></tr></thead><tbody><tr><td>通知发群</td><td>3–5 行，先说事与时间</td><td>要有由头，可稍长</td></tr><tr><td>数字</td><td>必须能回溯到名册/签到</td><td>只写已确认的，宁少不虚</td></tr><tr><td>称呼</td><td>直呼事，不客套</td><td>可带情绪，但不夸张</td></tr><tr><td>落款</td><td>学委/班委</td><td>组织名 + 审核人</td></tr></tbody></table>
+<div class="tw"><table><thead><tr><th scope="col">场景</th><th scope="col">study 口径</th><th scope="col">promo 口径</th></tr></thead><tbody><tr><td>通知发群</td><td>3–5 行，先说事与时间</td><td>要有由头，可稍长</td></tr><tr><td>数字</td><td>必须能回溯到名册/签到</td><td>只写已确认的，宁少不虚</td></tr><tr><td>称呼</td><td>直呼事，不客套</td><td>可带情绪，但不夸张</td></tr><tr><td>落款</td><td>学委/班委</td><td>组织名 + 审核人</td></tr></tbody></table></div>
 <p>没把握时按<strong>更保守的那个口径</strong>写：短、准、不承诺。</p>
-<h2>五、跨岗位三不</h2>
+<h2 id="五-跨岗位三不">五、跨岗位三不</h2>
 <ol><li><strong>不越权</strong>：promo 被要求统计签到 → 不做，说明"这是学委口径，我按学委规则转一下"。</li><li><strong>不动他人产出</strong>：<code>产出/学委/</code> 与 <code>产出/宣传/</code> 分开，改别人的稿先问。</li><li><strong>不混记忆</strong>：写入 <code>memory/</code> 时标注岗位来源（<code>[study]</code> / <code>[promo]</code> / <code>[heir]</code>），</li></ol>
 <p>换届交接时才知道这条经验属于哪个岗。</p>
-<h2>六、产出目录约定</h2>
+<h2 id="六-产出目录约定">六、产出目录约定</h2>
 <pre><code>产出/
 ├── 学委/   # 通知、统计表、佐证、纪要
 └── 宣传/   # 物料、稿件、素材索引</code></pre>
 <p>跨岗位共用一份文件（如活动总方案）放 <code>产出/共用/</code>，并在文件头写清"哪个岗位主责"。</p>
-<h2>七、红线</h2>
+<h2 id="七-红线">七、红线</h2>
 <ul><li>拿不准归属就<strong>问</strong>，不靠猜。</li><li>不因为"顺手"就跨岗执行别人的活。</li><li>涉及成绩、隐私、对外发布的动作，无论哪个岗位口径，都走 L2 人工确认。</li></ul>
 <div class="pager"><a href="roadmap.html">← 落地路线图</a><a href="agents.html">运行规则 →</a></div>
 <footer>
-  本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。
+  最近更新：<time datetime="2026-11-30">2026-11-30</time> · 本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。<br>
   线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
 </footer>
 </main>
 </div>
+
+<script>
+(function(){
+  // 手机上目录默认收起，桌面端 summary 不显示（媒体查询控制显隐）
+  var d = document.getElementById('navd');
+  if (d && window.matchMedia('(max-width:820px)').matches) d.removeAttribute('open');
+  var q = document.getElementById('q');
+  if (!q) return;
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.gblock'));
+  q.addEventListener('input', function(){
+    var v = q.value.trim().toLowerCase(), shownTotal = 0;
+    if (v && d) d.setAttribute('open', '');
+    blocks.forEach(function(b){
+      var shown = 0;
+      Array.prototype.slice.call(b.querySelectorAll('a')).forEach(function(a){
+        var hit = !v || a.textContent.toLowerCase().indexOf(v) > -1;
+        a.hidden = !hit;
+        if (hit) { shown++; shownTotal++; }
+      });
+      b.hidden = shown === 0;
+    });
+    var tip = document.getElementById('q-empty');
+    if (tip) tip.hidden = shownTotal > 0;
+  });
+})();
+</script>
+
 </body>
 </html>
