@@ -143,7 +143,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 </aside>
 <main id="main">
 <h1 id="岗位包规范-换一届-换部门-换组织-复制这套而不是重写">岗位包规范：换一届、换部门、换组织，复制这套而不是重写</h1>
-<div class="toc"><b>本页目录</b><a href="#一-一个岗位包由什么组成">一、一个岗位包由什么组成</a><a href="#二-pack-段-包的身份证">二、pack 段：包的身份证</a><a href="#三-三种复用场景-只改一处">三、三种复用场景，只改一处</a><a href="#四-一条命令生成新包">四、一条命令生成新包</a><a href="#五-转正三步-每次都要跑">五、转正三步（每次都要跑）</a><a href="#六-边界-这套包不能替你做什么">六、边界（这套包不能替你做什么）</a></div>
+<div class="toc"><b>本页目录</b><a href="#一-一个岗位包由什么组成">一、一个岗位包由什么组成</a><a href="#二-pack-段-包的身份证">二、pack 段：包的身份证</a><a href="#三-三种复用场景-只改一处">三、三种复用场景，只改一处</a><a href="#四-一条命令生成新包">四、一条命令生成新包</a><a href="#五-转正三步-每次都要跑">五、转正三步（每次都要跑）</a><a href="#六-边界-这套包不能替你做什么">六、边界（这套包不能替你做什么）</a><a href="#和组织档案的分工">和组织档案的分工</a></div>
 <p>这套工程原本只为"一个班的六岗"服务。真正要通用，靠的不是把文档写得更长，而是把每个岗位做成<strong>可复制的包</strong>，并让复制这件事有判据、可校验、不造假。</p>
 <h2 id="一-一个岗位包由什么组成">一、一个岗位包由什么组成</h2>
 <div class="tw"><table><thead><tr><th scope="col">文件</th><th scope="col">作用</th><th scope="col">缺了会怎样</th></tr></thead><tbody><tr><td><code>&lt;岗位&gt;-role.yaml</code></td><td>职责、红线、渠道、审批、决策规则、边界</td><td>无判定依据，请求只能靠人现场拍</td></tr><tr><td><code>&lt;岗位&gt;-SOP.md</code></td><td>高频动作怎么做、回执怎么写</td><td>同样的事每次做法不同</td></tr><tr><td><code>&lt;岗位&gt;-任务卡.md</code></td><td>任务清单与完成判据</td><td>新人不知道"做到什么算完"</td></tr><tr><td><code>&lt;岗位&gt;-资料/索引.md</code></td><td>资料在哪、谁的、多久更新</td><td>换届后资料失联</td></tr><tr><td>交接手册（可选）</td><td>隐性知识与验收题</td><td>只到"能干活"，到不了"能传下去"</td></tr></tbody></table></div>
@@ -179,6 +179,8 @@ python3 deploy/scripts/dryrun.py</code></pre>
 <h2 id="六-边界-这套包不能替你做什么">六、边界（这套包不能替你做什么）</h2>
 <ul><li><strong>不能替你定职责</strong>。复制出来的是结构，条文必须本人写，写完才算 <code>ready</code>。</li><li><strong>不能替你签字</strong>。<code>who_signs</code> 写的是人，不是"待确认"。</li><li><strong>不能证明能力已传承</strong>。包的完整性只说明"材料齐"，能不能接住活，要靠交接手册第八节的验收题真跑一遍。</li><li><strong>不能跨组织照抄红线</strong>。红线随组织制度走，抄来的红线等于没有。</li></ul>
 <p>一句话：<strong>包是可复制的骨架，事实是不可复制的部分。</strong></p>
+<h2 id="和组织档案的分工">和组织档案的分工</h2>
+<p>岗位包说「这个职务怎么干」，<code>workspace/org.yaml</code> 说「这个组织认不认」：红线来源、兜底方、换届节奏都在档案里。换组织先改档案（见 <code>docs/组织适配.md</code>），再动岗位包。</p>
 <div class="pager"><a href="cloud-run.html">← 云开发实测</a><a href="receipt-samples.html">回执样例库 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。<br>

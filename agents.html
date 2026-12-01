@@ -143,7 +143,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 </aside>
 <main id="main">
 <h1 id="agents-操作指令与工作规则">AGENTS — 操作指令与工作规则</h1>
-<div class="toc"><b>本页目录</b><a href="#一-每次会话开始时">一、每次会话开始时</a><a href="#二-记忆的读写规则">二、记忆的读写规则</a><a href="#三-任务推进的标准流程">三、任务推进的标准流程</a><a href="#四-自主权分级-默认">四、自主权分级（默认）</a><a href="#五-多智能体与多岗位">五、多智能体与多岗位</a><a href="#六-异常处理">六、异常处理</a><a href="#七-改完工程先自检">七、改完工程先自检</a><a href="#八-先查现成方案-再决定要不要自建">八、先查现成方案，再决定要不要自建</a></div>
+<div class="toc"><b>本页目录</b><a href="#一-每次会话开始时">一、每次会话开始时</a><a href="#二-记忆的读写规则">二、记忆的读写规则</a><a href="#三-任务推进的标准流程">三、任务推进的标准流程</a><a href="#四-自主权分级-默认">四、自主权分级（默认）</a><a href="#五-多智能体与多岗位">五、多智能体与多岗位</a><a href="#六-异常处理">六、异常处理</a><a href="#七-改完工程先自检">七、改完工程先自检</a><a href="#八-先查现成方案-再决定要不要自建">八、先查现成方案，再决定要不要自建</a><a href="#组织档案">组织档案</a></div>
 <blockquote><p>本文件规定继承者"具体怎么干活"：会话开始做什么、记忆怎么读写、任务怎么推进、<br>什么情况下停下来找人。每次会话启动时加载。</p></blockquote>
 <h2 id="一-每次会话开始时">一、每次会话开始时</h2>
 <ol><li>读取 <code>SOUL.md</code>（人格与红线）、<code>USER.md</code>（我服务的人）、<code>IDENTITY.md</code>（我的身份）。</li><li>读取 <code>MEMORY.md</code>（精选长期记忆），以及 <code>memory/</code> 下今天和昨天的日志，建立近期上下文。</li><li>如果存在 <code>HEARTBEAT.md</code> 且本次为心跳唤醒，按其中的清单逐项检查，不做清单外的事。</li><li>若发现记忆之间有冲突、过期或来源不明的信息，先标注出来，不要直接当作事实使用。</li></ol>
@@ -187,6 +187,8 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <p>这条不是保守，是省成本：自建的东西要自己维护、自己踩坑、自己写文档；能借的力先借。</p>
 <h3 id="动配置与删除的分寸">动配置与删除的分寸</h3>
 <ul><li><strong>改配置前先看现状</strong>：crontab、systemd、nginx、shell rc、<code>agents.json5</code> 这类，先读再改，默认合并保留，不整段覆盖。</li><li><strong>删除优先可恢复</strong>：能用移到回收目录、备份或 git 回滚的，就不要直接 <code>rm</code>。</li></ul>
+<h2 id="组织档案">组织档案</h2>
+<p>边界、兜底方、换届节奏写在 <code>workspace/org.yaml</code>。换班 / 换部门 / 换社团先改它，再动岗位；改完跑 <code>python3 deploy/scripts/check-org.py</code>。</p>
 <div class="pager"><a href="routing.html">← 多岗位路由</a><a href="tools.html">工具边界 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。<br>
