@@ -143,7 +143,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 </aside>
 <main id="main">
 <h1 id="这不是班级系统">这不是班级系统</h1>
-<div class="toc"><b>本页目录</b><a href="#一-系统里到底有哪几个单位">一、系统里到底有哪几个单位</a><a href="#二-已经跑通的三套样本">二、已经跑通的三套样本</a><a href="#三-什么活儿适合套这个框架">三、什么活儿适合套这个框架</a><a href="#四-把你自己那个职务放进来">四、把你自己那个职务放进来</a><a href="#五-为通用性做的两处改动-本轮">五、为通用性做的两处改动（本轮）</a><a href="#六-还没做到底的地方">六、还没做到底的地方</a></div>
+<div class="toc"><b>本页目录</b><a href="#一-系统里到底有哪几个单位">一、系统里到底有哪几个单位</a><a href="#二-已经跑通的三套样本">二、已经跑通的三套样本</a><a href="#三-什么活儿适合套这个框架">三、什么活儿适合套这个框架</a><a href="#四-把你自己那个职务放进来">四、把你自己那个职务放进来</a><a href="#五-为通用性做的改动">五、为通用性做的改动</a><a href="#六-还没做到底的地方">六、还没做到底的地方</a></div>
 <blockquote><p>内核只有一件事：<strong>一个职务换了人，上一任的经验别跟着人一起走。</strong><br>班级是第一个样本，不是这个系统的定义。</p></blockquote>
 <h2 id="一-系统里到底有哪几个单位">一、系统里到底有哪几个单位</h2>
 <p>四层，任何职务都能往里放：</p>
@@ -164,13 +164,15 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <p>四件事，缺一件就跑不通（跑 <code>clone-org.py</code> 会生成待填清单，逐行告诉你在哪填）：</p>
 <ol><li>组织是谁、编制几岗、出事找谁（<code>org.yaml</code>）。</li><li>每岗职责 3–5 条、红线 ≥3 条、什么事必须谁签字（<code>roles/</code>）。</li><li>判据表：一条请求进来，按什么顺序判归谁（<code>ROUTING.md</code>）。</li><li>10–20 条真实请求做样本，含该拒的和该拆的（<code>scenarios/</code>）。</li></ol>
 <p>填完跑 <code>check-org.py</code> → <code>check-routing.py</code> → <code>dryrun.py</code>，三关都过才算能用。</p>
-<h2 id="五-为通用性做的两处改动-本轮">五、为通用性做的两处改动（本轮）</h2>
+<h2 id="五-为通用性做的改动">五、为通用性做的改动</h2>
+<p><strong>模板不再写组织称呼</strong>。八个模板里原来写着"班级群""辅导员""班委群"，换组织就得逐个改模板——那不叫通用，叫换个地方硬编码。现在模板只写 <code>{{工作群}}</code> <code>{{内部群}}</code> <code>{{上级}}</code> <code>{{成员}}</code>，具体叫什么由场景文件的 <code>labels</code> 决定：班级渲染出"班级群/辅导员/同学"，部门渲染出"部门群/分管辅导员/成员"，单岗渲染出"组内群/实验室负责人/同组同学"。同一份模板，三套说法。</p>
+<p><strong>执行器认环境变量</strong>。<code>HEIR_PROFILE=deploy/scenarios/single.json</code> 设一次，副本里就不用每次传 <code>--profile</code>。不传也没有环境变量时，仍然退到班级样本（这是"默认样本"，不是"默认语义"，代码注释和 <code>--help</code> 都写清了）。</p>
 <p><strong>红线触发说法</strong>。红线写得规整，请求说的是口语，两边字面不重合就会漏判：红线写"不擅自把设备借给非本室人员"，请求说"外组的人来借钥匙，直接给他"。现在岗包里可以另给一份 <code>red_line_triggers</code>（口语说法清单），演练先拿它比，比不中再走原来的字面重合判据。单岗示例接了这层之后，演练从 4/10 变成 10/10。</p>
 <p><strong>判据表最少六步</strong>。岗少的时候原来的生成器只会出五步（点岗 → 关键词 → 边界 → 上下文 → 问人），把"对谁做"整层漏掉。现在固定补一行"对象"，单岗也有六步。</p>
 <h2 id="六-还没做到底的地方">六、还没做到底的地方</h2>
-<p>如实写在这里，别当它已经通用：</p>
-<ul><li><strong>执行器的默认场景还是班级</strong>：<code>heir-exec.py</code> 不传 <code>--profile</code> 时读 <code>deploy/scenarios/class.json</code>，八个模板里也还留着"班级群""辅导员"这类字样。换组织要显式传参，模板文字得自己改。</li><li><strong>文档主角仍是班级</strong>：README 的三条命令、交接包里的 30 天路线，写的是班级那条链路。</li><li><strong>只有班级那套是真的</strong>：部门与单岗都是示例组织、虚拟角色，红线来源标着"示例制度"。它们证明结构能用，不证明业务上真跑过。</li><li><strong>单岗示例的演练题是我编的</strong>：10 条覆盖了借还、归档、报修、拒收押金、拒发密码，但不是真实实验室的说话方式。</li></ul>
-<p>下一步的方向是把执行器与模板从班级语义里摘出来（模板分"通用"与"班级专用"两套），而不是继续往班级那套加功能。</p>
+<p>模板层已经解绑了，2026-12-01 起 <code>check-generic.py</code> 会盯着它（模板里出现"班级/辅导员/同学"任一个词就失败）。剩下这四条属实：</p>
+<ul><li><strong>默认场景仍是班级样本</strong>：不传 <code>--profile</code>、也没设 <code>HEIR_PROFILE</code> 时读 <code>deploy/scenarios/class.json</code>。这只是兜底，但它仍然意味着"开箱默认是班级"。</li><li><strong>文档主角仍是班级</strong>：README 的三条命令、交接包里那份 30 天路线，讲的是班级那条链路。</li><li><strong>只有班级那套是真的</strong>：部门与单岗都是示例组织、虚拟角色，红线来源标着"示例制度"。它们证明结构能用，不证明业务上真跑过。</li><li><strong>单岗示例的演练题是我编的</strong>：10 条覆盖了借还、归档、报修、拒收押金、拒发密码，但不是真实实验室的说话方式。</li></ul>
+<p>下一步：让"开箱"也不带班级语义——把班级样本整体挪到 <code>examples/</code>，<code>workspace/</code> 只留一份空壳组织，谁用谁填。</p>
 <div class="pager"><a href="index.html">← 概览</a><a href="blueprint.html">五层蓝图 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。<br>
