@@ -183,6 +183,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <p>岗位从两个变六个，日志最先乱的地方不是内容，是<strong>归属</strong>：一条"发错群"的坑，到底算学委的还是宣传的？</p>
 <h3 id="8-1-标签-写在每条经验的第一行">8.1 标签（写在每条经验的第一行）</h3>
 <div class="tw"><table><thead><tr><th scope="col">标签</th><th scope="col">归属</th><th scope="col">典型坑</th></tr></thead><tbody><tr><td><code>[study]</code></td><td>学习委员</td><td>通知口径错、作业催交漏人、成绩外泄</td></tr><tr><td><code>[promo]</code></td><td>宣传委员</td><td>排版返工、素材授权、发布时机</td></tr><tr><td><code>[monitor]</code></td><td>班长</td><td>请假流程、报送口径、突发事件定性</td></tr><tr><td><code>[discipline]</code></td><td>纪律委员</td><td>考勤登记口径、点名分寸</td></tr><tr><td><code>[life]</code></td><td>生活委员</td><td>班费票据、垫付、采购比价</td></tr><tr><td><code>[league]</code></td><td>团支书</td><td>团务数据、评议流程、志愿记录</td></tr><tr><td><code>[heir]</code></td><td>本体</td><td>跨岗规则、记忆写法、判不出的归属</td></tr></tbody></table></div>
+<p>校验：<code>python3 deploy/scripts/check-memory-tags.py</code>（默认扫 <code>workspace/memory/</code>，有一条不带标签就退出 1；没有真实日志时跳过、不误报）。这是 <code>check-evolution.sh</code> 的第 8 项，跑 <code>selftest.sh</code> 时自动带上。</p>
 <h3 id="8-2-归属三问-按序-答到哪个就归哪个">8.2 归属三问（按序，答到哪个就归哪个）</h3>
 <ol><li><strong>这个动作是谁最后拍板的？</strong> 谁签字、谁对外、谁经手钱，就归谁。中间帮忙的不算。</li><li><strong>跨了两岗？</strong> 归"拍板那一岗"，另一岗在回写处留一行交叉引用（<code>另见 [promo] 同类</code>），不写第二份。</li><li><strong>判不出？</strong> 归 <code>[heir]</code>，并在提炼时先修判据（<code>ROUTING.md</code> 的命中特征），而不是硬塞给某一岗。</li></ol>
 <h3 id="8-3-提炼时的落点规则">8.3 提炼时的落点规则</h3>
