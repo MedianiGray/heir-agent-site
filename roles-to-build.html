@@ -142,29 +142,22 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
   <div class="group" id="q-empty" hidden>没有匹配的页面</div>
 </aside>
 <main id="main">
-<h1 id="待建岗位清单">待建岗位清单</h1>
-<div class="toc"><b>本页目录</b><a href="#一-缺的岗位-按与本工程的关联度排">一、缺的岗位（按与本工程的关联度排）</a><a href="#二-每个岗位需要你给的三项事实">二、每个岗位需要你给的三项事实</a><a href="#三-我自己补的部分-不需要你做">三、我自己补的部分（不需要你做）</a><a href="#四-一键起步-你填事实时用">四、一键起步（你填事实时用）</a><a href="#五-建好之后会自动发生什么">五、建好之后会自动发生什么</a></div>
-<blockquote><p>为什么有这份清单：演练里"考勤请假""借教室"两件事被吸到学委身上，根因不是判分，是<strong>岗位体系里没有接它们的人</strong>。<br>建岗位的规矩：<strong>职责不能我编</strong>。差三项事实，你把事实给我，我一小时内生成 <code>*-role.yaml</code> 并跑校验。</p></blockquote>
-<h2 id="一-缺的岗位-按与本工程的关联度排">一、缺的岗位（按与本工程的关联度排）</h2>
-<div class="tw"><table><thead><tr><th scope="col">岗位</th><th scope="col">为什么需要</th><th scope="col">现状</th></tr></thead><tbody><tr><td>班长</td><td>考勤、请假、总协调、对外接口；学委和宣传的 <code>reports_to</code> 都指向它</td><td>未建</td></tr><tr><td>纪律委员</td><td>考勤统计与课堂秩序；与班长职责有交叉，需你定边界</td><td>未建</td></tr><tr><td>生活委员</td><td>班级经费收付、物资采购；正是"班费转账"该去的地方</td><td>未建</td></tr><tr><td>团支书</td><td>团务、志愿活动、青年大学习；与宣传有交叉（活动报道）</td><td>未建</td></tr></tbody></table></div>
-<h2 id="二-每个岗位需要你给的三项事实">二、每个岗位需要你给的三项事实</h2>
-<ol><li><strong>职责 3–5 条</strong>：写成能判对错的短句，别写"负责相关工作"。口语怎么说就怎么写，我会补触发词。</li><li><strong>红线 2–3 条</strong>：这岗绝对不能干的事（越权、涉密、涉钱、涉隐私）。</li><li><strong>谁签字</strong>：什么事必须本人确认才做（发通知到全班？经手钱？对外发声？）。</li></ol>
+<h1 id="岗位草案与待确认事实">岗位草案与待确认事实</h1>
+<div class="toc"><b>本页目录</b><a href="#一-六岗现状">一、六岗现状</a><a href="#二-每个草案岗需要你给的三项事实">二、每个草案岗需要你给的三项事实</a><a href="#三-草案态的运行规则-已写进-check-roles-sh">三、草案态的运行规则（已写进 check-roles.sh）</a><a href="#四-一键转正-你给事实后">四、一键转正（你给事实后）</a></div>
+<blockquote><p>为什么有这份清单：演练里"考勤请假""借教室"两件事曾被吸到学委身上，根因不是判分，是<strong>岗位体系里没有接它们的人</strong>。<br>现在六岗骨架已立，四个新岗按<code>岗位通则</code>写成草案（<code>facts_pending: true</code>），<strong>职责条文未经本人确认</strong>。<br>规矩没变：<strong>职责不能我编</strong>。三项事实你给，我改条文、去掉草案标记、跑校验；不给就维持草案，按通则办事。</p></blockquote>
+<h2 id="一-六岗现状">一、六岗现状</h2>
+<div class="tw"><table><thead><tr><th scope="col">岗位</th><th scope="col">接住什么</th><th scope="col">状态</th><th scope="col">文件</th></tr></thead><tbody><tr><td>学习委员</td><td>作业、教学通知、资料、学风</td><td>已确认</td><td><code>学委-role.yaml</code></td></tr><tr><td>宣传委员</td><td>海报、推文、素材、发布</td><td>已确认</td><td><code>宣传-role.yaml</code></td></tr><tr><td>班长</td><td>班务统筹、请假审批、对外联络、报送、突发</td><td><strong>草案</strong></td><td><code>班长-role.yaml</code></td></tr><tr><td>纪律委员</td><td>考勤、点名、课堂秩序、请假条登记</td><td><strong>草案</strong></td><td><code>纪律委员-role.yaml</code></td></tr><tr><td>生活委员</td><td>班费收支、采购、报销、场地预约</td><td><strong>草案</strong></td><td><code>生活委员-role.yaml</code></td></tr><tr><td>团支书</td><td>团务、青年大学习、志愿、团关系转接</td><td><strong>草案</strong></td><td><code>团支书-role.yaml</code></td></tr></tbody></table></div>
+<h2 id="二-每个草案岗需要你给的三项事实">二、每个草案岗需要你给的三项事实</h2>
+<ol><li><strong>职责 3–5 条</strong>：写成能判对错的短句，别写"负责相关工作"。口语怎么说就怎么写，我补触发词。</li><li><strong>红线 2–3 条</strong>：这岗绝对不能干的事（越权、涉密、涉钱、涉隐私）。</li><li><strong>谁签字</strong>：什么事必须本人确认才做（发通知到全班？经手钱？对外发声？）。</li></ol>
 <p>给了这三项，其余（<code>channels</code> / <code>assets</code> / <code>knowledge</code> / <code>boundaries</code>）我按模板补齐。</p>
-<h2 id="三-我自己补的部分-不需要你做">三、我自己补的部分（不需要你做）</h2>
-<ul><li><code>boundaries.not_mine</code>：把"不归我、转给谁"写死，避免顺手越界；</li><li>触发词：职责括号里补口语说法（调课 / 报名 / 名单 / 报销 …）；</li><li>校验：<code>bash deploy/scripts/check-roles.sh</code> 条件块校验 + 演练器回放。</li></ul>
-<h2 id="四-一键起步-你填事实时用">四、一键起步（你填事实时用）</h2>
-<pre><code class="language-bash"># 1) 复制骨架（字段齐全，含注释）
-cp workspace/roles/role-template.yaml workspace/roles/班长-role.yaml
-
-# 2) 只改三处：name/slug、responsibilities、red_lines/approval
-# 3) 校验结构
+<h2 id="三-草案态的运行规则-已写进-check-roles-sh">三、草案态的运行规则（已写进 <code>check-roles.sh</code>）</h2>
+<ul><li>标了 <code>facts_pending: true</code> 的岗位：<strong>不判失败</strong>，判 WARN，并列出待确认项数；</li><li>但 <code>facts_required</code> 少于 3 项直接判失败——说不出缺什么，就等于没法让人补；</li><li>演练器照常拿草案参与匹配，报告里注明"按通则职责判定，不作本班事实"。</li></ul>
+<h2 id="四-一键转正-你给事实后">四、一键转正（你给事实后）</h2>
+<pre><code class="language-bash"># 1) 只改三处：responsibilities、red_lines、approval.who_signs
+# 2) 去掉文件头的 facts_pending: true（连同 facts_required 块）
+# 3) 校验结构 + 回放演练
 bash deploy/scripts/check-roles.sh
-
-# 4) 回放演练：看新岗位有没有接住原先漏掉的场景
 python3 deploy/scripts/dryrun.py</code></pre>
-<h2 id="五-建好之后会自动发生什么">五、建好之后会自动发生什么</h2>
-<ul><li><code>check-roles.sh</code> 把新岗位纳入结构校验；</li><li>演练器自动把它加入打分池（<code>*-role.yaml</code> 全量读取），"考勤请假""借教室"会从"问人"变成判给对应岗位；</li><li>站点岗位页随 <code>PAGES</code> 增页，回归阈值同步调。</li></ul>
-<p>一句话：<strong>模板、校验、演练、边界都现成了，缺的只是你那三项事实。</strong></p>
 <div class="pager"><a href="gaps.html">← 岗位缺口与修订</a><a href="cloud-verify.html">云端验证 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。<br>
