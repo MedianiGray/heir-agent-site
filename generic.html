@@ -179,8 +179,8 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <p><strong>判据表最少六步</strong>。岗少的时候原来的生成器只会出五步（点岗 → 关键词 → 边界 → 上下文 → 问人），把"对谁做"整层漏掉。现在固定补一行"对象"，单岗也有六步。</p>
 <h2 id="六-还没做到底的地方">六、还没做到底的地方</h2>
 <p>模板层已经解绑了，2026-12-01 起 <code>check-generic.py</code> 会盯着它（模板里出现"班级/辅导员/同学"任一个词就失败）。剩下这四条属实：</p>
-<ul><li><strong>默认场景仍是班级样本</strong>：不传 <code>--profile</code>、也没设 <code>HEIR_PROFILE</code> 时读 <code>deploy/scenarios/class.json</code>。这只是兜底，但它仍然意味着"开箱默认是班级"。</li><li><strong>文档主角仍是班级</strong>：README 的三条命令、交接包里那份 30 天路线，讲的是班级那条链路。</li><li><strong>只有班级那套是真的</strong>：部门与单岗都是示例组织、虚拟角色，红线来源标着"示例制度"。它们证明结构能用，不证明业务上真跑过。</li><li><strong>单岗示例的演练题是我编的</strong>：10 条覆盖了借还、归档、报修、拒收押金、拒发密码，但不是真实实验室的说话方式。</li></ul>
-<p>下一步：让"开箱"也不带班级语义——把班级样本整体挪到 <code>examples/</code>，<code>workspace/</code> 只留一份空壳组织，谁用谁填。</p>
+<ul><li>~~默认场景是班级样本~~ → 已改：不传 <code>--profile</code> 也没设 <code>HEIR_PROFILE</code> 时，执行器与演练器<strong>停下并列出三份可选场景</strong>，退出码 2。"没选"不再等于"班级"。</li><li><strong>文档主角仍是班级</strong>：README 的三条命令、交接包里那份 30 天路线，讲的是班级那条链路。</li><li><strong>只有班级那套是真的</strong>：部门与单岗都是示例组织、虚拟角色，红线来源标着"示例制度"。它们证明结构能用，不证明业务上真跑过。</li><li><strong>单岗示例的演练题是我编的</strong>：10 条覆盖了借还、归档、报修、拒收押金、拒发密码，但不是真实实验室的说话方式。</li></ul>
+<p>下一步：<code>workspace/</code> 里仍是这个班的真实岗位包（那是真在用的，不该搬走）；要不要再提供一份"空壳 workspace"给纯新用户，等有真实新组织接入时再定——现在没有第二个真组织在跑，提前造空壳只是摆设。</p>
 <div class="pager"><a href="index.html">← 概览</a><a href="blueprint.html">五层蓝图 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。<br>
