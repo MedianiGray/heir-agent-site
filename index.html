@@ -62,14 +62,14 @@ nav a[hidden]{display:none}
   .navd summary em{font-style:normal;color:var(--ink-2);font-size:12px}
   .navd[open] summary{margin-bottom:6px}
 }
-main{flex:1;min-width:0;padding:44px 52px 96px}
-h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
-h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-h3{font-size:17px;margin:30px 0 8px}
-h4{font-size:15px;margin:22px 0 6px;color:var(--ink-2)}
-p{margin:10px 0}
-ul,ol{margin:10px 0;padding-left:24px}
-li{margin:4px 0}
+main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
+h1{font-size:27px;line-height:1.32;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:16px;margin:24px 0 6px}
+h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:3px 0}
 blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
   background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
 blockquote p{margin:4px 0}
@@ -84,18 +84,31 @@ th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-ali
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
 td:first-child{min-width:92px}
 .toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
-  padding:12px 16px;margin:18px 0 8px;font-size:14px}
-.toc b{display:block;font-size:12px;letter-spacing:.08em;color:var(--ink-2);margin-bottom:6px}
-.toc a{display:inline-block;margin:2px 12px 2px 0}
-hr{border:0;border-top:1px solid var(--line);margin:34px 0}
-.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 30px}
+  padding:10px 14px;margin:14px 0 6px;font-size:13px}
+.toc summary{cursor:pointer;color:var(--ink-2);font-size:12px;letter-spacing:.06em;list-style:none;
+  display:flex;justify-content:space-between}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary em{font-style:normal}
+.toc a{display:inline-block;margin:3px 12px 0 0}
+.navg{margin:6px 0 0;border-radius:6px}
+.navg summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;
+  padding:5px 9px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);
+  border-radius:6px}
+.navg summary::-webkit-details-marker{display:none}
+.navg summary em{font-style:normal;letter-spacing:0;font-size:11px;opacity:.7}
+.navg summary:hover{background:var(--bg-soft)}
+.navg summary.cur{color:var(--accent);font-weight:600}
+.gblock{padding-left:2px}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:4px 0 24px}
 .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
 .card b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em}
 .card span{display:block;margin-top:6px;font-size:16px;font-weight:600}
 .card em{display:block;margin-top:2px;font-size:12px;color:var(--ink-2);font-style:normal}
+.lead{font-size:14px;color:var(--ink-2);margin:0 0 18px}
 .pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;
   padding-top:18px;border-top:1px solid var(--line);font-size:14px}
-footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
+footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink-2);font-size:12px;line-height:1.7}
 .note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;
   padding:10px 14px;margin:18px 0;font-size:14px;background:var(--bg-soft)}
 @media (max-width:820px){
@@ -106,8 +119,12 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
   nav a{display:inline-block;padding:4px 9px;font-size:13px;margin:0 2px 2px 0}
   .group{margin:10px 0 2px;font-size:10px}
   .find{margin:10px 0 0}
-  main{padding:24px 16px 56px}
-  h1{font-size:24px}
+  main{padding:20px 14px 48px}
+  h1{font-size:23px}
+  .hero{grid-template-columns:1fr 1fr;gap:8px}
+  .card{padding:11px 12px}
+  .card span{font-size:15px}
+  td:first-child{min-width:0}
   table{min-width:0;font-size:13px}
   th,td{padding:6px 8px}
 }
@@ -132,23 +149,17 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <details class="navd" id="navd" open><summary>站点目录<em>45 页</em></summary>
 <nav aria-label="站点导航">
 <div class="gblock"><div class="group">总览</div><a href="changelog.html">变更记录</a></div>
-<div class="gblock"><div class="group">起步</div><a href="index.html" class="on" aria-current="page">概览</a><a href="generic.html">通用性说明</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div>
-<div class="gblock"><div class="group">运行</div><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a><a href="exec-run.html">执行器</a><a href="report.html">补全与汇报</a><a href="doctor.html">换机体检</a></div>
-<div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="drill-complex.html">复合请求验收题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="receipt-samples.html">回执样例库</a><a href="handover-pack.html">交接包</a><a href="handover-drill.html">换届演练</a><a href="frame-upgrade.html">框架升级</a><a href="drill-l5.html">L5 提炼演练题</a></div>
-<div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="roles-to-build.html">待建岗位清单</a><a href="pack-spec.html">岗位包规范</a><a href="org-adapter.html">组织适配</a><a href="org-example.html">复刻实录</a><a href="clone-org.html">复制到你的组织</a><a href="pending-facts.html">岗位事实待确认</a><a href="skills.html">技能库</a></div>
-<div class="gblock"><div class="group">演进</div><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html">自我进化 L5</a><a href="gaps.html">岗位缺口与修订</a><a href="upgrade-queue.html">升级清单</a><a href="lessons.html">坑库与事实补录</a></div>
-<div class="gblock"><div class="group">部署</div><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a><a href="cloud-verify.html">云端验证</a><a href="cloud-run.html">云开发实测</a><a href="cloud-health.html">云端体检</a></div>
+<details class="navg" open><summary class="cur">起步<em>4</em></summary><div class="gblock"><a href="index.html" class="on" aria-current="page">概览</a><a href="generic.html">通用性说明</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div></details>
+<details class="navg"><summary class="">运行<em>7</em></summary><div class="gblock"><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a><a href="exec-run.html">执行器</a><a href="report.html">补全与汇报</a><a href="doctor.html">换机体检</a></div></details>
+<details class="navg"><summary class="">传承<em>12</em></summary><div class="gblock"><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="drill-complex.html">复合请求验收题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="receipt-samples.html">回执样例库</a><a href="handover-pack.html">交接包</a><a href="handover-drill.html">换届演练</a><a href="frame-upgrade.html">框架升级</a><a href="drill-l5.html">L5 提炼演练题</a></div></details>
+<details class="navg"><summary class="">岗位<em>9</em></summary><div class="gblock"><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="roles-to-build.html">待建岗位清单</a><a href="pack-spec.html">岗位包规范</a><a href="org-adapter.html">组织适配</a><a href="org-example.html">复刻实录</a><a href="clone-org.html">复制到你的组织</a><a href="pending-facts.html">岗位事实待确认</a><a href="skills.html">技能库</a></div></details>
+<details class="navg"><summary class="">演进<em>6</em></summary><div class="gblock"><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html">自我进化 L5</a><a href="gaps.html">岗位缺口与修订</a><a href="upgrade-queue.html">升级清单</a><a href="lessons.html">坑库与事实补录</a></div></details>
+<details class="navg"><summary class="">部署<em>6</em></summary><div class="gblock"><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a><a href="cloud-verify.html">云端验证</a><a href="cloud-run.html">云开发实测</a><a href="cloud-health.html">云端体检</a></div></details>
 </nav></details>
   <div class="group" id="q-empty" hidden>没有匹配的页面</div>
 </aside>
 <main id="main">
-<div class="hero"><div class="card"><b>架构</b><span>五层 · L1–L5</span><em>记忆/建模/执行/传承/进化</em></div><div class="card"><b>岗位</b><span>2 个</span><em>学习委员 · 宣传委员</em></div><div class="card"><b>技能</b><span>8 个</span><em>通知/纪要/跟进/汇总/核对/填报/文稿/视觉</em></div><div class="card"><b>当前卡点</b><span>待起服</span><em>模型密钥需本人填</em></div></div><h1 id="继承者-heiragent-可落地的岗位能力传承智能体">继承者 HeirAgent · 可落地的岗位能力传承智能体</h1>
-<div class="toc"><b>本页目录</b><a href="#它现在真的能做什么">它现在真的能做什么</a><a href="#三分钟上手">三分钟上手</a><a href="#一次活怎么走完-五步">一次活怎么走完（五步）</a><a href="#目录结构">目录结构</a><a href="#现在到哪一步">现在到哪一步</a><a href="#还没做的-如实">还没做的（如实）</a><a href="#底线">底线</a><a href="#命令速查">命令速查</a></div>
-<p>让一个岗位的经验不随人走，让每一届都站在上一届的肩膀上。</p>
-<p>不是"再做一个 AI 助手"，而是把<strong>一个职务</strong>做成可交接的东西：职责能判对错、红线能拦事、活能干完、账能对上、换届能交出去。</p>
-<p><strong>班级只是第一个样本，不是这个系统的定义。</strong> 同一套骨架现在跑着三种编制：班级六岗、部门三岗、实验室单岗一人。判据表、红线、签字位这三样与"是班级还是部门"无关；<code>clone-org.py --type</code> 五类（班级 / 部门 / 社团 / 项目组 / 单岗）一键铺骨架。为什么这么设计、什么活儿适合套、哪些地方还没通用到底：见 <a href="docs/通用性.md">docs/通用性.md</a>。</p>
-<p><strong>在线文档（手机也能看）</strong>：https://medianigray.github.io/heir-agent-site/ 本仓库（含个人信息）保持 Private；站点与产物在同账号的公开仓库 <code>MedianiGray/heir-agent-site</code>。</p>
-<h2 id="它现在真的能做什么">它现在真的能做什么</h2>
+<div class="hero"><div class="card"><b>编制</b><span>3 套</span><em>班级 6 岗 · 部门 3 岗 · 单岗 1 人</em></div><div class="card"><b>离线自检</b><span>33 项</span><em>不联网、不需密钥</em></div><div class="card"><b>文档</b><span>45 页</span><em>判据、坑、交接都在里面</em></div><div class="card"><b>还没做</b><span>3 条</span><em><a href="generic.html#六还没做到底的地方">看缺口 →</a></em></div></div><p class="lead">先看 <a href="generic.html">为什么班级只是第一个样本</a>，或直接 <a href="roadmap.html">按路线走</a>。下面这份是仓库 README，含全部命令与现状。</p><h2 id="它现在真的能做什么">它现在真的能做什么</h2>
 <div class="tw"><table><thead><tr><th scope="col">能力</th><th scope="col">一条命令</th><th scope="col">现在的结果</th></tr></thead><tbody><tr><td>判该不该我做、什么级别</td><td><code>python3 deploy/scripts/heir-exec.py "…"</code>（读 <code>HEIR_PROFILE</code>）</td><td>八类意图，判错就停，撞红线就拒</td></tr><tr><td>出一份能改的草稿</td><td>同上</td><td>缺的字段写 <code>〔待补：x〕</code>，绝不编</td></tr><tr><td>把草稿补满</td><td><code>python3 deploy/scripts/fill-draft.py</code></td><td>多键一次补完；没补完返回 2</td></tr><tr><td>交出前过闸、出稿、记账</td><td><code>python3 deploy/scripts/send-out.py</code></td><td>有占位就拦；审批人从岗包读；<strong>不代发</strong></td></tr><tr><td>从台账出周报</td><td><code>python3 deploy/scripts/ledger-report.py --days 7</code></td><td>数字只从台账取</td></tr><tr><td>说一个职务就起骨架</td><td><code>python3 deploy/scripts/bootstrap.py --name … --post … --duties …</code></td><td>原始职责/红线 → 组织档案 + 岗包 + 判据表 + 待填清单</td></tr><tr><td>换组织铺骨架</td><td><code>python3 deploy/scripts/clone-org.py --type post</code></td><td>五类：班级/部门/社团/项目组/单岗</td></tr><tr><td>换机器看缺什么</td><td><code>python3 deploy/scripts/doctor.py</code></td><td>三档：阻断 / 建议 / 正常</td></tr><tr><td>副本落后同步代码</td><td><code>python3 deploy/scripts/upgrade-frame.py --root ../副本</code></td><td>只同步代码，事实文件零改动</td></tr><tr><td>交接一整套</td><td><code>python3 deploy/scripts/handover-pack.py</code></td><td>八件套 + Word/PDF</td></tr><tr><td>换届演练</td><td><code>python3 deploy/scripts/handover-drill.py</code></td><td>两虚拟角色对跑，缺口成节</td></tr><tr><td>看下一件事做什么</td><td><code>python3 deploy/scripts/upgrade-queue.py</code></td><td>缺口按阻力最小排队</td></tr></tbody></table></div>
 <p>两个真实跑过的样本（不是示例假数据）：</p>
 <ul><li>学委：催交通知、会议纪要（5 处待补补满）、作业汇总——<code>产出/学习委员/</code></li><li>纪律委员：本周考勤记录——<code>产出/纪律委员/</code>（证明六个岗不是只有学委能干活）</li></ul>
@@ -164,7 +175,7 @@ python3 deploy/scripts/pending-facts.py --write                      # 草案岗
 <h2 id="一次活怎么走完-五步">一次活怎么走完（五步）</h2>
 <div class="tw"><table><thead><tr><th scope="col">步</th><th scope="col">做什么</th><th scope="col">命令</th><th scope="col">卡在哪会停</th></tr></thead><tbody><tr><td>1 判定</td><td>该不该我做、什么级别</td><td><code>heir-exec.py</code></td><td>越红线 / 该转给别人</td></tr><tr><td>2 生成</td><td>按模板出草稿，缺的留占位</td><td><code>heir-exec.py</code></td><td>信息不足就不编</td></tr><tr><td>3 补全</td><td>把待补一次填上</td><td><code>fill-draft.py --require-zero</code></td><td>没补完返回 2</td></tr><tr><td>4 出稿</td><td>过闸、给正文与审批人</td><td><code>send-out.py</code></td><td>仍有占位返回 2</td></tr><tr><td>5 汇报</td><td>从台账算这周做了什么</td><td><code>ledger-report.py</code></td><td>数字对不上就标出</td></tr></tbody></table></div>
 <p>发送这一步<strong>只能人来做</strong>：脚本不连群、不连邮箱、不点按钮。机器管"不该发的别发"，人管"该发的发出去"。</p>
-<h2 id="目录结构">目录结构</h2>
+<details class="toc"><summary>其余 5 节<em>目录结构 / 现在到哪一步 / 还没做的（如实） …</em></summary><h2 id="目录结构">目录结构</h2>
 <pre><code>heir-agent/
 ├── README.md                 # 本文件：入口
 ├── CHANGELOG.md              # 每版"多能做什么"，最新在顶
@@ -210,11 +221,10 @@ python3 deploy/scripts/handover-pack.py &amp;&amp; python3 deploy/scripts/export
 python3 deploy/scripts/upgrade-queue.py              # 看下一步
 bash deploy/scripts/publish-site.sh -m "sync: …"     # 构建 + 发布站点
 bash deploy/cloud/health.sh                          # 云端活着没有</code></pre>
-<p>玩法与判据都在站点上，代码与真实档案在本仓库。</p><div class="note"><b>线上版本说明</b>：这里是仓库文档的阅读版。个人档案（USER.md）、岗位实况、验收包参考答案<b>不在线上</b>，只留在私有仓库与本地。</div>
+<p>玩法与判据都在站点上，代码与真实档案在本仓库。</p></details>
 <div class="pager"><span></span><a href="generic.html">通用性说明 →</a></div>
 <footer>
-  最近更新：<time datetime="2026-12-01">2026-12-01</time> · 本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。<br>
-  线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
+  最近更新：<time datetime="2026-12-01">2026-12-01</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
 </footer>
 </main>
 </div>
@@ -232,6 +242,7 @@ bash deploy/cloud/health.sh                          # 云端活着没有</code>
     if (v && d) d.setAttribute('open', '');
     blocks.forEach(function(b){
       var shown = 0;
+      if (v && b.parentElement && b.parentElement.tagName === 'DETAILS') b.parentElement.setAttribute('open','');
       Array.prototype.slice.call(b.querySelectorAll('a')).forEach(function(a){
         var hit = !v || a.textContent.toLowerCase().indexOf(v) > -1;
         a.hidden = !hit;
