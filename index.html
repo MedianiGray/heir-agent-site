@@ -154,7 +154,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <h2 id="三分钟上手">三分钟上手</h2>
 <pre><code class="language-bash">git clone git@github.com:MedianiGray/heir-agent.git &amp;&amp; cd heir-agent
 
-bash deploy/scripts/selftest.sh          # 离线回归：30 项，不需密钥、不联网
+bash deploy/scripts/selftest.sh          # 离线回归：31 项，不需密钥、不联网
 python3 deploy/scripts/doctor.py         # 这台机器还缺什么
 python3 deploy/scripts/clone-org.py --type club --name "你的组织名"   # 换组织
 python3 deploy/scripts/pending-facts.py --write                      # 草案岗缺哪三句</code></pre>
@@ -193,13 +193,13 @@ python3 deploy/scripts/pending-facts.py --write                      # 草案岗
     ├── pve/                  # 宿主机一键部署（尚未真跑）
     └── frame-manifest.json   # 能力清单，副本靠它同步升级</code></pre>
 <h2 id="现在到哪一步">现在到哪一步</h2>
-<ul><li><strong>架构</strong>：五层（人格/记忆/岗位/传承/进化）全部落地，不是设计稿。</li><li><strong>自检</strong>：30 项，最新一轮 0 失败 1 警告（警告是四个草案岗的事实未确认，属等你）。</li><li><strong>演练</strong>：班级 26 条场景 <strong>26 一致 / 0 缺口</strong>；部门 12/12。缺口是补岗包红线关掉的，不是调参调没的。</li><li><strong>站点</strong>：45 个页面（44 个内容页 + 404），sitemap 44 条。</li><li><strong>云端</strong>：openclaw 2026.10.34 在 3000 端口跑着，只绑 loopback，<code>/health</code> 200。</li><li><strong>交接</strong>：八件套 + 30 天路线 + 换届演练；交接包 docx 16 KB / pdf 143 KB。</li></ul>
+<ul><li><strong>架构</strong>：五层（人格/记忆/岗位/传承/进化）全部落地，不是设计稿。</li><li><strong>自检</strong>：31 项，最新一轮 0 失败 1 警告（警告是四个草案岗的事实未确认，属等你）。</li><li><strong>演练</strong>：班级 26 条场景 <strong>26 一致 / 0 缺口</strong>；部门 12/12。缺口是补岗包红线关掉的，不是调参调没的。</li><li><strong>站点</strong>：45 个页面（44 个内容页 + 404），sitemap 44 条。</li><li><strong>云端</strong>：openclaw 2026.10.34 在 3000 端口跑着，只绑 loopback，<code>/health</code> 200。</li><li><strong>交接</strong>：八件套 + 30 天路线 + 换届演练；交接包 docx 16 KB / pdf 143 KB。</li></ul>
 <h2 id="还没做的-如实">还没做的（如实）</h2>
 <ul><li><strong>四个草案岗</strong>（班长、纪律、生活、团支书）三项事实未确认。命令已备好：<code>docs/岗位事实待确认.md</code>，你认就原样跑，不认就改字。我代跑等于替你签字，所以没跑。</li><li><strong><code>deploy/.env</code> 模型密钥</strong>仍是占位；云端网关现在 <code>--auth none</code> + loopback，要不要加 token 未定。</li><li><strong>PVE 正式部署</strong>（<code>deploy/pve/deploy.sh</code>）从未真跑；云主机走的是 npm 直装 + 自建守护，属临时方案。</li><li><strong>L5 启动条件</strong>：连续两周每周 ≥5 篇记忆日志，目前 2 篇，没到。</li><li>长期方案二选一（npm 直装+守护 / PVE 正式部署）等你表态，我不擅自换路。</li></ul>
 <h2 id="底线">底线</h2>
 <ol><li><strong>不代发</strong>。对外发送一律停在草稿，发送脚本只出稿与记账。</li><li><strong>不编事实</strong>。日期、课程、名单、签字人，抽不到就写待补。</li><li><strong>不越红线</strong>。钱、商业推广、代签、公开个人隐私——拒做，且说清拒的是哪条。</li><li><strong>不替代真人</strong>。签字、付款、实名、发布仍是本人；班委与官方渠道是兜底终点。</li><li><strong>密钥与真名单不进仓库</strong>。<code>.env</code> 与含真实名单的文件已被忽略并有校验。</li></ol>
 <h2 id="命令速查">命令速查</h2>
-<pre><code class="language-bash">bash deploy/scripts/selftest.sh                      # 全量离线回归（30 项）
+<pre><code class="language-bash">bash deploy/scripts/selftest.sh                      # 全量离线回归（31 项）
 python3 deploy/scripts/heir-exec.py "…" --dry-run     # 预演：只判不落盘
 python3 deploy/scripts/fill-draft.py --intent minutes --list
 python3 deploy/scripts/send-out.py --file 产出/…md --to 班级群
