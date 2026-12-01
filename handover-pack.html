@@ -151,7 +151,9 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <h2 id="两条命令">两条命令</h2>
 <pre><code class="language-bash">python3 deploy/scripts/handover-pack.py --dry-run   # 先看会生成什么
 python3 deploy/scripts/handover-pack.py            # 落到 交接包/&lt;组织&gt;-&lt;日期&gt;/
-python3 deploy/scripts/check-handover-pack.py      # 校验这份包能不能带走</code></pre>
+python3 deploy/scripts/check-handover-pack.py      # 校验这份包能不能带走
+python3 deploy/scripts/export-pack.py             # 导出 Word/PDF（打印、签字、转发用）</code></pre>
+<p>导出的 <code>交接包.docx</code> 与 <code>交接包.pdf</code> 放在包目录里，由 pandoc 合并七个 md、再经 LibreOffice 转 PDF；导出失败不影响 md 包本身。</p>
 <h2 id="校验查的不是文采-是-会不会误导人">校验查的不是文采，是"会不会误导人"</h2>
 <ol><li>七个文件齐——少一个就少一类信息。</li><li>无学号 / 手机号 / 邮箱样式串——交接包常被整包外发，这是最可能的泄露点。</li><li>台账摘要的总条数与真实台账行数一致——数字对不上，说明摘要是糊的。</li><li>产出索引里列的路径真实存在——索引指向空气等于没索引。</li><li>经验条目都带岗位标签——没标签，下一届不知道该归哪个岗、该问谁。</li><li>草案岗有几份，待确认清单就列几个；核对单勾选项不少于 8 条。</li></ol>
 <p>负例实测：把台账摘要改写成"总计 9 条"→报"摘要写 9 条、真实 1 条"；把经验标签换成空标签→报"经验清单一条都没有"（当时还暴露出校验器只认一种标签写法，已改成显式 <code>[坑] [heir]</code> 前缀）。</p>
@@ -159,7 +161,7 @@ python3 deploy/scripts/check-handover-pack.py      # 校验这份包能不能带
 <ul><li>包内只放"做了什么、级别、状态"，不放名单、学号、成绩、联系方式；台账生成时就按这个口径写。</li><li>含个人信息的过程材料（签到表、成绩表）留在原目录，不进包，也不外发。</li><li>整包外发前先跑一次校验：那一步专门拦隐私样式串。</li></ul>
 <h2 id="现在到哪一步">现在到哪一步</h2>
 <p>班级档案已生成一份真包（7 文件齐、13 条经验带标签、4 个草案岗列入待确认、5 类待补字段统计），校验通过。</p>
-<p><strong>不足</strong>：台账只有 1 条、产出只有 1 个，样本太薄，够证明链路通、不够证明"包够用"；草案岗三项事实仍等你确认；也没有 Word/PDF 版本，不熟 git 的班委看得懂但不好转发。</p>
+<p><strong>不足</strong>：台账只有 1 条、产出只有 1 个，样本太薄，够证明链路通、不够证明"包够用"；草案岗三项事实仍等你确认；Word/PDF 版已能自动导出（v0.38），打印签字的缺口已补上。</p>
 <div class="pager"><a href="exec-run.html">← 执行器</a><a href="handover-drill.html">换届演练 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。<br>
