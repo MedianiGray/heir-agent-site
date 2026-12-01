@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
   "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -63,24 +63,24 @@ nav a[hidden]{display:none}
   .navd[open] summary{margin-bottom:6px}
 }
 main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
-h1{font-size:27px;line-height:1.32;margin:0 0 8px;letter-spacing:-.01em}
-h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h3{font-size:16px;margin:24px 0 6px}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:20px 0 5px}
 h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
-p{margin:8px 0}
-ul,ol{margin:8px 0;padding-left:22px}
-li{margin:3px 0}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:20px}
+li{margin:2px 0}
 blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
   background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
 blockquote p{margin:4px 0}
 code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
   font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
 pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
-  padding:14px 16px;overflow-x:auto;margin:14px 0}
+  padding:12px 14px;overflow-x:auto;margin:12px 0}
 pre code{background:none;padding:0;font-size:13px;line-height:1.7}
 .tw{overflow-x:auto;margin:16px 0}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
-th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
 td:first-child{min-width:92px}
 .toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
@@ -186,7 +186,7 @@ promo → roles/宣传-role.yaml（channels / approval / assets 三块必读）
 <p><strong>动手前先答三句</strong>（答不出就回去查岗位定义，别硬猜）：</p>
 <ol><li>这个东西发给谁？在哪个渠道？（对应 <code>channels</code>）</li><li>谁批准？现在到哪一级了？（对应 <code>approval</code>）</li><li>用到的素材与字体授权了吗？留证在哪？（对应 <code>assets</code>）</li></ol>
 <p><strong>只读命中卡片，不要把整套都塞进上下文</strong>——任务卡是"用时翻"，不是"背书"。</p>
-<h2 id="四-语体不能串">四、语体不能串</h2>
+<details class="toc"><summary>其余 4 节<em>四、语体不能串 / 五、跨岗位三不 / 六、产出目录约定 …</em></summary><h2 id="四-语体不能串">四、语体不能串</h2>
 <p>同一个事实，两种岗位写法完全不同：</p>
 <div class="tw"><table><thead><tr><th scope="col">场景</th><th scope="col">study 口径</th><th scope="col">promo 口径</th></tr></thead><tbody><tr><td>通知发群</td><td>3–5 行，先说事与时间</td><td>要有由头，可稍长</td></tr><tr><td>数字</td><td>必须能回溯到名册/签到</td><td>只写已确认的，宁少不虚</td></tr><tr><td>称呼</td><td>直呼事，不客套</td><td>可带情绪，但不夸张</td></tr><tr><td>落款</td><td>学委/班委</td><td>组织名 + 审核人</td></tr></tbody></table></div>
 <p>没把握时按<strong>更保守的那个口径</strong>写：短、准、不承诺。</p>
@@ -199,7 +199,7 @@ promo → roles/宣传-role.yaml（channels / approval / assets 三块必读）
 └── 宣传/   # 物料、稿件、素材索引</code></pre>
 <p>跨岗位共用一份文件（如活动总方案）放 <code>产出/共用/</code>，并在文件头写清"哪个岗位主责"。</p>
 <h2 id="七-红线">七、红线</h2>
-<ul><li>拿不准归属就<strong>问</strong>，不靠猜。</li><li>不因为"顺手"就跨岗执行别人的活。</li><li>涉及成绩、隐私、对外发布的动作，无论哪个岗位口径，都走 L2 人工确认。</li></ul>
+<ul><li>拿不准归属就<strong>问</strong>，不靠猜。</li><li>不因为"顺手"就跨岗执行别人的活。</li><li>涉及成绩、隐私、对外发布的动作，无论哪个岗位口径，都走 L2 人工确认。</li></ul></details>
 <div class="pager"><a href="roadmap.html">← 落地路线图</a><a href="agents.html">运行规则 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
@@ -231,6 +231,20 @@ promo → roles/宣传-role.yaml（channels / approval / assets 三块必读）
     var tip = document.getElementById('q-empty');
     if (tip) tip.hidden = shownTotal > 0;
   });
+
+  // 长文页把后半段折起来了：从目录或搜索结果直接跳到某节时，先把那层折起来的内容展开，
+  // 否则点了像没反应——折叠不能让人以为内容没了。
+  function openForHash(){
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    var d = t.closest('details');
+    while (d){ d.setAttribute('open',''); d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({block:'start'});
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
 })();
 </script>
 

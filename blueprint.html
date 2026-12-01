@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
   "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -63,24 +63,24 @@ nav a[hidden]{display:none}
   .navd[open] summary{margin-bottom:6px}
 }
 main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
-h1{font-size:27px;line-height:1.32;margin:0 0 8px;letter-spacing:-.01em}
-h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h3{font-size:16px;margin:24px 0 6px}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:20px 0 5px}
 h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
-p{margin:8px 0}
-ul,ol{margin:8px 0;padding-left:22px}
-li{margin:3px 0}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:20px}
+li{margin:2px 0}
 blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
   background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
 blockquote p{margin:4px 0}
 code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
   font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
 pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
-  padding:14px 16px;overflow-x:auto;margin:14px 0}
+  padding:12px 14px;overflow-x:auto;margin:12px 0}
 pre code{background:none;padding:0;font-size:13px;line-height:1.7}
 .tw{overflow-x:auto;margin:16px 0}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
-th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
 td:first-child{min-width:92px}
 .toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
@@ -176,14 +176,14 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <p>是，但不是"先把蓝图做完美，再开始工程"。</p>
 <div class="tw"><table><thead><tr><th scope="col">顺序</th><th scope="col">动作</th><th scope="col">产出</th><th scope="col">为什么在这个位置</th></tr></thead><tbody><tr><td>1</td><td>蓝图 v1</td><td>五层结构、痛点、场景</td><td>先把"要建什么、不建什么"说清，避免边写边改方向</td></tr><tr><td>2</td><td>载体选型</td><td>确认用 OpenClaw 而不是自研框架</td><td>蓝图定了能力需求，才能判断哪个框架扛得住</td></tr><tr><td>3</td><td>人格骨架</td><td>SOUL / AGENTS / USER / MEMORY</td><td>先立"我是谁、红线在哪"，防止能力越强越失控</td></tr><tr><td>4</td><td>部署链路</td><td>compose + PVE 一键部署</td><td>没有运行环境，后面全是纸上作业</td></tr><tr><td>5</td><td>单岗位落地</td><td>学委 role + 任务卡 + 资料索引</td><td>拿最熟的岗位验证整套结构是否成立</td></tr><tr><td>6</td><td><strong>L4 交接</strong></td><td>交接手册、上手路径</td><td>有真实执行记录之后才写得出来</td></tr><tr><td>7</td><td>L3 多智能体</td><td>主管 + 专家 worker</td><td>单 Agent 跑顺了才谈分工，否则只是把混乱放大</td></tr><tr><td>8</td><td>L5 自我进化</td><td>提炼建议 + 人工确认长征</td><td>需要跨届数据，太早做没有素材</td></tr></tbody></table></div>
 <p><strong>蓝图只立一次，之后在阶段边界修订。</strong> 每跨一个阶段回头改一次状态列就够了， 不要每次有新想法就重画一版——那会把蓝图变成美工活，失去约束作用。</p>
-<h2 id="三条版本规则">三条版本规则</h2>
+<details class="toc"><summary>其余 3 节<em>三条版本规则 / 当前判定 / 蓝图明确不做什么</em></summary><h2 id="三条版本规则">三条版本规则</h2>
 <ol><li><strong>蓝图定层与边界，不定实现</strong>。出现"加个按钮""换个模型"这类内容，一律不进蓝图，进工程文档。</li><li><strong>工程跨阶段时回写状态列</strong>。上面那张表的"状态 / 缺口"必须跟得上现实，否则蓝图会变成许愿池。</li><li><strong>做不下去时先改蓝图</strong>。如果某一层反复卡住，大概率是边界划错了，改蓝图比硬写代码便宜。</li></ol>
 <h2 id="当前判定">当前判定</h2>
 <ul><li>位置：<strong>阶段 2 中期</strong>（单岗位落地进行中）</li><li>已完成：阶段 0 骨架、阶段 1 部署链路、阶段 2 的岗位建模与任务卡</li><li>L4 交接：两岗手册 v1 定稿 + 两套验收题（2026-11-30）</li><li>配置备好未起服：L3 多智能体（形态 B）</li><li>L5 进化：首轮闭环已跑（1 篇真实日志 + 3 个坑入库），但量未达启动条件；演练器 <code>dryrun.py</code> 已进回归第 13 项</li><li>下一个该做的<strong>不是</strong>多智能体，而是 <strong>L4 的第一个最小闭环</strong>：</li></ul>
 <blockquote><p>输入一学期的真实执行记录（任务卡跑了哪些、卡在哪、怎么解决的），<br>输出一份《学委交接手册》：周期性动作清单 + 时间轴 + 隐性知识 + 新人第一周路径。<br>验收标准：一个没干过学委的人，读完能独立接住前两周的任务。</p></blockquote>
 <h2 id="蓝图明确不做什么">蓝图明确不做什么</h2>
 <div class="tw"><table><thead><tr><th scope="col">不做</th><th scope="col">归属</th></tr></thead><tbody><tr><td>界面长什么样、按钮怎么排</td><td>工程 / 前端</td></tr><tr><td>模型参数、温度、上下文长度</td><td>部署文档</td></tr><tr><td>具体命令、目录参数</td><td><code>deploy/部署指南.md</code></td></tr><tr><td>数据库表结构、字段设计</td><td>工程代码</td></tr></tbody></table></div>
-<p>这四类东西写进蓝图只有一个后果：蓝图变成大杂烩，没人再当它是约束。</p>
+<p>这四类东西写进蓝图只有一个后果：蓝图变成大杂烩，没人再当它是约束。</p></details>
 <div class="pager"><a href="generic.html">← 通用性说明</a><a href="roadmap.html">落地路线图 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
@@ -215,6 +215,20 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
     var tip = document.getElementById('q-empty');
     if (tip) tip.hidden = shownTotal > 0;
   });
+
+  // 长文页把后半段折起来了：从目录或搜索结果直接跳到某节时，先把那层折起来的内容展开，
+  // 否则点了像没反应——折叠不能让人以为内容没了。
+  function openForHash(){
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    var d = t.closest('details');
+    while (d){ d.setAttribute('open',''); d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({block:'start'});
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
 })();
 </script>
 

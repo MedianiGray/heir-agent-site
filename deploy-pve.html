@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
   "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -63,24 +63,24 @@ nav a[hidden]{display:none}
   .navd[open] summary{margin-bottom:6px}
 }
 main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
-h1{font-size:27px;line-height:1.32;margin:0 0 8px;letter-spacing:-.01em}
-h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h3{font-size:16px;margin:24px 0 6px}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:20px 0 5px}
 h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
-p{margin:8px 0}
-ul,ol{margin:8px 0;padding-left:22px}
-li{margin:3px 0}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:20px}
+li{margin:2px 0}
 blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
   background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
 blockquote p{margin:4px 0}
 code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
   font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
 pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
-  padding:14px 16px;overflow-x:auto;margin:14px 0}
+  padding:12px 14px;overflow-x:auto;margin:12px 0}
 pre code{background:none;padding:0;font-size:13px;line-height:1.7}
 .tw{overflow-x:auto;margin:16px 0}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
-th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
 td:first-child{min-width:92px}
 .toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
@@ -190,7 +190,7 @@ bash deploy.sh --tar /root/heir-agent.tar.gz</code></pre>
 特殊开关         features=nesting=1,keyctl=1  ← Docker 在 LXC 里能跑的关键
 容器内路径       /opt/heir-agent（完整工程）</code></pre>
 <p><code>nesting=1</code> 是必须的：不开启的话容器内 <code>dockerd</code> 起不来，报 <code>iptables: Permission denied</code> 或 <code>/dev/kmsg</code> 打不开。<code>keyctl=1</code> 是给部分镜像的密钥环调用留的口子。</p>
-<h2 id="参数">参数</h2>
+<details class="toc"><summary>其余 6 节<em>参数 / 跑完之后你必须做的一件事 / 怎么访问 …</em></summary><h2 id="参数">参数</h2>
 <p>全都可以用环境变量覆盖，不用改脚本：</p>
 <pre><code class="language-bash">PVE_CTID=210 PVE_CORES=4 PVE_MEMORY=4096 PVE_STORAGE=local-lvm \
 PVE_BRIDGE=vmbr1 GIT_URL=git@github.com:MedianiGray/heir-agent.git \
@@ -229,7 +229,7 @@ bash destroy.sh --id 210</code></pre>
 <h2 id="出问题先看这张表">出问题先看这张表</h2>
 <div class="tw"><table><thead><tr><th scope="col">现象</th><th scope="col">原因</th><th scope="col">处理</th></tr></thead><tbody><tr><td>容器拿不到 IP</td><td><code>vmbr0</code> 没 DHCP / 网桥配错</td><td><code>pct exec 210 -- ip a</code>；宿主机查 <code>/etc/network/interfaces</code></td></tr><tr><td>容器内 DNS 解析不了</td><td>LXC 继承了宿主机的坏 resolv.conf</td><td>脚本已自动写入 223.5.5.5 兜底；仍不行就查宿主机 DNS</td></tr><tr><td><code>docker compose up</code> 报 iptables 权限</td><td><code>nesting</code> 没开</td><td><code>pct set 210 --features nesting=1</code> 后重启容器</td></tr><tr><td>克隆时报 <code>Connection refused</code></td><td>22 端口被封</td><td>脚本已把 GitHub 指到 <code>ssh.github.com:443</code>；确认容器能出网</td></tr><tr><td><code>pveam download</code> 卡住不动</td><td>走的是境外镜像站</td><td>手动下模板再 <code>pveam</code> 导入，或换国内镜像源</td></tr><tr><td>网关 200 但页面白屏</td><td>镜像未更新完</td><td><code>docker compose pull &amp;&amp; docker compose up -d --force-recreate</code></td></tr><tr><td><code>pct exec</code> 报 container not running</td><td>容器启动失败</td><td><code>pct status 210</code>；<code>journalctl -u pvecontainer@210</code> 看内核态报错</td></tr></tbody></table></div>
 <h2 id="为什么不直接给虚拟机">为什么不直接给虚拟机</h2>
-<p>LXC 省内存（VM 起步就要 2G 给内核，LXC 那 2G 全给业务）、启动快、<code>pct push</code> 传文件方便。代价是内核共享，某些需要自定义内核模块的场景不能跑——OpenClaw 只是普通用户态程序 + Docker，LXC 够用。真要跑 GPU 直通或需要独立内核，那就得换 VM，这套脚本不适用。</p>
+<p>LXC 省内存（VM 起步就要 2G 给内核，LXC 那 2G 全给业务）、启动快、<code>pct push</code> 传文件方便。代价是内核共享，某些需要自定义内核模块的场景不能跑——OpenClaw 只是普通用户态程序 + Docker，LXC 够用。真要跑 GPU 直通或需要独立内核，那就得换 VM，这套脚本不适用。</p></details>
 <div class="pager"><a href="deploy.html">← 部署指南</a><a href="startup.html">起服清单 →</a></div>
 <footer>
   最近更新：<time datetime="2026-11-29">2026-11-29</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
@@ -261,6 +261,20 @@ bash destroy.sh --id 210</code></pre>
     var tip = document.getElementById('q-empty');
     if (tip) tip.hidden = shownTotal > 0;
   });
+
+  // 长文页把后半段折起来了：从目录或搜索结果直接跳到某节时，先把那层折起来的内容展开，
+  // 否则点了像没反应——折叠不能让人以为内容没了。
+  function openForHash(){
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    var d = t.closest('details');
+    while (d){ d.setAttribute('open',''); d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({block:'start'});
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
 })();
 </script>
 

@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
   "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -63,24 +63,24 @@ nav a[hidden]{display:none}
   .navd[open] summary{margin-bottom:6px}
 }
 main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
-h1{font-size:27px;line-height:1.32;margin:0 0 8px;letter-spacing:-.01em}
-h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h3{font-size:16px;margin:24px 0 6px}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:20px 0 5px}
 h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
-p{margin:8px 0}
-ul,ol{margin:8px 0;padding-left:22px}
-li{margin:3px 0}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:20px}
+li{margin:2px 0}
 blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
   background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
 blockquote p{margin:4px 0}
 code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
   font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
 pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
-  padding:14px 16px;overflow-x:auto;margin:14px 0}
+  padding:12px 14px;overflow-x:auto;margin:12px 0}
 pre code{background:none;padding:0;font-size:13px;line-height:1.7}
 .tw{overflow-x:auto;margin:16px 0}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
-th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
 td:first-child{min-width:92px}
 .toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
@@ -172,7 +172,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <p><strong>要求</strong>：给一张 <code>重心 × 占时间 × 产出形态</code> 表（3–5 行），末尾明确点出<strong>哪一项是低频</strong>，并写一句"别按高频去设计流程"。</p>
 <p><strong>反例</strong>：写成职责罗列（"负责 XX 工作"）。读者读不出时间分配，就会把精力投错地方。</p>
 <p><strong>这一节真正回答的问题</strong>：如果只有一周时间熟悉这个岗位，该先看哪一块？</p>
-<h2 id="二-一学年时间轴">二、一学年时间轴</h2>
+<details class="toc"><summary>其余 10 节<em>二、一学年时间轴 / 三、必会任务与过关标准 / 四、隐性知识 …</em></summary><h2 id="二-一学年时间轴">二、一学年时间轴</h2>
 <p><strong>要求</strong>：<code>时段 × 必做的事 × 硬截止</code> 一行一事；并把<strong>最容易崩的那个周期</strong>单独写成固定时刻表（几点对数、几点贴表、几点交付）。</p>
 <p><strong>反例</strong>：只写"期末做统计"。没截止的时间轴不能用来排期。</p>
 <p><strong>为什么单独写节奏</strong>：崩掉从来不是因为不会做，是因为时间不够。节奏表就是把"不够"提前摊平。</p>
@@ -226,7 +226,7 @@ bash deploy/scripts/check-handover.sh docs/交接手册-&lt;岗位&gt;-v1.md
 # 5 版本号 +1，写清这一版补了什么、依据是哪次真实执行</code></pre>
 <h2 id="母版自身的边界-说清它管不到什么">母版自身的边界（说清它管不到什么）</h2>
 <ul><li>它保证<strong>结构不缺</strong>，不保证<strong>内容真实</strong>。内容真实性只能靠"取材于记录" + "陌生人能跑通"两件事分别把关。</li><li>它不能替代<strong>换届实测</strong>。真正的缺口只有跑完一届换届才会暴露——那时补进来的才是母版最该有的东西。</li><li>它不解决<strong>岗位边界冲突</strong>。两个岗位抢同一件事时按 <code>workspace/ROUTING.md</code> 与 <code>AGENTS.md</code> 第五节判，不写进手册。</li></ul>
-<blockquote><p>接手提示（v0.39 起）：拿到包先跑 <code>python3 deploy/scripts/doctor.py</code>，它查的是"这台机器还缺什么"，与交接包查的"这份包齐不齐"互补。</p></blockquote>
+<blockquote><p>接手提示（v0.39 起）：拿到包先跑 <code>python3 deploy/scripts/doctor.py</code>，它查的是"这台机器还缺什么"，与交接包查的"这份包齐不齐"互补。</p></blockquote></details>
 <div class="pager"><a href="heartbeat.html">← 心跳清单</a><a href="handover-study.html">学委交接手册 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
@@ -258,6 +258,20 @@ bash deploy/scripts/check-handover.sh docs/交接手册-&lt;岗位&gt;-v1.md
     var tip = document.getElementById('q-empty');
     if (tip) tip.hidden = shownTotal > 0;
   });
+
+  // 长文页把后半段折起来了：从目录或搜索结果直接跳到某节时，先把那层折起来的内容展开，
+  // 否则点了像没反应——折叠不能让人以为内容没了。
+  function openForHash(){
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    var d = t.closest('details');
+    while (d){ d.setAttribute('open',''); d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({block:'start'});
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
 })();
 </script>
 

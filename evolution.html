@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
   "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -63,24 +63,24 @@ nav a[hidden]{display:none}
   .navd[open] summary{margin-bottom:6px}
 }
 main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
-h1{font-size:27px;line-height:1.32;margin:0 0 8px;letter-spacing:-.01em}
-h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h3{font-size:16px;margin:24px 0 6px}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:20px 0 5px}
 h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
-p{margin:8px 0}
-ul,ol{margin:8px 0;padding-left:22px}
-li{margin:3px 0}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:20px}
+li{margin:2px 0}
 blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
   background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
 blockquote p{margin:4px 0}
 code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
   font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
 pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
-  padding:14px 16px;overflow-x:auto;margin:14px 0}
+  padding:12px 14px;overflow-x:auto;margin:12px 0}
 pre code{background:none;padding:0;font-size:13px;line-height:1.7}
 .tw{overflow-x:auto;margin:16px 0}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
-th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
 td:first-child{min-width:92px}
 .toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
@@ -185,7 +185,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <p>草稿先进 <code>docs/交接手册-&lt;岗位&gt;-v1.md</code> 的"待确认"批注，或临时记在日志的"回写去向"，<strong>不直接改定稿</strong>。</p>
 <h3 id="4-确认入库-本人签字-唯一有权改手册的环节">4. 确认入库（本人签字，唯一有权改手册的环节）</h3>
 <ul><li>本人（岗位继任者或现任）逐条确认：这条对不对、会不会误伤别的场景；</li><li>确认通过 → 写入该岗手册第四节，版本号 +0.1（如 v1.2 → v1.3），文末版本记录写明"新增哪条、依据哪两次"；</li><li><code>CHANGELOG.md</code> 记一条：这一版多能做什么；</li><li>未通过 → 标"已否"，写清否决理由，留在日志里，避免下次重复提。</li></ul>
-<h2 id="四-能升格-不能升格">四、能升格 / 不能升格</h2>
+<details class="toc"><summary>其余 6 节<em>四、能升格 / 不能升格 / 五、反模式（做了还不如不做） / 六、怎么验 L5 有没有真跑起来 …</em></summary><h2 id="四-能升格-不能升格">四、能升格 / 不能升格</h2>
 <div class="tw"><table><thead><tr><th scope="col">能升格</th><th scope="col">不能升格</th></tr></thead><tbody><tr><td>至少两次独立发生，可复现</td><td>只发生一次的偶发</td></tr><tr><td>有明确触发条件与判据</td><td>无法归因的"感觉不对"</td></tr><tr><td>改的是行为，不是形容词</td><td>只表达喜好（"我希望更好看"）</td></tr><tr><td>证据能指名到日志日期</td><td>涉及隐私、真实名单、他人评价</td></tr><tr><td>与红线不冲突</td><td>需要放宽红线才能成立</td></tr></tbody></table></div>
 <p>一句话：<strong>升格的是判据，不是情绪。</strong></p>
 <h2 id="五-反模式-做了还不如不做">五、反模式（做了还不如不做）</h2>
@@ -209,7 +209,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <h2 id="九-首轮闭环实录-2026-12-01-脱敏摘要">九、首轮闭环实录（2026-12-01，脱敏摘要）</h2>
 <blockquote><p>日志原件在 <code>workspace/memory/</code>（本地，未版本化）。这里是能入库的摘要：只说发生了什么、判据怎么改的，不含人名与账号。</p></blockquote>
 <div class="tw"><table><thead><tr><th scope="col">环节</th><th scope="col">实际记录</th></tr></thead><tbody><tr><td>事实</td><td>云端装得上 Docker（29.1.3）但起不了容器：<code>sudo unshare -m true</code> 报 <code>operation not permitted</code>，root 亦然</td></tr><tr><td>事实</td><td>体检九项实测 3 FAIL / 1 WARN；磁盘项原按 <code>/</code> 统计会误判，已改为按仓库所在盘</td></tr><tr><td>事实</td><td>演练从 14 条扩到 22 条（后扩到 26 条）：首轮不跑补丁 18 一致 / 4 缺口，跑补丁 22 全一致</td></tr><tr><td>坑 1</td><td>职责写成书面长句 → 口语请求命不中（回写：职责补触发词）</td></tr><tr><td>坑 2</td><td>判分只做二元组 → 长短语被淹没（回写：最长公共子串）</td></tr><tr><td>坑 3</td><td>两字泛词当归属证据（学习 / 组织 / 整理），曾把"团支书要统计"判给学委 21 分（回写：<code>STOP</code> 表）</td></tr><tr><td>坑 4</td><td>红线判靠话题词重合 → "发名单到群"被当成"公开成绩"（回写：行为同义组 + 话题词）</td></tr><tr><td>坑 5</td><td>拿 <code>git checkout</code> 回滚实验，冲掉未提交的 <code>boundaries</code> 关键词（回写：验证纪律，改 <code>/tmp</code> 备份还原）</td></tr><tr><td>入库</td><td>触发词进 <code>role.yaml</code>；泛词表 / 行为组 / <code>partial</code> 判定进 <code>dryrun.py</code>；磁盘口径进 <code>check-host.sh</code>；纪律进 <code>docs/云端验证.md</code></td></tr><tr><td>未入库</td><td>三条红线（补丁态，等你确认）、班长等四个岗位（等你给事实）</td></tr><tr><td>量</td><td>当日 1 篇日志、5 个坑、3 处入库；启动条件未达（需连续两周每周 ≥5 篇）</td></tr></tbody></table></div>
-<p><strong>读这一节能看出什么</strong>：L5 不是"写了个流程文档"，而是当天真踩了五个坑、改了三个脚本、拒了两类越界。<strong>没做到的部分也写在这里</strong>，不假装闭环。</p>
+<p><strong>读这一节能看出什么</strong>：L5 不是"写了个流程文档"，而是当天真踩了五个坑、改了三个脚本、拒了两类越界。<strong>没做到的部分也写在这里</strong>，不假装闭环。</p></details>
 <div class="pager"><a href="startup.html">← 起服清单</a><a href="gaps.html">岗位缺口与修订 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
@@ -241,6 +241,20 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
     var tip = document.getElementById('q-empty');
     if (tip) tip.hidden = shownTotal > 0;
   });
+
+  // 长文页把后半段折起来了：从目录或搜索结果直接跳到某节时，先把那层折起来的内容展开，
+  // 否则点了像没反应——折叠不能让人以为内容没了。
+  function openForHash(){
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    var d = t.closest('details');
+    while (d){ d.setAttribute('open',''); d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({block:'start'});
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
 })();
 </script>
 

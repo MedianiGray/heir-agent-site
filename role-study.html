@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
   "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -63,24 +63,24 @@ nav a[hidden]{display:none}
   .navd[open] summary{margin-bottom:6px}
 }
 main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
-h1{font-size:27px;line-height:1.32;margin:0 0 8px;letter-spacing:-.01em}
-h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h3{font-size:16px;margin:24px 0 6px}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:20px 0 5px}
 h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
-p{margin:8px 0}
-ul,ol{margin:8px 0;padding-left:22px}
-li{margin:3px 0}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:20px}
+li{margin:2px 0}
 blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
   background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
 blockquote p{margin:4px 0}
 code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
   font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
 pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
-  padding:14px 16px;overflow-x:auto;margin:14px 0}
+  padding:12px 14px;overflow-x:auto;margin:12px 0}
 pre code{background:none;padding:0;font-size:13px;line-height:1.7}
 .tw{overflow-x:auto;margin:16px 0}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
-th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
 td:first-child{min-width:92px}
 .toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
@@ -195,7 +195,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <p><strong>验收</strong></p>
 <ul><li>[ ] 决议与讨论分开</li><li>[ ] 每条待办都有责任人与时间，或明确标"待定"</li><li>[ ] 没有把我的推测写成会议结论</li></ul>
 <hr>
-<h2 id="t4-学习资料归档与复习提纲">T4 · 学习资料归档与复习提纲</h2>
+<details class="toc"><summary>其余 9 节<em>T4 · 学习资料归档与复习提纲 / T5 · 考务与成绩事务（隐私红线） / T6 · 学习互助组织 …</em></summary><h2 id="t4-学习资料归档与复习提纲">T4 · 学习资料归档与复习提纲</h2>
 <p><strong>触发</strong>：我说"把这些资料收一下" / 考前两周 / 心跳检查发现资料散落</p>
 <p><strong>必读</strong>：<code>roles/学委-资料/索引.md</code>（先看已有什么，避免重复归档）</p>
 <p><strong>步骤</strong></p>
@@ -270,7 +270,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <h2 id="通用约束-所有卡都适用">通用约束（所有卡都适用）</h2>
 <div class="tw"><table><thead><tr><th scope="col">约束</th><th scope="col">含义</th></tr></thead><tbody><tr><td>不编造</td><td>缺信息就列"待确认"，不用合理猜测填空</td></tr><tr><td>不越权</td><td>替老师定性、改要求、承诺资源，都不做</td></tr><tr><td>不公开隐私</td><td>成绩、排名、个人情况默认不进群</td></tr><tr><td>可回溯</td><td>每条结论标来源（谁说的/哪个文件/哪次执行）</td></tr><tr><td>留痕</td><td>做完在当天 <code>memory/YYYY-MM-DD.md</code> 记一条：做了什么、结论、未尽事项</td></tr></tbody></table></div>
 <h2 id="一张卡跑完的标准动作">一张卡跑完的标准动作</h2>
-<ol><li>产出落到 <code>产出/</code> 或对应资料目录；</li><li><code>memory/YYYY-MM-DD.md</code> 追加一行；</li><li>若有未尽事项，写进当天日志的"待跟进"，并由 <code>HEARTBEAT.md</code> 接手提醒；</li><li>若发现 SOP 与实际不符，记一条"流程偏差"，攒够三条再提案修订——不擅自改流程。</li></ol>
+<ol><li>产出落到 <code>产出/</code> 或对应资料目录；</li><li><code>memory/YYYY-MM-DD.md</code> 追加一行；</li><li>若有未尽事项，写进当天日志的"待跟进"，并由 <code>HEARTBEAT.md</code> 接手提醒；</li><li>若发现 SOP 与实际不符，记一条"流程偏差"，攒够三条再提案修订——不擅自改流程。</li></ol></details>
 <div class="pager"><a href="template-reuse.html">← 模板复用体检</a><a href="role-promo.html">宣传任务卡 →</a></div>
 <footer>
   最近更新：<time datetime="2026-11-29">2026-11-29</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
@@ -302,6 +302,20 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
     var tip = document.getElementById('q-empty');
     if (tip) tip.hidden = shownTotal > 0;
   });
+
+  // 长文页把后半段折起来了：从目录或搜索结果直接跳到某节时，先把那层折起来的内容展开，
+  // 否则点了像没反应——折叠不能让人以为内容没了。
+  function openForHash(){
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    var d = t.closest('details');
+    while (d){ d.setAttribute('open',''); d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({block:'start'});
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
 })();
 </script>
 

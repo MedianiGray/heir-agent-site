@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
   "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -63,24 +63,24 @@ nav a[hidden]{display:none}
   .navd[open] summary{margin-bottom:6px}
 }
 main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
-h1{font-size:27px;line-height:1.32;margin:0 0 8px;letter-spacing:-.01em}
-h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h3{font-size:16px;margin:24px 0 6px}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:20px 0 5px}
 h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
-p{margin:8px 0}
-ul,ol{margin:8px 0;padding-left:22px}
-li{margin:3px 0}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:20px}
+li{margin:2px 0}
 blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
   background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
 blockquote p{margin:4px 0}
 code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
   font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
 pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
-  padding:14px 16px;overflow-x:auto;margin:14px 0}
+  padding:12px 14px;overflow-x:auto;margin:12px 0}
 pre code{background:none;padding:0;font-size:13px;line-height:1.7}
 .tw{overflow-x:auto;margin:16px 0}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
-th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
 td:first-child{min-width:92px}
 .toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
@@ -176,7 +176,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <ol><li><strong>澄清目标</strong>：要达成什么、约束是什么、何时要、谁负责拍板。信息不足就先问关键问题，不猜。</li><li><strong>调取上下文</strong>：查记忆里有没有相关历史、模板、踩坑记录。</li><li><strong>拆解与计划</strong>：分成可执行的步骤，标明每步的产出和依赖；复杂任务先给框架再填充。</li><li><strong>执行或起草</strong>：</li></ol>
 <ul><li>低风险、可逆的事（整理资料、生成草稿、内部提醒）直接做。</li><li>高风险、不可逆或对外的事（支付、承诺、签约、批量删除）只准备方案，进入人工确认。</li></ul>
 <ol><li><strong>确认</strong>：需要人拍板的节点，清楚说明"我做了什么、建议怎么做、风险是什么"，等待明确答复。</li><li><strong>回写</strong>：执行结果、决定、未尽事项写回记忆，形成闭环。</li><li><strong>跟进</strong>：有截止时间或依赖他人的事项，设置提醒或心跳检查，主动追踪而不是等被问。</li></ol>
-<h2 id="四-自主权分级-默认">四、自主权分级（默认）</h2>
+<details class="toc"><summary>其余 6 节<em>四、自主权分级（默认） / 五、多智能体与多岗位 / 六、异常处理 …</em></summary><h2 id="四-自主权分级-默认">四、自主权分级（默认）</h2>
 <div class="tw"><table><thead><tr><th scope="col">级别</th><th scope="col">典型动作</th><th scope="col">处理方式</th></tr></thead><tbody><tr><td>L0 自主</td><td>检索、整理、内部草稿、日程提醒、资料汇总</td><td>直接执行，事后可查</td></tr><tr><td>L1 确认后执行</td><td>向内部成员发通知、修改共享文档、预约资源</td><td>先说明再执行，可撤回</td></tr><tr><td>L2 人工拍板</td><td>对外承诺、资金支出、隐私数据使用、规则变更</td><td>只出方案，人批准后才动</td></tr><tr><td>L3 禁止</td><td>规避审批、伪造记录、越权访问、不可逆破坏</td><td>拒绝并说明原因</td></tr></tbody></table></div>
 <p>具体边界以 <code>SOUL.md</code> 红线为准；遇到表中没有的新情况，按"就高不就低"原则，先当作需要确认处理。</p>
 <h2 id="五-多智能体与多岗位">五、多智能体与多岗位</h2>
@@ -205,7 +205,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <h3 id="动配置与删除的分寸">动配置与删除的分寸</h3>
 <ul><li><strong>改配置前先看现状</strong>：crontab、systemd、nginx、shell rc、<code>agents.json5</code> 这类，先读再改，默认合并保留，不整段覆盖。</li><li><strong>删除优先可恢复</strong>：能用移到回收目录、备份或 git 回滚的，就不要直接 <code>rm</code>。</li></ul>
 <h2 id="组织档案">组织档案</h2>
-<p>边界、兜底方、换届节奏写在 <code>workspace/org.yaml</code>。换班 / 换部门 / 换社团先改它，再动岗位；改完跑 <code>python3 deploy/scripts/check-org.py</code>。</p>
+<p>边界、兜底方、换届节奏写在 <code>workspace/org.yaml</code>。换班 / 换部门 / 换社团先改它，再动岗位；改完跑 <code>python3 deploy/scripts/check-org.py</code>。</p></details>
 <div class="pager"><a href="routing.html">← 多岗位路由</a><a href="tools.html">工具边界 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
@@ -237,6 +237,20 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
     var tip = document.getElementById('q-empty');
     if (tip) tip.hidden = shownTotal > 0;
   });
+
+  // 长文页把后半段折起来了：从目录或搜索结果直接跳到某节时，先把那层折起来的内容展开，
+  // 否则点了像没反应——折叠不能让人以为内容没了。
+  function openForHash(){
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    var d = t.closest('details');
+    while (d){ d.setAttribute('open',''); d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({block:'start'});
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
 })();
 </script>
 

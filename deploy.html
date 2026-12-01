@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
   "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -63,24 +63,24 @@ nav a[hidden]{display:none}
   .navd[open] summary{margin-bottom:6px}
 }
 main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
-h1{font-size:27px;line-height:1.32;margin:0 0 8px;letter-spacing:-.01em}
-h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h3{font-size:16px;margin:24px 0 6px}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:20px 0 5px}
 h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
-p{margin:8px 0}
-ul,ol{margin:8px 0;padding-left:22px}
-li{margin:3px 0}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:20px}
+li{margin:2px 0}
 blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
   background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
 blockquote p{margin:4px 0}
 code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
   font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
 pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
-  padding:14px 16px;overflow-x:auto;margin:14px 0}
+  padding:12px 14px;overflow-x:auto;margin:12px 0}
 pre code{background:none;padding:0;font-size:13px;line-height:1.7}
 .tw{overflow-x:auto;margin:16px 0}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
-th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
 td:first-child{min-width:92px}
 .toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
@@ -204,7 +204,7 @@ curl -H "Authorization: Bearer 你的GATEWAY_TOKEN" http://127.0.0.1:3000
 docker exec heir-agent ls -la /app/workspace</code></pre>
 <h3 id="2-3-第一次对话">2.3 第一次对话</h3>
 <ul><li>在 Telegram 里给你的 Bot 发消息，问它"你是谁"，它应按 <code>IDENTITY.md</code> 自我介绍。</li><li>告诉它一件需要记住的事，下次会话再问，验证持久记忆是否生效。</li><li>让它做一件 L0 的事（如整理一段文字、列一个清单），验证执行能力。</li></ul>
-<h2 id="阶段-3-接入真实岗位-持续">阶段 3：接入真实岗位（持续）</h2>
+<details class="toc"><summary>其余 6 节<em>阶段 3：接入真实岗位（持续） / 阶段 4：外部访问（可选） / 备份与恢复 …</em></summary><h2 id="阶段-3-接入真实岗位-持续">阶段 3：接入真实岗位（持续）</h2>
 <ol><li>选一个最痛的岗位（建议先从你自己的学委工作开始）。</li><li>把该岗位现有资料（SOP、历史文档、通知、聊天记录）导入工作区，让 Agent 建立索引。</li><li>用 <code>memory/</code> 记录真实任务，在 <code>MEMORY.md</code> 沉淀确认后的长期规则。</li><li>跑一个完整学期，验证"问得到、办得成、记得住"。</li></ol>
 <h2 id="阶段-4-外部访问-可选">阶段 4：外部访问（可选）</h2>
 <p>网关默认只绑定 <code>127.0.0.1</code>，不直接暴露公网。需要远程访问时，用反向代理加 HTTPS：</p>
@@ -228,7 +228,7 @@ docker run --rm -v heir-agent_heir-data:/data -v $(pwd):/backup alpine \
 <h2 id="常见问题">常见问题</h2>
 <div class="tw"><table><thead><tr><th scope="col">现象</th><th scope="col">排查方向</th></tr></thead><tbody><tr><td>容器起不来</td><td><code>docker compose logs --tail=100</code> 看报错，多为 <code>.env</code> 缺失或格式错误</td></tr><tr><td>Bot 不回复</td><td>检查 token、代理、出站网络；确认容器能访问消息平台</td></tr><tr><td>记忆不生效</td><td>核对工作区挂载路径（见 1.2）、文件权限</td></tr><tr><td>内存占用高</td><td>调小并发数与上下文 token，已在 compose 限制 1GB</td></tr><tr><td>权限报错</td><td><code>docker exec -u root heir-agent chown -R node:node /app/workspace</code></td></tr></tbody></table></div>
 <h2 id="安全提醒">安全提醒</h2>
-<ul><li>密钥只放 <code>.env</code>，不进工作区、不进 git。</li><li>初始阶段保持默认自主权分级，L2 及以上动作一律人工确认。</li><li>先在沙盒/低风险场景验证，再逐步放开自主范围。</li></ul>
+<ul><li>密钥只放 <code>.env</code>，不进工作区、不进 git。</li><li>初始阶段保持默认自主权分级，L2 及以上动作一律人工确认。</li><li>先在沙盒/低风险场景验证，再逐步放开自主范围。</li></ul></details>
 <div class="pager"><a href="role-promo.html">← 宣传任务卡</a><a href="deploy-pve.html">PVE 一键部署 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
@@ -260,6 +260,20 @@ docker run --rm -v heir-agent_heir-data:/data -v $(pwd):/backup alpine \
     var tip = document.getElementById('q-empty');
     if (tip) tip.hidden = shownTotal > 0;
   });
+
+  // 长文页把后半段折起来了：从目录或搜索结果直接跳到某节时，先把那层折起来的内容展开，
+  // 否则点了像没反应——折叠不能让人以为内容没了。
+  function openForHash(){
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    var d = t.closest('details');
+    while (d){ d.setAttribute('open',''); d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({block:'start'});
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
 })();
 </script>
 

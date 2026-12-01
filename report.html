@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
   "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -63,24 +63,24 @@ nav a[hidden]{display:none}
   .navd[open] summary{margin-bottom:6px}
 }
 main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
-h1{font-size:27px;line-height:1.32;margin:0 0 8px;letter-spacing:-.01em}
-h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h3{font-size:16px;margin:24px 0 6px}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:20px 0 5px}
 h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
-p{margin:8px 0}
-ul,ol{margin:8px 0;padding-left:22px}
-li{margin:3px 0}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:20px}
+li{margin:2px 0}
 blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
   background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
 blockquote p{margin:4px 0}
 code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
   font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
 pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
-  padding:14px 16px;overflow-x:auto;margin:14px 0}
+  padding:12px 14px;overflow-x:auto;margin:12px 0}
 pre code{background:none;padding:0;font-size:13px;line-height:1.7}
 .tw{overflow-x:auto;margin:16px 0}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
-th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
 td:first-child{min-width:92px}
 .toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
@@ -192,7 +192,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <p>写这几句话时的三条规矩：</p>
 <ul><li><strong>能指到人和地方</strong>：不是"请补充课程"，而是"作业通知里的课名；没有就问任课老师或查教务课表"。</li><li><strong>不给人编理由的许可</strong>：缺勤事由写"没报备就不写理由"，而不是"填个大概原因"。</li><li><strong>宁可留空</strong>：字段实在找不到出处，就写"问发起这件事的人或上一任；问不到就留空，别猜"。</li></ul>
 <p><code>check-draft-report.py</code> 的第 7 条就是查这个：产出里每一个待补字段，都必须能在 <code>--guide</code> 输出里找到对应一行，且整段不许出现"不知道"。</p>
-<h2 id="四-汇报-ledger-report-py">四、汇报：<code>ledger-report.py</code></h2>
+<details class="toc"><summary>其余 5 节<em>四、汇报：ledger-report.py / 五、发送：send-out.py / 六、五步链路 …</em></summary><h2 id="四-汇报-ledger-report-py">四、汇报：<code>ledger-report.py</code></h2>
 <pre><code class="language-bash">python3 deploy/scripts/ledger-report.py --days 7</code></pre>
 <p>生成 <code>docs/周报/2026-12-01-近7天.md</code>，四段：</p>
 <ol><li><strong>做了几件</strong>——总数、按岗位分、按自主级别分。</li><li><strong>哪几件还没发出去</strong>——停在草稿/待确认的逐条列出，并明说"这些按规矩要真人点头才能发，别在上报里写成已完成"。</li><li><strong>还缺哪些事实</strong>——扫产出的待补字段，给出去重后的类别。</li><li><strong>下一步（按阻力最小排）</strong>——从升级清单取前三，<code>待办</code> 优先于 <code>等本人 / 等外部</code>。</li></ol>
@@ -226,7 +226,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <p>通过时输出一行 <code>OK 补全与汇报成立</code>；<code>selftest.sh</code> 第 25、26 项就是这两个。</p>
 <h2 id="五-这一版踩过的两个坑">五、这一版踩过的两个坑</h2>
 <ul><li><strong><code>--set</code> 起初只按第一个 <code>=</code> 切分</strong>：<code>"a=1|b=2"</code> 被整串当成 <code>a</code> 的值写进表格，产物里出现 <code>1|b=2</code> 这种东西，看着"补完了"其实脏了。修法是把每个 <code>--set</code> 再按 <code>|</code> 拆成多对；顺带记一条：修完前必须先删脏草稿、用 <code>heir-exec.py</code> 重生成，才拿得到干净产物。</li><li><strong>统计"填了几处"不能用 <code>text.count(值)</code></strong>：同一个值在文档里可能出现多次（比如"12月5日前"在结论和时限里都出现），数出来会偏。要数的是<strong>被替换掉的占位 token 个数</strong>。</li></ul>
-<p>两条都写进了 <code>workspace/lessons.yaml</code>，下一个接手的人不用再踩。</p>
+<p>两条都写进了 <code>workspace/lessons.yaml</code>，下一个接手的人不用再踩。</p></details>
 <div class="pager"><a href="exec-run.html">← 执行器</a><a href="handover-pack.html">交接包 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
@@ -258,6 +258,20 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
     var tip = document.getElementById('q-empty');
     if (tip) tip.hidden = shownTotal > 0;
   });
+
+  // 长文页把后半段折起来了：从目录或搜索结果直接跳到某节时，先把那层折起来的内容展开，
+  // 否则点了像没反应——折叠不能让人以为内容没了。
+  function openForHash(){
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    var d = t.closest('details');
+    while (d){ d.setAttribute('open',''); d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({block:'start'});
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
 })();
 </script>
 

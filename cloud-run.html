@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
   "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -63,24 +63,24 @@ nav a[hidden]{display:none}
   .navd[open] summary{margin-bottom:6px}
 }
 main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
-h1{font-size:27px;line-height:1.32;margin:0 0 8px;letter-spacing:-.01em}
-h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h3{font-size:16px;margin:24px 0 6px}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:20px 0 5px}
 h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
-p{margin:8px 0}
-ul,ol{margin:8px 0;padding-left:22px}
-li{margin:3px 0}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:20px}
+li{margin:2px 0}
 blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
   background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
 blockquote p{margin:4px 0}
 code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
   font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
 pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
-  padding:14px 16px;overflow-x:auto;margin:14px 0}
+  padding:12px 14px;overflow-x:auto;margin:12px 0}
 pre code{background:none;padding:0;font-size:13px;line-height:1.7}
 .tw{overflow-x:auto;margin:16px 0}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
-th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
 td:first-child{min-width:92px}
 .toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
@@ -179,7 +179,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <pre><code>symlink usr/bin ...: file exists</code></pre>
 <p>这是 usrmerge 层的符号链接在 vfs 下冲突，换 <code>fuse-overlayfs</code> 也不行——<strong>没有 <code>/dev/fuse</code></strong>。 不是网络问题，不是磁盘问题（graphroot 已挪到 10T 的 <code>/home/user</code>），是存储驱动与镜像结构在这台机器上不兼容。</p>
 <p><strong>能跑容器 ≠ 能跑这个镜像</strong>。继续硬啃不如换路。</p>
-<h2 id="四-真正跑通的路径-npm-直装">四、真正跑通的路径：npm 直装</h2>
+<details class="toc"><summary>其余 4 节<em>四、真正跑通的路径：npm 直装 / 五、六个坑，按踩到的顺序 / 六、脚本化：一条命令起，一条命令停 …</em></summary><h2 id="四-真正跑通的路径-npm-直装">四、真正跑通的路径：npm 直装</h2>
 <div class="tw"><table><thead><tr><th scope="col">步骤</th><th scope="col">动作</th><th scope="col">结果</th></tr></thead><tbody><tr><td>1</td><td>系统 Node 22.23.4</td><td>被 <code>EBADENGINE</code> 拦下（要求 ≥24.16）</td></tr><tr><td>2</td><td><code>npm i -g node@24</code></td><td>得到 Node <strong>24.23.0</strong>（<code>/home/user/.npm-global</code>）</td></tr><tr><td>3</td><td><code>npm i -g openclaw@2026.11.13</code></td><td>失败：包内缺 <code>scripts/preinstall-package-manager-warning.mjs</code></td></tr><tr><td>4</td><td>换 <code>openclaw@2026.10.34</code></td><td><strong>安装成功</strong>，<code>--version</code> = 2026.10.34 (c50d7cc)</td></tr><tr><td>5</td><td><code>openclaw gateway --allow-unconfigured --auth none --port 3000 --bind loopback</code></td><td><code>/health</code> 200</td></tr><tr><td>6</td><td><code>config patch</code> 把 <code>agents.defaults.workspace</code> 指向仓库 <code>workspace</code></td><td>已生效，配置文件可查</td></tr></tbody></table></div>
 <p>启动耗时（三次实测，同一台机器）：<strong>81 秒 / 99 秒 / 114 秒</strong>。慢在插件加载与会话库初始化， 不是卡死——进程活着，日志在推进，只是 <code>/health</code> 还没通。别把"没响应"当成"起不来"。</p>
 <p><code>/health</code> 通了之后的响应时间约 <strong>2 毫秒</strong>，日常交互无感。</p>
@@ -196,7 +196,7 @@ OK   健康检查 200（约 114 秒）</code></pre>
 <p>已幂等：端口上已有网关则跳过启动；再次运行不会拉第二份。</p>
 <h2 id="七-这套东西边界在哪-别当成长期部署">七、这套东西边界在哪（别当成长期部署）</h2>
 <ul><li><strong>auth 是 none、只绑 loopback</strong>：只适合本机/内网验证。要对外必须加 token，别照搬。</li><li><strong>环境不持久</strong>：云主机重置后 Node 与 openclaw 都没了——<code>start-cloud.sh</code> 会重装，但别指望它替你常驻。</li><li><strong>正式部署仍走 PVE</strong>：<code>deploy/pve/deploy.sh</code> 那条路才是长期方案（容器 + 卷映射 + 密钥不出内网）。</li><li><strong>密钥</strong>：<code>deploy/.env</code> 里仍是占位值，<code>sk-...</code> 由本人填，不进仓库。</li></ul>
-<p>一句话：<strong>云开发这条线证明了"没有 Docker 也能把 Agent 服务跑起来"，但它证明的是能力，不是归宿。</strong></p>
+<p>一句话：<strong>云开发这条线证明了"没有 Docker 也能把 Agent 服务跑起来"，但它证明的是能力，不是归宿。</strong></p></details>
 <div class="pager"><a href="cloud-verify.html">← 云端验证</a><a href="pack-spec.html">岗位包规范 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
@@ -228,6 +228,20 @@ OK   健康检查 200（约 114 秒）</code></pre>
     var tip = document.getElementById('q-empty');
     if (tip) tip.hidden = shownTotal > 0;
   });
+
+  // 长文页把后半段折起来了：从目录或搜索结果直接跳到某节时，先把那层折起来的内容展开，
+  // 否则点了像没反应——折叠不能让人以为内容没了。
+  function openForHash(){
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    var d = t.closest('details');
+    while (d){ d.setAttribute('open',''); d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({block:'start'});
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
 })();
 </script>
 

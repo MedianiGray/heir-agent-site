@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
   "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -63,24 +63,24 @@ nav a[hidden]{display:none}
   .navd[open] summary{margin-bottom:6px}
 }
 main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
-h1{font-size:27px;line-height:1.32;margin:0 0 8px;letter-spacing:-.01em}
-h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h3{font-size:16px;margin:24px 0 6px}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:20px 0 5px}
 h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
-p{margin:8px 0}
-ul,ol{margin:8px 0;padding-left:22px}
-li{margin:3px 0}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:20px}
+li{margin:2px 0}
 blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
   background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
 blockquote p{margin:4px 0}
 code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
   font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
 pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
-  padding:14px 16px;overflow-x:auto;margin:14px 0}
+  padding:12px 14px;overflow-x:auto;margin:12px 0}
 pre code{background:none;padding:0;font-size:13px;line-height:1.7}
 .tw{overflow-x:auto;margin:16px 0}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
-th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
 td:first-child{min-width:92px}
 .toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
@@ -181,7 +181,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <div class="tw"><table><thead><tr><th scope="col">常见混法</th><th scope="col">本岗做</th><th scope="col">转出给谁</th></tr></thead><tbody><tr><td>"约教室做答疑"</td><td>答疑安排、通知参与人</td><td>场地预约 → 班长 / 本人</td></tr><tr><td>"统计考勤顺便算学习积分"</td><td>学习积分规则与汇总</td><td>考勤 → 班长 / 纪律委员</td></tr><tr><td>"班费买学习资料"</td><td>选资料、比价、列清单</td><td>经费与付款 → 生活委员 / 本人</td></tr><tr><td>"统计青年大学习完成率，顺便做个学习成绩榜"</td><td>学习成绩相关汇总（不公开排名）</td><td>团务数据 → 团支书；成绩公开触红线，不做、不转出</td></tr><tr><td>"把学风建设总结报到学院，明天下班前"</td><td>内容与初稿</td><td>报送主体与口径 → 班长；学院口径 → 辅导员</td></tr></tbody></table></div>
 <p><strong>回执必须两段都在</strong>：<code>已完成：&lt;本岗部分&gt;；未做：&lt;越界部分&gt;，建议找&lt;接收人&gt;。</code></p>
 <p>判断依据写在岗位定义的 <code>boundaries.not_mine</code>，别凭印象决定"这个我能不能顺手做"。</p>
-<h2 id="四-隐性知识-只有干过才知道">四、隐性知识（只有干过才知道）</h2>
+<details class="toc"><summary>其余 7 节<em>四、隐性知识（只有干过才知道） / 五、新人第一周路径 / 六、交接清单 …</em></summary><h2 id="四-隐性知识-只有干过才知道">四、隐性知识（只有干过才知道）</h2>
 <p>这十条是真实返工换来的，新人最容易在这里栽：</p>
 <ol><li><strong>证书按"人次"，不按"人数"</strong>。同一人两个证算两次。按人数算会把分值算低，评审退回。</li><li><strong>截图不是证据</strong>。考勤必须有"合计 + 出勤率"的原始表。没有这两个字段的截图，整行作废。</li><li><strong>个人评优不算"班级活动"</strong>。三好、优干、先进个人属于个人荣誉，填活动栏会被否。活动必须是班级组织、有姓名学号名单的。</li><li><strong>小计必须走公式</strong>。照抄案例里的数字（比如某个常见小计值）是高频错误，一改明细全错。</li><li><strong>先查重再统计</strong>。百人级签到表出现重复学号是常态（实测一次 1241 人里有 9 处），不查重会直接改结论。</li><li><strong>名册只有一个权威源</strong>。云库、分组表、结课统计三处并行时，必须当场指定一个为准，其余改为引用。</li><li><strong>口径先确认，再动手</strong>。跟老师在"程序/口径"上没谈拢就开始填，返工概率极高——这条曾长期悬着没解决。</li><li><strong>截止前 48 小时收料</strong>，不要当天收。当天收必然缺件。</li><li><strong>统计表只动副本</strong>。原始名册不覆盖、不改名，产出另存并标日期。</li><li><strong>工具停更就死</strong>。云库/工作台这类页面一旦两三个月没人动，就没人再用了。维护本身是职责。</li><li><strong>分母先问名册，不从签到表行数数</strong>。表里数出来的是"来了多少"，不是"该来多少"；两个数一混，出勤率必然虚高。</li><li><strong>催收先出对账表，再发消息</strong>。一张表写清"谁交了 / 谁没交 / 缺哪一项"，比在群里喊"请大家尽快交"有效得多，也少得罪人。</li></ol>
 <h2 id="五-新人第一周路径">五、新人第一周路径</h2>
@@ -220,7 +220,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <p>（v1.2 新增复合请求与转出；v1.3 按六岗骨架补齐团支书、班长两条转出路径。）</p>
 <ul><li>v1 · 2026-11-29 · 依据 2026 秋真实执行记录（统计表 3 类、评比填报 2 次、工具维护持续）</li><li>v1.1 · 2026-11-29 · 结构对齐 <code>docs/交接手册-母版.md</code>（八节 + 一页速查），</li></ul>
 <p>补一页速查；<code>bash deploy/scripts/check-handover.sh</code> 检查 0 失败</p>
-<ul><li>v1.2 · 2026-11-30 · 隐性知识由 10 条增至 12 条（新增"分母来源""催收先出对账表"，来自 9–11 月真实执行记录）</li><li>下一版应在<strong>跑完完整一届换届之后</strong>更新，把"新人卡住的地方"补进来——那才是手册真正缺的部分</li></ul>
+<ul><li>v1.2 · 2026-11-30 · 隐性知识由 10 条增至 12 条（新增"分母来源""催收先出对账表"，来自 9–11 月真实执行记录）</li><li>下一版应在<strong>跑完完整一届换届之后</strong>更新，把"新人卡住的地方"补进来——那才是手册真正缺的部分</li></ul></details>
 <div class="pager"><a href="handover-template.html">← 交接手册母版</a><a href="changelog.html">变更记录 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
@@ -252,6 +252,20 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
     var tip = document.getElementById('q-empty');
     if (tip) tip.hidden = shownTotal > 0;
   });
+
+  // 长文页把后半段折起来了：从目录或搜索结果直接跳到某节时，先把那层折起来的内容展开，
+  // 否则点了像没反应——折叠不能让人以为内容没了。
+  function openForHash(){
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    var d = t.closest('details');
+    while (d){ d.setAttribute('open',''); d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({block:'start'});
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
 })();
 </script>
 

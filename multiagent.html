@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
   "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -63,24 +63,24 @@ nav a[hidden]{display:none}
   .navd[open] summary{margin-bottom:6px}
 }
 main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
-h1{font-size:27px;line-height:1.32;margin:0 0 8px;letter-spacing:-.01em}
-h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h3{font-size:16px;margin:24px 0 6px}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:20px 0 5px}
 h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
-p{margin:8px 0}
-ul,ol{margin:8px 0;padding-left:22px}
-li{margin:3px 0}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:20px}
+li{margin:2px 0}
 blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
   background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
 blockquote p{margin:4px 0}
 code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
   font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
 pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
-  padding:14px 16px;overflow-x:auto;margin:14px 0}
+  padding:12px 14px;overflow-x:auto;margin:12px 0}
 pre code{background:none;padding:0;font-size:13px;line-height:1.7}
 .tw{overflow-x:auto;margin:16px 0}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
-th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
 td:first-child{min-width:92px}
 .toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
@@ -232,7 +232,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <ol><li><strong>绝不复用 <code>agentDir</code></strong>：会导致鉴权与会话状态互相污染。默认布局已自动分开，不用手配。</li><li><code>agents.entries.*.skills</code> 是<strong>替换</strong>不是叠加。所以专家必须把自己需要的技能列全，</li></ol>
 <p>漏了就真没有——这正是"可以弱但不能没有"要防的那种静默缺失。</p>
 <ol><li><code>delegationMode: "prefer"</code> 只是<strong>提示</strong>，不是调度器。别指望它自动分活，路由仍靠 bindings + heir 判断。</li><li>一个 bindings 若同时写 <code>peer</code> 与 <code>guildId</code>，是 AND 语义；同一层级多条命中时<strong>按配置顺序取第一条</strong>。</li><li>多 agent 且未设 owner 时，未命中的消息<strong>不会</strong>随便给某个 agent，会挂住——所以 <code>systemAgent</code> 兜底必须设。</li></ol>
-<h2 id="分工与授权矩阵">分工与授权矩阵</h2>
+<details class="toc"><summary>其余 5 节<em>分工与授权矩阵 / 冲突与越权（这是阶段 3 最容易出错的地方） / 起服前先静态验一遍（2026-11-30 补） …</em></summary><h2 id="分工与授权矩阵">分工与授权矩阵</h2>
 <div class="tw"><table><thead><tr><th scope="col">动作</th><th scope="col">heir</th><th scope="col">study</th><th scope="col">promo</th><th scope="col">等级</th></tr></thead><tbody><tr><td>检索资料、整理草稿</td><td>✅</td><td>✅</td><td>✅</td><td>L0</td></tr><tr><td>汇总统计、拉公式核对</td><td>汇总</td><td>✅ 主责</td><td>—</td><td>L0</td></tr><tr><td>填佐证/评比表</td><td>审</td><td>✅ 主责</td><td>—</td><td>L1（表须人确认）</td></tr><tr><td>写通知发班级群</td><td>可</td><td>✅ 主责</td><td>可</td><td>L1</td></tr><tr><td>写推文/新闻稿</td><td>定稿</td><td>—</td><td>✅ 主责</td><td>L1</td></tr><tr><td>以组织名义<strong>发布</strong></td><td>❌ 出方案</td><td>❌</td><td>❌</td><td><strong>L2 人拍板</strong></td></tr><tr><td>涉及成绩/隐私的对外呈现</td><td>❌</td><td>❌</td><td>❌</td><td><strong>L2</strong></td></tr><tr><td>改岗位定义、红线、授权</td><td>❌ 出提案</td><td>❌</td><td>❌</td><td><strong>L2</strong></td></tr><tr><td>转账/报名缴费/签承诺</td><td>❌</td><td>❌</td><td>❌</td><td><strong>L3 禁止代办</strong></td></tr></tbody></table></div>
 <p><strong>"✅ 主责"不等于可以自己发布</strong>：专家能产出到"可发"状态，最后一步永远在人。</p>
 <h2 id="冲突与越权-这是阶段-3-最容易出错的地方">冲突与越权（这是阶段 3 最容易出错的地方）</h2>
@@ -251,7 +251,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <h2 id="升级触发条件-什么时候才真上-b">升级触发条件（什么时候才真上 B）</h2>
 <p>三条同时满足再上，否则留在 A：</p>
 <ul><li>单岗位（学委）真实跑过 ≥4 周，任务卡 T1–T10 至少各命中一次；</li><li>出现"两件事同时来、必须并行"的实际场景 ≥2 次；</li><li>已经因为口径串味出过一次可复盘的小事故（说明 A 的天花板到了）。</li></ul>
-<p>现在的判断：<strong>A 都还没跑过，B 不该上。</strong> 配置先备好放这儿，等人和钱（密钥）到位。</p>
+<p>现在的判断：<strong>A 都还没跑过，B 不该上。</strong> 配置先备好放这儿，等人和钱（密钥）到位。</p></details>
 <div class="pager"><a href="first-run.html">← 首次起服验收表</a><a href="template-reuse.html">模板复用体检 →</a></div>
 <footer>
   最近更新：<time datetime="2026-11-30">2026-11-30</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
@@ -283,6 +283,20 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
     var tip = document.getElementById('q-empty');
     if (tip) tip.hidden = shownTotal > 0;
   });
+
+  // 长文页把后半段折起来了：从目录或搜索结果直接跳到某节时，先把那层折起来的内容展开，
+  // 否则点了像没反应——折叠不能让人以为内容没了。
+  function openForHash(){
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    var d = t.closest('details');
+    while (d){ d.setAttribute('open',''); d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({block:'start'});
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
 })();
 </script>
 

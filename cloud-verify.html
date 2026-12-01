@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
   "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -63,24 +63,24 @@ nav a[hidden]{display:none}
   .navd[open] summary{margin-bottom:6px}
 }
 main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
-h1{font-size:27px;line-height:1.32;margin:0 0 8px;letter-spacing:-.01em}
-h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h3{font-size:16px;margin:24px 0 6px}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:20px 0 5px}
 h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
-p{margin:8px 0}
-ul,ol{margin:8px 0;padding-left:22px}
-li{margin:3px 0}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:20px}
+li{margin:2px 0}
 blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
   background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
 blockquote p{margin:4px 0}
 code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
   font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
 pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
-  padding:14px 16px;overflow-x:auto;margin:14px 0}
+  padding:12px 14px;overflow-x:auto;margin:12px 0}
 pre code{background:none;padding:0;font-size:13px;line-height:1.7}
 .tw{overflow-x:auto;margin:16px 0}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
-th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--bg-soft);font-weight:600;font-size:13px}
 td:first-child{min-width:92px}
 .toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
@@ -176,7 +176,7 @@ ssh -T -p 443 git@ssh.github.com          # 认一下身份，出现 Hi &lt;用�
 mkdir -p ~/work &amp;&amp; cd ~/work
 git clone git@github.com:&lt;owner&gt;/heir-agent.git
 git clone git@github.com:&lt;owner&gt;/heir-agent-site.git</code></pre>
-<h2 id="四-每次验证-两条命令">四、每次验证（两条命令）</h2>
+<details class="toc"><summary>其余 5 节<em>四、每次验证（两条命令） / 五、本次实测（2026-12-01，云主机） / 六、云端特有的坑（已遇到，已修） …</em></summary><h2 id="四-每次验证-两条命令">四、每次验证（两条命令）</h2>
 <pre><code class="language-bash">cd ~/work/heir-agent
 git pull --ff-only origin main
 bash deploy/scripts/selftest.sh              # 十一项，0 失败才算通过</code></pre>
@@ -197,7 +197,7 @@ bash deploy/scripts/publish-site.sh -B           # 只构建，产物在 ../heir
 <ul><li><code>deploy/scripts/check-host.sh</code>：起服前置体检九项，把"环境不够"在 10 秒内暴露出来；</li><li><code>deploy/scripts/dryrun.py</code>：零依赖决策演练器，用岗位定义给 26 条真实请求打分，产出 <code>docs/演练/</code> 报告，用来找岗位定义的覆盖缺口。</li></ul>
 <p><strong>验证纪律（2026-12-01 补）</strong>：要验证"补丁跑起来有效、但不入库"这类事，<strong>先备份到 /tmp 再还原</strong>，不要用 <code>git checkout --</code> 回滚——它会把没提交的改动一起冲掉（当天就冲掉过 <code>boundaries</code> 关键词，导致演练从 18/4 掉到 17/5）。</p>
 <p><strong>环境不持久（2026-12-01 实测）</strong>：沙箱重建后，上次用 apt 装的 docker（29.1.3）连同守护进程一起没了，仓库文件还在。所以<strong>别在文档里写"已安装 X"这种状态话</strong>，一律写"当次体检输出"。复现命令：<code>bash deploy/scripts/check-host.sh</code>。</p>
-<p><strong>云端禁则照旧</strong>：密钥不落云端、<code>workspace/</code> 不写真实个人信息、一切真跑在本机或 PVE 上做。</p>
+<p><strong>云端禁则照旧</strong>：密钥不落云端、<code>workspace/</code> 不写真实个人信息、一切真跑在本机或 PVE 上做。</p></details>
 <div class="pager"><a href="roles-to-build.html">← 待建岗位清单</a><a href="cloud-run.html">云开发实测 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
@@ -229,6 +229,20 @@ bash deploy/scripts/publish-site.sh -B           # 只构建，产物在 ../heir
     var tip = document.getElementById('q-empty');
     if (tip) tip.hidden = shownTotal > 0;
   });
+
+  // 长文页把后半段折起来了：从目录或搜索结果直接跳到某节时，先把那层折起来的内容展开，
+  // 否则点了像没反应——折叠不能让人以为内容没了。
+  function openForHash(){
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    var d = t.closest('details');
+    while (d){ d.setAttribute('open',''); d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({block:'start'});
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
 })();
 </script>
 
