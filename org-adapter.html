@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>组织适配 · 继承者 HeirAgent</title>
+<meta name="description" content="组织适配：一套岗位包如何换到别的班、部门、社团。组织档案管边界 / 兜底 / 节奏，岗位包管职务怎么干；给出四类组织的差异表与换组织七步命令，并写明四条边界（不替你定红线、不代表已换届、不跨组织照抄、不自动通知）。">
+<link rel="canonical" href="https://medianigray.github.io/heir-agent-site/org-adapter.html">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="share-300.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="继承者 HeirAgent">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="组织适配 · 继承者 HeirAgent">
+<meta property="og:description" content="组织适配：一套岗位包如何换到别的班、部门、社团。组织档案管边界 / 兜底 / 节奏，岗位包管职务怎么干；给出四类组织的差异表与换组织七步命令，并写明四条边界（不替你定红线、不代表已换届、不跨组织照抄、不自动通知）。">
+<meta property="og:url" content="https://medianigray.github.io/heir-agent-site/org-adapter.html">
+<meta property="og:image" content="https://medianigray.github.io/heir-agent-site/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
+  --line:#e3e6e9; --accent:#0f766e; --accent-soft:#e6f2f0;
+  --code-bg:#f4f6f7; --warn:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14171a; --bg-soft:#1b1f23; --ink:#e7eaec; --ink-2:#9aa4ad;
+         --line:#2a3036; --accent:#5eead4; --accent-soft:#12302c; --code-bg:#1e2429; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;
+  padding:8px 16px;border-radius:0 0 6px 0;z-index:20;font-size:14px}
+.skip:focus{left:0;top:0;text-decoration:none}
+.layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
+aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+  padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
+.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
+.find{margin:14px 0 2px}
+.find input{width:100%;padding:6px 9px;font:inherit;font-size:13px;color:var(--ink);
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:6px}
+.group{margin:18px 0 4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+nav a:hover{background:var(--bg-soft);text-decoration:none}
+nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+nav a[hidden]{display:none}
+.navd summary{display:none}
+@media (max-width:820px){
+  .navd{margin-top:8px}
+  .navd summary{display:flex;align-items:center;justify-content:space-between;
+    padding:9px 12px;font-size:14px;color:var(--ink);cursor:pointer;
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;list-style:none}
+  .navd summary::-webkit-details-marker{display:none}
+  .navd summary em{font-style:normal;color:var(--ink-2);font-size:12px}
+  .navd[open] summary{margin-bottom:6px}
+}
+main{flex:1;min-width:0;padding:44px 52px 96px}
+h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:30px 0 8px}
+h4{font-size:15px;margin:22px 0 6px;color:var(--ink-2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:4px 0}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
+  background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
+blockquote p{margin:4px 0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+  padding:14px 16px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;font-size:13px;line-height:1.7}
+.tw{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft);font-weight:600;font-size:13px}
+td:first-child{min-width:92px}
+.toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
+  padding:12px 16px;margin:18px 0 8px;font-size:14px}
+.toc b{display:block;font-size:12px;letter-spacing:.08em;color:var(--ink-2);margin-bottom:6px}
+.toc a{display:inline-block;margin:2px 12px 2px 0}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 30px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
+.card b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em}
+.card span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.card em{display:block;margin-top:2px;font-size:12px;color:var(--ink-2);font-style:normal}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;
+  padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;
+  padding:10px 14px;margin:18px 0;font-size:14px;background:var(--bg-soft)}
+@media (max-width:820px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;border-right:0;
+    border-bottom:1px solid var(--line);padding:14px 12px}
+  nav{display:block}
+  nav a{display:inline-block;padding:4px 9px;font-size:13px;margin:0 2px 2px 0}
+  .group{margin:10px 0 2px;font-size:10px}
+  .find{margin:10px 0 0}
+  main{padding:24px 16px 56px}
+  h1{font-size:24px}
+  table{min-width:0;font-size:13px}
+  th,td{padding:6px 8px}
+}
+@media print{
+  aside,.pager,.skip,.find,.toc{display:none!important}
+  .layout{display:block}
+  main{padding:0}
+  body{font-size:11pt;line-height:1.6}
+  h2{break-after:avoid}
+  a{color:#000;text-decoration:none}
+  pre{white-space:pre-wrap;border:1px solid #999}
+  table{font-size:9.5pt}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="layout">
+<aside>
+  <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
+  <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
+<details class="navd" id="navd" open><summary>站点目录<em>32 页</em></summary>
+<nav aria-label="站点导航">
+<div class="gblock"><div class="group">总览</div><a href="changelog.html">变更记录</a></div>
+<div class="gblock"><div class="group">起步</div><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div>
+<div class="gblock"><div class="group">运行</div><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a></div>
+<div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="drill-complex.html">复合请求验收题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="receipt-samples.html">回执样例库</a><a href="drill-l5.html">L5 提炼演练题</a></div>
+<div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="roles-to-build.html">待建岗位清单</a><a href="pack-spec.html">岗位包规范</a><a href="org-adapter.html" class="on" aria-current="page">组织适配</a><a href="skills.html">技能库</a></div>
+<div class="gblock"><div class="group">演进</div><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html">自我进化 L5</a><a href="gaps.html">岗位缺口与修订</a></div>
+<div class="gblock"><div class="group">部署</div><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a><a href="cloud-verify.html">云端验证</a><a href="cloud-run.html">云开发实测</a></div>
+</nav></details>
+  <div class="group" id="q-empty" hidden>没有匹配的页面</div>
+</aside>
+<main id="main">
+<h1 id="组织适配-同一套岗位包怎么换到别的班-别的部门-别的社团">组织适配：同一套岗位包怎么换到别的班、别的部门、别的社团</h1>
+<div class="toc"><b>本页目录</b><a href="#为什么先有-组织档案">为什么先有"组织档案"</a><a href="#四类组织-改的地方不一样">四类组织，改的地方不一样</a><a href="#换组织七步-照着跑">换组织七步（照着跑）</a><a href="#与岗位包的关系">与岗位包的关系</a><a href="#四条边界">四条边界</a><a href="#现在到哪一步了">现在到哪一步了</a></div>
+<h2 id="为什么先有-组织档案">为什么先有"组织档案"</h2>
+<p>岗位包说的是"学委这个职务一般该干什么"，组织档案说的是"在<strong>这个</strong>组织里，边界在哪、谁能兜底、什么时候换届"。两者分开，才能一套骨架多处复用：换班换部门时只改档案，岗位包里的通用职责不必重写；反过来，若把红线直接焊在岗位包里，一旦照搬到别的组织，就会把不受本组织制度约束的规矩当成铁律，或者漏掉本组织真正会踩的线。</p>
+<p>一份 <code>workspace/org.yaml</code> 管三件事：</p>
+<ol><li><strong>边界</strong>：本组织的制度红线（来源必须写清），跨岗归谁。</li><li><strong>兜底</strong>：判不出、没人可转时的终点，必须有"本人"。</li><li><strong>节奏</strong>：什么时候换届、什么时候复盘、什么时候演练。</li></ol>
+<h2 id="四类组织-改的地方不一样">四类组织，改的地方不一样</h2>
+<div class="tw"><table><thead><tr><th scope="col">组织类型</th><th scope="col">编制从哪来</th><th scope="col">红线主要看什么</th><th scope="col">兜底方</th></tr></thead><tbody><tr><td>班级</td><td>班委分工（学委/宣传/班长/纪律/生活/团支书）</td><td>班规、学院学生管理规定</td><td>辅导员、教务</td></tr><tr><td>部门</td><td>部门职责分工（干事/部长/分管）</td><td>部门工作制度、宣传与保密要求</td><td>分管领导、办公室</td></tr><tr><td>社团</td><td>社团章程与部门设置</td><td>章程、活动审批与经费规定</td><td>指导老师、社联</td></tr><tr><td>项目组</td><td>项目角色（负责人/执行/记录）</td><td>项目合同、数据与成果归属</td><td>项目负责人、甲方接口人</td></tr></tbody></table></div>
+<p>同一个词在不同组织里分量不同："宣传"在班级是发推文，在部门可能涉及对外发布口径；"纪律"在班级是考勤，在部门可能是值班与保密。所以红线一律重写，不照抄。</p>
+<h2 id="换组织七步-照着跑">换组织七步（照着跑）</h2>
+<pre><code class="language-bash"># 1. 生成组织档案空壳
+python3 deploy/scripts/new-org.py --name "计算机学院宣传部" --kind department --term "2027 届" --out workspace-部门
+
+# 2. 读本组织制度，补 red_lines.source 与至少 3 条 items（手改 org.yaml）
+
+# 3. 逐岗建包（草案态起步，别一上来就 ready）
+python3 deploy/scripts/new-role.py --name "部长" --slug "dept-head" --from workspace/roles/学委-role.yaml --out workspace-部门/roles
+
+# 4. 按本组织实际改职责、红线、签字人；三项事实不清就留 facts_pending
+
+# 5. 校验：组织档案 + 岗位包
+python3 deploy/scripts/check-org.py workspace-部门/org.yaml
+bash deploy/scripts/check-roles.sh workspace-部门/roles
+
+# 6. 把六岗特征表换成新组织的岗，跑判据表校验
+python3 deploy/scripts/check-routing.py
+
+# 7. 三题演练改成本组织的场景，跑一遍再上线
+python3 deploy/scripts/dryrun.py</code></pre>
+<h2 id="与岗位包的关系">与岗位包的关系</h2>
+<p>岗位包管"这个职务怎么干"（职责、红线、自主级别、渠道、交接），组织档案管"这个组织认不认"。两者由 <code>pack.org</code> 与 <code>org.name</code> 对齐，改一边要同步另一边，否则 <code>check-org</code> 会报"状态不一致"。</p>
+<h2 id="四条边界">四条边界</h2>
+<ol><li><strong>不替你定红线</strong>。红线来自本组织制度，不是模型生成的常识；没读制度就写不出合格红线，空着比编造好。</li><li><strong>不代表已经换届</strong>。档案写的是"打算怎么传"，不等于交接已完成；交接是否真完成，看交接手册与接收人签收。</li><li><strong>不跨组织照抄</strong>。班级的班费红线搬进部门，会变成一条谁都不认的规矩；照抄的代价是执行时被当成越权。</li><li><strong>不自动通知任何人</strong>。生成档案、建包、校验都只在本地跑，不发消息、不进群、不代人报名单。</li></ol>
+<h2 id="现在到哪一步了">现在到哪一步了</h2>
+<p>班级这一份是唯一跑通的实例（六岗、兜底三方、红线五条、<code>check-org</code> 通过）。部门与社团只做了脚手架与空壳验证，没有真实制度输入，所以那两类仍属"能生成、未验证"。</p>
+<div class="pager"><a href="receipt-samples.html">← 回执样例库</a><a href="drill-l5.html">L5 提炼演练题 →</a></div>
+<footer>
+  最近更新：<time datetime="2026-12-01">2026-12-01</time> · 本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。<br>
+  线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
+</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  // 手机上目录默认收起，桌面端 summary 不显示（媒体查询控制显隐）
+  var d = document.getElementById('navd');
+  if (d && window.matchMedia('(max-width:820px)').matches) d.removeAttribute('open');
+  var q = document.getElementById('q');
+  if (!q) return;
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.gblock'));
+  q.addEventListener('input', function(){
+    var v = q.value.trim().toLowerCase(), shownTotal = 0;
+    if (v && d) d.setAttribute('open', '');
+    blocks.forEach(function(b){
+      var shown = 0;
+      Array.prototype.slice.call(b.querySelectorAll('a')).forEach(function(a){
+        var hit = !v || a.textContent.toLowerCase().indexOf(v) > -1;
+        a.hidden = !hit;
+        if (hit) { shown++; shownTotal++; }
+      });
+      b.hidden = shown === 0;
+    });
+    var tip = document.getElementById('q-empty');
+    if (tip) tip.hidden = shownTotal > 0;
+  });
+})();
+</script>
+
+</body>
+</html>
