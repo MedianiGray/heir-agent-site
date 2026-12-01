@@ -170,7 +170,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <div class="tw"><table><thead><tr><th scope="col">编制</th><th scope="col">岗位</th><th scope="col">演练</th></tr></thead><tbody><tr><td>班级</td><td>6 岗（学委、宣传 ready，其余 draft）</td><td>26 条全对</td></tr><tr><td>部门</td><td>3 岗（全 draft）</td><td>12 条全对</td></tr><tr><td>单岗</td><td>1 岗（实验室资料员，ready）</td><td>10 条全对</td></tr></tbody></table></div>
 <p>单岗是专门打"通用"这个点的：没有第二个岗，判据表照样七步，红线与签字照样要写，越界照样转出。只有一个岗，不等于什么都接。</p>
 <p>两条入口：</p>
-<ul><li>有现成编制 → <code>clone-org.py --type class|department|club|team|post</code>（五类）。</li><li>只有一个职务 → <code>bootstrap.py --name … --post … --upper … --duties … --red … --signs …</code>。说全四样，当场过三关；只说职务也能生成，但标 <code>draft</code>、<code>check-org</code> 当场拦住——空壳不许装成能用。</li></ul>
+<ul><li>有现成编制 → <code>clone-org.py --type class|department|club|team|post</code>（五类）。</li><li>只有一个职务 → <code>bootstrap.py --name … --post … --upper … --duties … --red … --signs …</code>。说全四样，当场过三关；只说职务也能生成，但标 <code>draft</code>、<code>check-org</code> 当场拦住——空壳不许装成能用。职责与红线给全了，它还会按这两样各出几道自检题（标着“自动生成”），当场跑 <code>dryrun</code> 验自洽；题目只证明“这套说辞自己不打结”，真实说法仍要换成你的。</li></ul>
 <p>同一套模板不写死组织称呼：<code>{{工作群}}</code> <code>{{内部群}}</code> <code>{{上级}}</code> <code>{{成员}}</code> 由场景的 <code>labels</code> 填，班级渲染"班级群/辅导员"，单岗渲染"组内群/实验室负责人"。模板里有"班级"两个字，自检直接失败。红线另配口语触发说法（<code>red_line_triggers</code>），否则"外组来借钥匙"这种话撞不上"不借给非本室人员"。</p>
 <h2 id="三-你的活儿适不适合-怎么放进来">三、你的活儿适不适合，怎么放进来</h2>
 <p>三个条件都成立才值得套：</p>
