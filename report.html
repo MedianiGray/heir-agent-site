@@ -143,7 +143,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 </aside>
 <main id="main">
 <h1 id="补全与汇报-让草稿真的能交出去">补全与汇报：让草稿真的能交出去</h1>
-<div class="toc"><b>本页目录</b><a href="#一-为什么要单做这一步">一、为什么要单做这一步</a><a href="#二-补全-fill-draft-py">二、补全：fill-draft.py</a><a href="#三-汇报-ledger-report-py">三、汇报：ledger-report.py</a><a href="#四-自检在查什么">四、自检在查什么</a><a href="#五-这一版踩过的两个坑">五、这一版踩过的两个坑</a></div>
+<div class="toc"><b>本页目录</b><a href="#一-为什么要单做这一步">一、为什么要单做这一步</a><a href="#二-补全-fill-draft-py">二、补全：fill-draft.py</a><a href="#三-汇报-ledger-report-py">三、汇报：ledger-report.py</a><a href="#四-发送-send-out-py">四、发送：send-out.py</a><a href="#五-五步链路">五、五步链路</a><a href="#六-自检在查什么">六、自检在查什么</a><a href="#五-这一版踩过的两个坑">五、这一版踩过的两个坑</a></div>
 <p>生成草稿只是半程。真正难的是两件事：<strong>草稿里那些空着的格子谁填</strong>，以及<strong>做完一堆事之后怎么向人交代</strong>。这一页讲的就是这两步，命令都能直接跑。</p>
 <h2 id="一-为什么要单做这一步">一、为什么要单做这一步</h2>
 <p>执行器（<code>heir-exec.py</code>）生成的东西一律带 <code>〔待补：x〕</code> 占位，因为课程名、截止时间、未交人数这些我没有依据，编出来就是造假。结果是一堆"像成品但不能发"的草稿。</p>
@@ -172,12 +172,31 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <p>一条硬规矩：<strong>所有数字只从 <code>产出/_台账.md</code> 取，一个都不手填</strong>。台账里没有的事，汇报里就不会出现。区间按日期过滤，窗口外的行不计入。</p>
 <p>两种情况会如实标出来：</p>
 <ul><li>台账有行、但产出文件已不在（重跑过或删过）→ 标"产出文件已不在"。</li><li>台账为空 → 直接说"台账里还没有任何一行"，不生成一份空汇报糊弄。</li></ul>
-<h2 id="四-自检在查什么">四、自检在查什么</h2>
+<h2 id="四-发送-send-out-py">四、发送：<code>send-out.py</code></h2>
+<p>补全是"把格子填上"，发送是"把稿子交出去"。这一步最容易出事，所以单独一个脚本过三道关。</p>
+<pre><code class="language-bash">python3 deploy/scripts/send-out.py --file 产出/学习委员/2026-12-01-minutes-会议纪要草稿_把今天班会_.md --to 班级群</code></pre>
+<p><strong>过闸</strong>：稿子里还有 <code>〔待补〕</code> 就当场拦下、返回 2，正文一个字都不给出。占位跟着正文复制出去，等于把没定的东西发出去——这比不写更坏。</p>
+<p><strong>出稿</strong>：打出可复制的正文（去掉一级标题，其余原样）+ 发送清单：</p>
+<pre><code>== 发送清单 ==
+  发给：班级群
+  发送人：本人
+  随附：无
+  岗位：学习委员
+  审批：以班级名义提交的材料，由辅导员确认后提交；本人不代签
+  正文长度：330 字（微信单条上限约 2000 字，超了要分段或转图片）</code></pre>
+<p>审批人不是我写死的，是从岗包 <code>approval.who_signs</code> 里读的；读不到就明说"按通则：以组织名义发布须负责人确认"，不猜。</p>
+<p><strong>记账</strong>：只有加了 <code>--confirm</code>（意思是"本人确实发出去了"）才动台账——把那行状态改成"已发送"，并在 <code>产出/_发送记录.md</code> 加一行（时间 / 产出 / 发给 / 发送人 / 审批人）。重复 <code>--confirm</code> 只在记录里再加一行，台账不会重复改。</p>
+<p>一条硬边界：<strong>它不代发</strong>。不连群、不连邮箱、不点任何按钮。这不只是合规——整套东西能被信任，就是因为它只管"不该发的别发"，不管"替我把这个发出去"。</p>
+<h2 id="五-五步链路">五、五步链路</h2>
+<p>到这一版，一次完整的事是这样走完的：</p>
+<div class="tw"><table><thead><tr><th scope="col">步</th><th scope="col">做什么</th><th scope="col">命令</th><th scope="col">卡在哪会停</th></tr></thead><tbody><tr><td>1 判定</td><td>该不该我做、什么级别</td><td><code>heir-exec.py</code></td><td>越红线 / 该转给别人</td></tr><tr><td>2 生成</td><td>按模板出草稿，缺的留 <code>〔待补〕</code></td><td><code>heir-exec.py</code></td><td>信息不足就不编</td></tr><tr><td>3 补全</td><td>把待补一次填上</td><td><code>fill-draft.py --require-zero</code></td><td>没补完返回 2</td></tr><tr><td>4 出稿</td><td>过闸、给正文与审批人</td><td><code>send-out.py</code></td><td>仍有占位返回 2</td></tr><tr><td>5 汇报</td><td>从台账算这周做了什么</td><td><code>ledger-report.py</code></td><td>数字对不上就标出</td></tr></tbody></table></div>
+<h2 id="六-自检在查什么">六、自检在查什么</h2>
 <p><code>check-draft-report.py</code> 六条断言，都是能失败的：</p>
 <div class="tw"><table><thead><tr><th scope="col">断言</th><th scope="col">查的是</th></tr></thead><tbody><tr><td>多处一次填上</td><td>`--set "a=1\</td><td>b=2"` 真能一次填多个</td></tr><tr><td>没给的键仍留待补</td><td>占位不许被悄悄抹掉</td></tr><tr><td>仍有待补返回 2</td><td>不许谎称已补完</td></tr><tr><td>键写错如实说</td><td>错键不硬填，且列出当前待补</td></tr><tr><td>汇报总数 = 台账行数</td><td>同区间行数必须相等</td></tr><tr><td>窗口外不计入、待办在前</td><td>区间过滤与优先级排序</td></tr></tbody></table></div>
+<p><code>check-send.py</code> 另有五条：占位拦得住、补满能出稿且正文无占位、不确认不动账、确认只记一次、重复确认不重复记账。</p>
 <p>跑法：</p>
 <pre><code class="language-bash">python3 deploy/scripts/check-draft-report.py</code></pre>
-<p>通过时输出一行 <code>OK 补全与汇报成立</code>；<code>selftest.sh</code> 第 25 项就是它。</p>
+<p>通过时输出一行 <code>OK 补全与汇报成立</code>；<code>selftest.sh</code> 第 25、26 项就是这两个。</p>
 <h2 id="五-这一版踩过的两个坑">五、这一版踩过的两个坑</h2>
 <ul><li><strong><code>--set</code> 起初只按第一个 <code>=</code> 切分</strong>：<code>"a=1|b=2"</code> 被整串当成 <code>a</code> 的值写进表格，产物里出现 <code>1|b=2</code> 这种东西，看着"补完了"其实脏了。修法是把每个 <code>--set</code> 再按 <code>|</code> 拆成多对；顺带记一条：修完前必须先删脏草稿、用 <code>heir-exec.py</code> 重生成，才拿得到干净产物。</li><li><strong>统计"填了几处"不能用 <code>text.count(值)</code></strong>：同一个值在文档里可能出现多次（比如"12月5日前"在结论和时限里都出现），数出来会偏。要数的是<strong>被替换掉的占位 token 个数</strong>。</li></ul>
 <p>两条都写进了 <code>workspace/lessons.yaml</code>，下一个接手的人不用再踩。</p>
