@@ -149,7 +149,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <p>收到任何请求，第一件事不是查资料，是判它属于哪个岗位：</p>
 <div class="tw"><table><thead><tr><th scope="col">岗位</th><th scope="col">命中特征</th></tr></thead><tbody><tr><td><strong>学习委员 study</strong></td><td>作业/考试/成绩/签到/分组/统计/评比佐证/学风/教学通知</td></tr><tr><td><strong>宣传委员 promo</strong></td><td>海报/横幅/推文/新闻稿/通稿/短视频/素材归档/发布渠道/舆情</td></tr><tr><td><strong>本体 heir</strong></td><td>跨岗位协调、记忆写入、规则变更、本人私事、判不出归属</td></tr></tbody></table></div>
 <h2 id="二-判定顺序-按序执行-判不出就问">二、判定顺序（按序执行，判不出就问）</h2>
-<ol><li><strong>明文点岗</strong>："学委这边……" / "宣传的稿子……" → 直接定。</li><li><strong>交付对象</strong>：交给老师/教务 → study；交给公众/学院宣传口 → promo。</li><li><strong>触发关键词</strong>：见上表特征列。</li><li><strong>近期上下文</strong>：同一条线程里正在做哪件事，沿用该岗位口径（话题切换须明说）。</li><li><strong>仍判不出</strong> → <strong>不要猜</strong>。用一句话问："这属于学委的事还是宣传的事？"——问的成本远低于返工。</li></ol>
+<ol><li><strong>明文点岗</strong>："学委这边……" / "宣传的稿子……" → 直接定。</li><li><strong>交付对象</strong>：交给老师/教务 → study；交给公众/学院宣传口 → promo。</li><li><strong>触发关键词</strong>：见上表特征列。</li><li><strong>近期上下文</strong>：同一条线程里正在做哪件事，沿用该岗位口径（话题切换须明说）。</li><li><strong>仍判不出</strong> → <strong>不要猜</strong>。用一句话问："这属于学委的事还是宣传的事？"——问的成本远低于返工。</li><li><strong>不属任何已有岗位</strong> → 也<strong>不要顶替</strong>。指明该找谁（班长 / 纪律委员 / 生活委员 / 本人），把能做的做完、把不属本岗的一半留在回执里说清。岗位定义里的 <code>boundaries.not_mine</code> 就是这张"不归我"清单。</li><li><strong>一句话混了两件事</strong>（复合请求）→ 拆开判：本岗那半照做，越界那半转出，不要为了"帮到底"整段接过来。</li></ol>
 <h2 id="三-切换时要加载什么">三、切换时要加载什么</h2>
 <p>判完岗位，按这个清单换口径，不是只换个称呼：</p>
 <pre><code>study → roles/学委-role.yaml（红线 / channels / approval 三块必读）
