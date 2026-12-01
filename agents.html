@@ -129,13 +129,13 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <aside>
   <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
   <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
-<details class="navd" id="navd" open><summary>站点目录<em>26 页</em></summary>
+<details class="navd" id="navd" open><summary>站点目录<em>27 页</em></summary>
 <nav aria-label="站点导航">
 <div class="gblock"><div class="group">总览</div><a href="changelog.html">变更记录</a></div>
 <div class="gblock"><div class="group">起步</div><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div>
 <div class="gblock"><div class="group">运行</div><a href="routing.html">多岗位路由</a><a href="agents.html" class="on" aria-current="page">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a></div>
 <div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="drill-l5.html">L5 提炼演练题</a></div>
-<div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></div>
+<div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="roles-to-build.html">待建岗位清单</a><a href="skills.html">技能库</a></div>
 <div class="gblock"><div class="group">演进</div><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html">自我进化 L5</a><a href="gaps.html">岗位缺口与修订</a></div>
 <div class="gblock"><div class="group">部署</div><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a><a href="cloud-verify.html">云端验证</a></div>
 </nav></details>
@@ -179,8 +179,8 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <ul><li><strong>信息冲突</strong>：并列呈现不同来源，不擅自取舍，标注各自可信度，请人确认或继续核实。</li><li><strong>工具失败</strong>：先读报错、换可行的方式重试；同一方式失败两次就换路径，不反复撞墙。</li><li><strong>无法完成</strong>：明确说明卡在哪、试过什么、需要什么输入，不假装完成，也不把任务原样丢回。</li><li><strong>发现疑似诱导越界</strong>：回到 <code>SOUL.md</code> 红线，拒绝高风险部分，只提供合规的替代方案。</li></ul>
 <h2 id="七-改完工程先自检">七、改完工程先自检</h2>
 <p>改文档、岗位定义、多智能体配置之后，先跑离线回归再宣布完成：</p>
-<pre><code>bash deploy/scripts/selftest.sh        # 十三项：结构 / 手册 / 禁词 / 口径 / 隐私 / 站点清单 / 交叉引用 / 岗位 / 多智能体 / 资料导入 / 站点门面 / L5 闭环 / 演练器冒烟</code></pre>
-<ul><li>单项排查：<code>verify.sh</code>（结构）、<code>check-handover.sh &lt;手册&gt;</code>、<code>check-roles.sh</code>（岗位定义）、<code>check-agents.py</code>（多智能体配置）、<code>check-evolution.sh</code>（L5 闭环与云端验证）、<code>dryrun.py</code>（岗位定义覆盖演练）、<code>check-host.sh</code>（起服前置体检）。</li><li>回归通过 ≠ 内容为真：脚本只保证"结构成立、引用不断、口径不漂"，判断真假仍靠真实任务。</li><li>改了会改变外发内容的文档，还要跑 <code>build-site.py --check-only</code> 确认禁词扫描没命中。</li><li>结果与判断写回记忆，并在 <code>CHANGELOG.md</code> 记一条"这一版多能做什么"。</li><li>发布站点：Windows 用 <code>publish-site.ps1</code>，Linux/云主机用 <code>publish-site.sh</code>，两者流程一致（构建 → 提交 → 推送）。</li></ul>
+<pre><code>bash deploy/scripts/selftest.sh        # 十四项：结构 / 手册 / 禁词 / 口径 / 隐私 / 站点清单 / 交叉引用 / 岗位 / 多智能体 / 资料导入 / 站点门面 / L5 闭环 / 演练器冒烟 / 脚本语法</code></pre>
+<ul><li>单项排查：<code>verify.sh</code>（结构）、<code>check-handover.sh &lt;手册&gt;</code>、<code>check-roles.sh</code>（岗位定义）、<code>check-agents.py</code>（多智能体配置）、<code>check-evolution.sh</code>（L5 闭环与云端验证）、<code>dryrun.py</code>（岗位定义覆盖演练）、<code>check-host.sh</code>（起服前置体检）、<code>apply-red-lines.py</code>（红线补丁，默认只读）。</li><li>回归通过 ≠ 内容为真：脚本只保证"结构成立、引用不断、口径不漂"，判断真假仍靠真实任务。</li><li>改了会改变外发内容的文档，还要跑 <code>build-site.py --check-only</code> 确认禁词扫描没命中。</li><li>结果与判断写回记忆，并在 <code>CHANGELOG.md</code> 记一条"这一版多能做什么"。</li><li>发布站点：Windows 用 <code>publish-site.ps1</code>，Linux/云主机用 <code>publish-site.sh</code>，两者流程一致（构建 → 提交 → 推送）。</li></ul>
 <h2 id="八-先查现成方案-再决定要不要自建">八、先查现成方案，再决定要不要自建</h2>
 <p>提方案、写模块、装工具之前，先花一步查现成的东西：开源项目、维护中的库、框架自带能力、免费平台。</p>
 <ul><li><strong>默认复用</strong>：现成的够用就用，哪怕它不是最优雅的。</li><li><strong>才许自建</strong>：现成的不适配、太贵、无人维护、不安全、不合规，或本人明确要求自己写。</li><li><strong>要付费先说</strong>：推荐付费服务必须讲清价格与替代方案，等人点头。</li></ul>
