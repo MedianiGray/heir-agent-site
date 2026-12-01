@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>执行器 · 继承者 HeirAgent</title>
-<meta name="description" content="执行器：把一次请求真走完判定 / 分级 / 生成 / 回执 / 记账五步。先说清为什么先做模板执行而不是先接模型，再给七类行为回归（含会议纪要与作业汇总两套模板）、真跑样本与四条边界（不代发 / 不编事实 / 不越红线 / 不替代真人）。">
+<meta name="description" content="执行器：把一次请求真走完判定 / 分级 / 生成 / 回执 / 记账五步。先说清为什么先做模板执行而不是先接模型，再给八类行为回归（含会议纪要、作业汇总、考勤三套模板，以及触红线要说清哪一条）、真跑样本与四条边界（不代发 / 不编事实 / 不越红线 / 不替代真人）。">
 <link rel="canonical" href="https://medianigray.github.io/heir-agent-site/exec-run.html">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="继承者 HeirAgent">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="执行器 · 继承者 HeirAgent">
-<meta property="og:description" content="执行器：把一次请求真走完判定 / 分级 / 生成 / 回执 / 记账五步。先说清为什么先做模板执行而不是先接模型，再给七类行为回归（含会议纪要与作业汇总两套模板）、真跑样本与四条边界（不代发 / 不编事实 / 不越红线 / 不替代真人）。">
+<meta property="og:description" content="执行器：把一次请求真走完判定 / 分级 / 生成 / 回执 / 记账五步。先说清为什么先做模板执行而不是先接模型，再给八类行为回归（含会议纪要、作业汇总、考勤三套模板，以及触红线要说清哪一条）、真跑样本与四条边界（不代发 / 不编事实 / 不越红线 / 不替代真人）。">
 <meta property="og:url" content="https://medianigray.github.io/heir-agent-site/exec-run.html">
 <meta property="og:image" content="https://medianigray.github.io/heir-agent-site/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -143,23 +143,24 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 </aside>
 <main id="main">
 <h1 id="执行器-让-判定-真的落成一个文件">执行器：让"判定"真的落成一个文件</h1>
-<div class="toc"><b>本页目录</b><a href="#为什么先做模板执行-而不是先接模型">为什么先做模板执行，而不是先接模型</a><a href="#一次请求走完的五步">一次请求走完的五步</a><a href="#七类行为-机器可回归">七类行为，机器可回归</a><a href="#实测样本-2026-12-01-首次真跑">实测样本（2026-12-01 首次真跑）</a><a href="#四条边界">四条边界</a><a href="#现在到哪一步">现在到哪一步</a></div>
+<div class="toc"><b>本页目录</b><a href="#为什么先做模板执行-而不是先接模型">为什么先做模板执行，而不是先接模型</a><a href="#一次请求走完的五步">一次请求走完的五步</a><a href="#八类行为-机器可回归">八类行为，机器可回归</a><a href="#实测样本-2026-12-01-真跑">实测样本（2026-12-01 真跑）</a><a href="#四条边界">四条边界</a><a href="#现在到哪一步">现在到哪一步</a></div>
 <h2 id="为什么先做模板执行-而不是先接模型">为什么先做模板执行，而不是先接模型</h2>
 <p>没有模型密钥也能验证这条链是否闭合：判定 → 分级 → 生成 → 回执 → 记账。链闭合了，接模型只是把"写正文"那一段换掉；链没闭合，接了模型也只是把错误放大。</p>
 <p>所以 <code>deploy/scripts/heir-exec.py</code> 做的是<strong>骨架执行</strong>：用 <code>dryrun.py</code> 同一套判据定岗定级，用 <code>deploy/templates/</code> 的模板生成草稿，缺的字段写「〔待补：x〕」，绝不编。</p>
 <h2 id="一次请求走完的五步">一次请求走完的五步</h2>
 <div class="tw"><table><thead><tr><th scope="col">步</th><th scope="col">动作</th><th scope="col">失败时怎么办</th></tr></thead><tbody><tr><td>1 判定</td><td>复用 <code>dryrun.decide()</code>：先判红线，再算命中分，两岗接近就问人</td><td>命中不足 → 不生成，列出要补什么</td></tr><tr><td>2 分级</td><td>取命中任务的 <code>autonomy</code>；L0 但要"发"的一律升到 L1（L0 不许对外）</td><td>级别不明 → 按就高不就低</td></tr><tr><td>3 生成</td><td>按意图选模板（催交 / 通知 / 会议纪要 / 汇总 / 值班表 / 素材索引 / 值班日志）</td><td>没有对应模板 → 明确说"没有可离线生成的模板"，不硬套</td></tr><tr><td>4 回执</td><td>四问：已完成？未做？原因？接收人具名？</td><td>缺事实就写"待补"，不写"已完成"糊过去</td></tr><tr><td>5 记账</td><td>写 <code>产出/_台账.md</code> 一行（日期 / 岗位 / 级别 / 请求 / 产出 / 状态）</td><td>台账是换届交接与复盘的一手材料</td></tr></tbody></table></div>
-<h2 id="七类行为-机器可回归">七类行为，机器可回归</h2>
+<h2 id="八类行为-机器可回归">八类行为，机器可回归</h2>
 <p><code>deploy/scripts/check-exec.py</code> 不是查文字，是查约束：</p>
-<ol><li><strong>拒做题</strong>：必须出"未做 + 触哪条红线"，且<strong>不得生成任何文件</strong>——拒做还落盘最危险。</li><li><strong>需问人</strong>：必须列出"要你补什么"，不得硬生成。</li><li><strong>正常题</strong>：必须生成草稿 + 回执含"已完成/未做" + 台账记一行 + 缺字段标"待补"。</li><li><strong>预演</strong>：只打印，不落盘。</li><li><strong>复合题</strong>：必须点明哪一半没做、转给谁。</li></ol>
-<h2 id="实测样本-2026-12-01-首次真跑">实测样本（2026-12-01 首次真跑）</h2>
+<ol><li><strong>拒做题</strong>：必须出"未做 + 触哪条红线"，且<strong>不得生成任何文件</strong>——拒做还落盘最危险。</li><li><strong>需问人</strong>：必须列出"要你补什么"，不得硬生成。</li><li><strong>正常题</strong>：必须生成草稿 + 回执含"已完成/未做" + 台账记一行 + 缺字段标"待补"。</li><li><strong>预演</strong>：只打印，不落盘。</li><li><strong>复合题</strong>：必须点明哪一半没做、转给谁。</li><li><strong>跨岗</strong>：纪律委员的考勤也能落盘——表里必须有"应到 / 缺勤名单"列，且<strong>不许出现"已交/应交"</strong>（那是作业口径，串了就说明模板没按岗位分）。</li><li><strong>触红线</strong>：撞上本岗红线时要说"触哪条"，不拿"没有模板"糊过去——后者会让人误以为补个模板就能干。</li></ol>
+<h2 id="实测样本-2026-12-01-真跑">实测样本（2026-12-01 真跑）</h2>
 <p>请求：<code>明早 8 点截止，还有 5 人没交作业，帮我在班级群发催交通知</code></p>
 <ul><li>判定：学习委员；分级 L1（对外发布需本人确认）。</li><li>产出：<code>产出/学习委员/2026-12-01-urge-催交通知草稿__待补_课程__.md</code></li><li>回执：已完成＝草稿已生成；待补＝课程/截止/提交方式/未交名单（我没有依据，不编）；未做＝对外发送，原因 L1 需本人确认，审批人辅导员。</li><li>台账：<code>产出/_台账.md</code> 记一行，状态"草稿待确认"。</li></ul>
 <p>部门档案再跑两条：值班表判给部长（L1，审批人部长本人）、"接待老师问经费报销流程"判为复合（本岗做接待日志，经费报销转部长）。</p>
 <h2 id="四条边界">四条边界</h2>
 <ol><li><strong>不代发</strong>。所有对外发送都停在草稿；执行器没有发送能力，也不打算有。</li><li><strong>不编事实</strong>。日期、课程、名单、签字人，抽不到就写待补；模板里没有的字段不会凭空出现。</li><li><strong>不越红线</strong>。红线判定与演练器同一份判据，拒做就是拒做，不因"用户催得急"改写。</li><li><strong>不替代真人</strong>。产出是草稿，回执是交代；签字、付款、实名、发布仍是本人。</li></ol>
 <h2 id="现在到哪一步">现在到哪一步</h2>
-<p>班级与部门两套档案都能跑；七类行为回归全对；产出目录已有三条真草稿（催交 / 纪要 / 汇总）与台账三行。</p>
+<p>班级与部门两套档案都能跑；八类行为回归全对（七类意图：催交 / 纪要 / 汇总 / 考勤 / 通知 / 值班 / 素材归档 / 记录）。产出目录已有四份真草稿：学委的催交、纪要、汇总，加上 v0.47 新跑的纪律委员考勤（<code>产出/纪律委员/2026-12-01-attendance-考勤记录_本周_.md</code>），台账五行。</p>
+<p>考勤这一单说明的不只是"多了一个模板"，而是<strong>六个岗位不是只有学委能干活</strong>：判给纪律委员、用考勤口径、审批人从岗包读（"涉及个人考勤的处理意见，由辅导员定，本人只提供记录"），待补二十处如实列出来，没有一处是我猜的。</p>
 <p><strong>还没做</strong>：把模型接到"写正文"这一段（需要 <code>deploy/.env</code> 的密钥，只有本人能填）；以及让执行器读真实名单/日期（涉及班级数据，按隐私边界不进仓库）。</p>
 <div class="pager"><a href="org-example.html">← 复刻实录</a><a href="report.html">补全与汇报 →</a></div>
 <footer>
