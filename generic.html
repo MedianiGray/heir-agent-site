@@ -160,44 +160,27 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 </aside>
 <main id="main">
 <h1 id="这不是班级系统">这不是班级系统</h1>
-<details class="toc" open><summary>本页目录<em>6 节</em></summary><a href="#一-系统里到底有哪几个单位">一、系统里到底有哪几个单位</a><a href="#二-已经跑通的三套样本">二、已经跑通的三套样本</a><a href="#三-什么活儿适合套这个框架">三、什么活儿适合套这个框架</a><a href="#四-把你自己那个职务放进来">四、把你自己那个职务放进来</a><a href="#五-为通用性做的改动">五、为通用性做的改动</a><a href="#六-还没做到底的地方">六、还没做到底的地方</a></details>
+<details class="toc" open><summary>本页目录<em>4 节</em></summary><a href="#一-系统里只有四个单位">一、系统里只有四个单位</a><a href="#二-证明它不是只能跑班级">二、证明它不是只能跑班级</a><a href="#三-你的活儿适不适合-怎么放进来">三、你的活儿适不适合，怎么放进来</a><a href="#四-还没解决的">四、还没解决的</a></details>
 <blockquote><p>内核只有一件事：<strong>一个职务换了人，上一任的经验别跟着人一起走。</strong><br>班级是第一个样本，不是这个系统的定义。</p></blockquote>
-<h2 id="一-系统里到底有哪几个单位">一、系统里到底有哪几个单位</h2>
-<p>四层，任何职务都能往里放：</p>
-<div class="tw"><table><thead><tr><th scope="col">单位</th><th scope="col">是什么</th><th scope="col">对应文件</th><th scope="col">班级里的样子</th><th scope="col">换成别的职务时</th></tr></thead><tbody><tr><td>组织</td><td>编制 + 兜底人 + 红线总纲</td><td><code>org.yaml</code></td><td>一个班，六岗</td><td>一个部门三岗、一个实验室一岗、一个项目组</td></tr><tr><td>岗位</td><td>职责 + 红线 + 谁签字</td><td><code>roles/*-role.yaml</code></td><td>学习委员</td><td>资料员、值班干事、会长</td></tr><tr><td>场景</td><td>真实请求与期望归属的样本</td><td><code>scenarios/*.json</code></td><td>26 条班级请求</td><td>部门 12 条、单岗 10 条</td></tr><tr><td>产出</td><td>台账、草稿、交接包</td><td><code>产出/</code>、<code>交接包/</code></td><td>考勤表、催交通知</td><td>借还台账、报修单</td></tr></tbody></table></div>
-<p><strong>判据表、红线、签字位这三样与"是班级还是部门"无关</strong>——它们只回答"这事归谁、能不能做、谁点头"。真正跟组织绑定的只有两个东西：岗位名，和红线出自哪份制度。</p>
-<h2 id="二-已经跑通的三套样本">二、已经跑通的三套样本</h2>
-<p>不是设想，是三套都在自检里跑（<code>check-example.sh</code> 一次跑完）：</p>
-<ul><li><strong>班级（六岗）</strong>：学委、宣传 ready；班长、纪律、生活、团支书 draft。演练 26 条全对。</li><li><strong>部门（三岗）</strong>：部长、宣传干事、值班干事，全 draft。演练 12 条全对。</li><li><strong>单岗（一岗一人）</strong>：实验室资料员，ready。演练 10 条全对。</li></ul>
-<p>单岗那套是专门拿来打"通用性"这个点的：<strong>没有第二个岗，判据表照样七步</strong>（只是点岗那步只剩一个落点），红线和签字照样要写，越界的事照样转出。只有一个岗，不等于什么都接。</p>
-<p>一键复制也支持它了：</p>
-<pre><code>python3 deploy/scripts/clone-org.py --type post --name "某实验室资料员" --out 新组织</code></pre>
-<p><code>--type</code> 现在五类：<code>class</code>（6 岗）、<code>department</code>（3 岗）、<code>club</code>（3 岗）、<code>team</code>（3 岗）、<code>post</code>（1 岗）。单岗产出的判据表会补"对象"一行，保证至少六步，不会因为岗少就少判一层。</p>
-<h2 id="三-什么活儿适合套这个框架">三、什么活儿适合套这个框架</h2>
+<h2 id="一-系统里只有四个单位">一、系统里只有四个单位</h2>
+<div class="tw"><table><thead><tr><th scope="col">单位</th><th scope="col">是什么</th><th scope="col">文件</th></tr></thead><tbody><tr><td>组织</td><td>编制 + 兜底人 + 红线总纲</td><td><code>org.yaml</code></td></tr><tr><td>岗位</td><td>职责 + 红线 + 谁签字</td><td><code>roles/*-role.yaml</code></td></tr><tr><td>场景</td><td>真实请求与期望归属的样本</td><td><code>scenarios/*.json</code></td></tr><tr><td>产出</td><td>台账、草稿、交接包</td><td><code>产出/</code>、<code>交接包/</code></td></tr></tbody></table></div>
+<p>判据表、红线、签字位这三样与"班级还是部门"无关，只回答"归谁、能不能做、谁点头"。真正跟组织绑定的只有两处：岗位名，和红线出自哪份制度。</p>
+<h2 id="二-证明它不是只能跑班级">二、证明它不是只能跑班级</h2>
+<p>三套编制都在自检里跑（<code>check-example.sh</code> 一次跑完）：</p>
+<div class="tw"><table><thead><tr><th scope="col">编制</th><th scope="col">岗位</th><th scope="col">演练</th></tr></thead><tbody><tr><td>班级</td><td>6 岗（学委、宣传 ready，其余 draft）</td><td>26 条全对</td></tr><tr><td>部门</td><td>3 岗（全 draft）</td><td>12 条全对</td></tr><tr><td>单岗</td><td>1 岗（实验室资料员，ready）</td><td>10 条全对</td></tr></tbody></table></div>
+<p>单岗是专门打"通用"这个点的：没有第二个岗，判据表照样七步，红线与签字照样要写，越界照样转出。只有一个岗，不等于什么都接。</p>
+<p>两条入口：</p>
+<ul><li>有现成编制 → <code>clone-org.py --type class|department|club|team|post</code>（五类）。</li><li>只有一个职务 → <code>bootstrap.py --name … --post … --upper … --duties … --red … --signs …</code>。说全四样，当场过三关；只说职务也能生成，但标 <code>draft</code>、<code>check-org</code> 当场拦住——空壳不许装成能用。</li></ul>
+<p>同一套模板不写死组织称呼：<code>{{工作群}}</code> <code>{{内部群}}</code> <code>{{上级}}</code> <code>{{成员}}</code> 由场景的 <code>labels</code> 填，班级渲染"班级群/辅导员"，单岗渲染"组内群/实验室负责人"。模板里有"班级"两个字，自检直接失败。红线另配口语触发说法（<code>red_line_triggers</code>），否则"外组来借钥匙"这种话撞不上"不借给非本室人员"。</p>
+<h2 id="三-你的活儿适不适合-怎么放进来">三、你的活儿适不适合，怎么放进来</h2>
 <p>三个条件都成立才值得套：</p>
-<ol><li><strong>有交接点</strong>——这个职务会换人，或者你自己会忘（一年后回看要能接上）。</li><li><strong>有不能干的事</strong>——踩了就出事故的线，能写成"绝不做什么"。</li><li><strong>有可交付的产物</strong>——通知、台账、清单、报表，不是纯口头协调。</li></ol>
-<p>三条缺一条就别硬套：没有交接点的临时活儿，套上只会多出一堆要维护的空壳。</p>
-<h2 id="四-把你自己那个职务放进来">四、把你自己那个职务放进来</h2>
-<p>四件事，缺一件就跑不通（<code>clone-org.py</code> 与 <code>bootstrap.py</code> 都会生成待填清单，逐行告诉你在哪填）：</p>
-<ol><li>组织是谁、编制几岗、出事找谁（<code>org.yaml</code>）。</li><li>每岗职责 3–5 条、红线 ≥3 条、什么事必须谁签字（<code>roles/</code>）。</li><li>判据表：一条请求进来，按什么顺序判归谁（<code>ROUTING.md</code>）。</li><li>10–20 条真实请求做样本，含该拒的和该拆的（<code>scenarios/</code>）。</li></ol>
-<p>填完跑 <code>check-org.py</code> → <code>check-routing.py</code> → <code>dryrun.py</code>，三关都过才算能用。</p>
-<p><strong>两条入口，按你手上的东西选：</strong></p>
-<ul><li>你手上已经有一套现成编制（"这是个六人班委/三人部门"）→ <code>clone-org.py --type class|department|club|team|post</code>，它按类型铺好岗位名，你改内容。</li><li>你手上只有一个职务，连组织类型都没想好（宿舍长、图书角管理员、某场会议的记录人）→ <code>bootstrap.py</code>，说清四样东西就生成：</li></ul>
-<pre><code>python3 deploy/scripts/bootstrap.py --name "3 号宿舍" --post "宿舍长" --slug dorm-leader \
-  --upper "宿管老师" \
-  --duties "每晚查寝并登记;调解宿舍矛盾;组织公共区轮值" \
-  --red "不替人代签请假;不在群里公开个人隐私;不代收任何费用" \
-  --signs "涉及纪律处分的建议，先报宿管老师"</code></pre>
-<p>生成物当场过组织档案、岗包、判据表三关。只写职务、不写职责也能生成，但会标 <code>draft + facts_pending</code>，<code>check-org</code> 当场拦住——<strong>空壳不许装成能用</strong>，这条有反向断言（<code>check-bootstrap.py</code>）看着。</p>
-<h2 id="五-为通用性做的改动">五、为通用性做的改动</h2>
-<p><strong>模板不再写组织称呼</strong>。八个模板里原来写着"班级群""辅导员""班委群"，换组织就得逐个改模板——那不叫通用，叫换个地方硬编码。现在模板只写 <code>{{工作群}}</code> <code>{{内部群}}</code> <code>{{上级}}</code> <code>{{成员}}</code>，具体叫什么由场景文件的 <code>labels</code> 决定：班级渲染出"班级群/辅导员/同学"，部门渲染出"部门群/分管辅导员/成员"，单岗渲染出"组内群/实验室负责人/同组同学"。同一份模板，三套说法。</p>
-<p><strong>执行器认环境变量</strong>。<code>HEIR_PROFILE=deploy/scenarios/single.json</code> 设一次，副本里就不用每次传 <code>--profile</code>。不传也没有环境变量时，仍然退到班级样本（这是"默认样本"，不是"默认语义"，代码注释和 <code>--help</code> 都写清了）。</p>
-<p><strong>红线触发说法</strong>。红线写得规整，请求说的是口语，两边字面不重合就会漏判：红线写"不擅自把设备借给非本室人员"，请求说"外组的人来借钥匙，直接给他"。现在岗包里可以另给一份 <code>red_line_triggers</code>（口语说法清单），演练先拿它比，比不中再走原来的字面重合判据。单岗示例接了这层之后，演练从 4/10 变成 10/10。</p>
-<p><strong>判据表最少六步</strong>。岗少的时候原来的生成器只会出五步（点岗 → 关键词 → 边界 → 上下文 → 问人），把"对谁做"整层漏掉。现在固定补一行"对象"，单岗也有六步。</p>
-<h2 id="六-还没做到底的地方">六、还没做到底的地方</h2>
-<p>模板层已经解绑了，2026-12-01 起 <code>check-generic.py</code> 会盯着它（模板里出现"班级/辅导员/同学"任一个词就失败）。剩下这四条属实：</p>
-<ul><li>~~默认场景是班级样本~~ → 已改：不传 <code>--profile</code> 也没设 <code>HEIR_PROFILE</code> 时，执行器与演练器<strong>停下并列出三份可选场景</strong>，退出码 2。"没选"不再等于"班级"。</li><li><strong>文档主角仍是班级</strong>：README 的三条命令、交接包里那份 30 天路线，讲的是班级那条链路。</li><li><strong>只有班级那套是真的</strong>：部门与单岗都是示例组织、虚拟角色，红线来源标着"示例制度"。它们证明结构能用，不证明业务上真跑过。</li><li><strong>单岗示例的演练题是我编的</strong>：10 条覆盖了借还、归档、报修、拒收押金、拒发密码，但不是真实实验室的说话方式。</li></ul>
-<p>下一步：<code>workspace/</code> 里仍是这个班的真实岗位包（那是真在用的，不该搬走）；要不要再提供一份"空壳 workspace"给纯新用户，等有真实新组织接入时再定——现在没有第二个真组织在跑，提前造空壳只是摆设。</p>
+<ol><li><strong>有交接点</strong>——会换人，或你自己一年后会忘。</li><li><strong>有不能干的事</strong>——能写成"绝不做什么"的线。</li><li><strong>有可交付的产物</strong>——通知、台账、清单，不是纯口头协调。</li></ol>
+<p>缺一条就别硬套：没有交接点的临时活儿，套上只是一堆要维护的空壳。</p>
+<p>放进来要四件事：组织与兜底（<code>org.yaml</code>）、职责 3–5 条 + 红线 ≥3 条 + 谁签字（<code>roles/</code>）、判据表（<code>ROUTING.md</code>）、10–20 条真实请求（<code>scenarios/</code>）。填完依次过 <code>check-org.py</code> → <code>check-routing.py</code> → <code>dryrun.py</code>。</p>
+<h2 id="四-还没解决的">四、还没解决的</h2>
+<ul><li><strong>文档主角仍是班级</strong>：README 的三条命令、交接包的 30 天路线，讲的是班级那条链路。</li><li><strong>只有班级那套是真的</strong>：部门与单岗是示例组织、虚拟角色，红线来源标着"示例制度"。证明结构能用，不证明业务真跑过。</li><li><strong>单岗演练题是我编的</strong>：10 条覆盖借还、归档、报修、拒收押金、拒发密码，但不是真实实验室的说法。</li></ul>
+<p>已解决的不再列为缺口：默认场景（不指定就停下并列可选，退出码 2）、模板称呼（走 <code>labels</code>）、红线口语命中（<code>red_line_triggers</code>）、岗少时判据表少一层（固定补"对象"行）。每一条都有对应断言，改回去会当场失败。</p>
+<p>下一步：<code>workspace/</code> 里是真正在用的岗位包，不搬走；要不要给纯新用户另做一份空壳 workspace，等有第二个真组织接入再定——现在造了也只是摆设。</p>
 <div class="pager"><a href="index.html">← 概览</a><a href="blueprint.html">五层蓝图 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
