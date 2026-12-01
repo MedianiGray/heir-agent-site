@@ -129,14 +129,14 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <aside>
   <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
   <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
-<details class="navd" id="navd" open><summary>站点目录<em>25 页</em></summary>
+<details class="navd" id="navd" open><summary>站点目录<em>26 页</em></summary>
 <nav aria-label="站点导航">
 <div class="gblock"><div class="group">总览</div><a href="changelog.html">变更记录</a></div>
 <div class="gblock"><div class="group">起步</div><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div>
 <div class="gblock"><div class="group">运行</div><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a></div>
 <div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="drill-l5.html">L5 提炼演练题</a></div>
 <div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="skills.html">技能库</a></div>
-<div class="gblock"><div class="group">演进</div><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html">自我进化 L5</a></div>
+<div class="gblock"><div class="group">演进</div><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html">自我进化 L5</a><a href="gaps.html">岗位缺口与修订</a></div>
 <div class="gblock"><div class="group">部署</div><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html" class="on" aria-current="page">起服清单</a><a href="cloud-verify.html">云端验证</a></div>
 </nav></details>
   <div class="group" id="q-empty" hidden>没有匹配的页面</div>
@@ -146,9 +146,10 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <div class="toc"><b>本页目录</b><a href="#0-先看清卡点在哪">0. 先看清卡点在哪</a><a href="#1-前置-10-分钟-一次性">1. 前置（10 分钟，一次性）</a><a href="#2-上机取码-三选一">2. 上机取码（三选一）</a><a href="#3-填密钥">3. 填密钥</a><a href="#4-起服">4. 起服</a><a href="#5-跑自检脚本-把上面的判定一次性做完">5. 跑自检脚本（把上面的判定一次性做完）</a><a href="#6-第一次对话-真正验-它是不是那个-agent">6. 第一次对话（真正验"它是不是那个 Agent"）</a><a href="#7-失败对照表">7. 失败对照表</a><a href="#8-起服之后-验收什么">8. 起服之后，验收什么</a></div>
 <blockquote><p>这一页只解决一件事：把已经建好的工程<strong>真的跑起来</strong>，并给出每一步的判定标准。<br>前四层（蓝图 / 人格骨架 / 岗位 / 传承）都是文本，只有走到这页，Agent 才开始有"活"的证据。</p></blockquote>
 <h2 id="0-先看清卡点在哪">0. 先看清卡点在哪</h2>
-<div class="tw"><table><thead><tr><th scope="col">卡点</th><th scope="col">现在状态</th><th scope="col">谁能解</th></tr></thead><tbody><tr><td>模型密钥</td><td><code>deploy/.env</code> 里 <code>OPENAI_API_KEY</code> 还是占位符</td><td><strong>只能你本人</strong>（账号绑定、计费在你名下）</td></tr><tr><td>运行环境</td><td>本机没有 Docker；脚本面向 PVE 的 LXC</td><td>你在 PVE 上执行，脚本已备好</td></tr><tr><td>消息渠道</td><td><code>TELEGRAM_BOT_TOKEN</code> 空（可选）</td><td>你，或先只走 Web UI</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th scope="col">卡点</th><th scope="col">现在状态</th><th scope="col">谁能解</th></tr></thead><tbody><tr><td>模型密钥</td><td><code>deploy/.env</code> 里 <code>OPENAI_API_KEY</code> 还是占位符</td><td><strong>只能你本人</strong>（账号绑定、计费在你名下）</td></tr><tr><td>运行环境</td><td>云沙箱<strong>装了 Docker 也起不来容器</strong>（内核禁 <code>unshare</code>，实测见 <code>云端验证.md</code> 第九节）</td><td>换真机 / PVE LXC；或先走"无容器"路径（体检 + 演练器）</td></tr><tr><td>消息渠道</td><td><code>TELEGRAM_BOT_TOKEN</code> 空（可选）</td><td>你，或先只走 Web UI</td></tr></tbody></table></div>
 <p><strong>在密钥填好之前，做任何"起服"动作都会失败在同一个地方</strong>（模型调用 401），所以顺序不能颠倒。</p>
 <h2 id="1-前置-10-分钟-一次性">1. 前置（10 分钟，一次性）</h2>
+<ol><li><strong>先体检，别急着起服</strong>：<code>bash deploy/scripts/check-host.sh</code>。它查九项（docker CLI / dockerd / compose / <code>unshare</code> 权限 / 3000 端口 / workspace 挂载源 / <code>.env</code> / 内存 / 磁盘），任何一项 FAIL 都意味着"起了也白起"，先修它再往下走。</li></ol>
 <ol><li><strong>模型密钥</strong>：硅基流动控制台 &lt;https://cloud.siliconflow.cn&gt; → API 密钥 → 新建，形如 <code>sk-xxxx</code>。</li></ol>
 <p>记下额度与默认模型（模板里写的是 <code>deepseek-ai/DeepSeek-V3</code>，换成你账号里实际可用的同名系模型即可）。</p>
 <ol><li><strong>网关令牌</strong>：在服务器上生成，不要自己瞎编：</li></ol>
