@@ -129,13 +129,13 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <aside>
   <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
   <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
-<details class="navd" id="navd" open><summary>站点目录<em>37 页</em></summary>
+<details class="navd" id="navd" open><summary>站点目录<em>39 页</em></summary>
 <nav aria-label="站点导航">
 <div class="gblock"><div class="group">总览</div><a href="changelog.html">变更记录</a></div>
 <div class="gblock"><div class="group">起步</div><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div>
-<div class="gblock"><div class="group">运行</div><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a><a href="exec-run.html">执行器</a></div>
+<div class="gblock"><div class="group">运行</div><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a><a href="exec-run.html">执行器</a><a href="doctor.html">换机体检</a></div>
 <div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="drill-complex.html">复合请求验收题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="receipt-samples.html">回执样例库</a><a href="handover-pack.html">交接包</a><a href="handover-drill.html">换届演练</a><a href="drill-l5.html">L5 提炼演练题</a></div>
-<div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="roles-to-build.html">待建岗位清单</a><a href="pack-spec.html">岗位包规范</a><a href="org-adapter.html" class="on" aria-current="page">组织适配</a><a href="org-example.html">复刻实录</a><a href="skills.html">技能库</a></div>
+<div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="roles-to-build.html">待建岗位清单</a><a href="pack-spec.html">岗位包规范</a><a href="org-adapter.html" class="on" aria-current="page">组织适配</a><a href="org-example.html">复刻实录</a><a href="clone-org.html">复制到你的组织</a><a href="skills.html">技能库</a></div>
 <div class="gblock"><div class="group">演进</div><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html">自我进化 L5</a><a href="gaps.html">岗位缺口与修订</a><a href="upgrade-queue.html">升级清单</a></div>
 <div class="gblock"><div class="group">部署</div><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a><a href="cloud-verify.html">云端验证</a><a href="cloud-run.html">云开发实测</a></div>
 </nav></details>
@@ -152,6 +152,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <div class="tw"><table><thead><tr><th scope="col">组织类型</th><th scope="col">编制从哪来</th><th scope="col">红线主要看什么</th><th scope="col">兜底方</th></tr></thead><tbody><tr><td>班级</td><td>班委分工（学委/宣传/班长/纪律/生活/团支书）</td><td>班规、学院学生管理规定</td><td>辅导员、教务</td></tr><tr><td>部门</td><td>部门职责分工（干事/部长/分管）</td><td>部门工作制度、宣传与保密要求</td><td>分管领导、办公室</td></tr><tr><td>社团</td><td>社团章程与部门设置</td><td>章程、活动审批与经费规定</td><td>指导老师、社联</td></tr><tr><td>项目组</td><td>项目角色（负责人/执行/记录）</td><td>项目合同、数据与成果归属</td><td>项目负责人、甲方接口人</td></tr></tbody></table></div>
 <p>同一个词在不同组织里分量不同："宣传"在班级是发推文，在部门可能涉及对外发布口径；"纪律"在班级是考勤，在部门可能是值班与保密。所以红线一律重写，不照抄。</p>
 <h2 id="换组织七步-照着跑">换组织七步（照着跑）</h2>
+<blockquote><p>第 0 步（v0.39 起可选）：<code>python3 deploy/scripts/clone-org.py --type department --name "计算机学院宣传部"</code> 一次铺齐 org.yaml / 岗包草案 / 判据表 / 场景文件 / 待填清单，再照下面七步逐项填。手工从 <code>new-org.py</code> 起步仍然可用，命令是等价的。</p></blockquote>
 <pre><code class="language-bash"># 1. 生成组织档案空壳
 python3 deploy/scripts/new-org.py --name "计算机学院宣传部" --kind department --term "2027 届" --out workspace-部门
 
