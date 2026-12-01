@@ -143,7 +143,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 </aside>
 <main id="main">
 <h1 id="云端体检与守护">云端体检与守护</h1>
-<div class="toc"><b>本页目录</b><a href="#一-体检-health-sh">一、体检：health.sh</a><a href="#二-守护-guard-cloud-sh">二、守护：guard-cloud.sh</a><a href="#三-自检在查什么">三、自检在查什么</a><a href="#四-现在是什么状态">四、现在是什么状态</a></div>
+<div class="toc"><b>本页目录</b><a href="#一-体检-health-sh">一、体检：health.sh</a><a href="#二-守护-guard-cloud-sh">二、守护：guard-cloud.sh</a><a href="#三-自检在查什么">三、自检在查什么</a><a href="#四-运行态放在哪-v0-51-改过">四、运行态放在哪（v0.51 改过）</a><a href="#五-现在是什么状态">五、现在是什么状态</a></div>
 <p>起服脚本能起，但"起过之后没人看"。凌晨掉了、日志里刷报错，到第二天有人发现时，损失已经发生。这一页讲两件事：<strong>怎么一眼看清它活着没有</strong>，以及<strong>掉线时谁来修、修到什么程度就停手</strong>。</p>
 <h2 id="一-体检-health-sh">一、体检：<code>health.sh</code></h2>
 <pre><code class="language-bash">bash deploy/cloud/health.sh          # 默认 3000
@@ -165,7 +165,10 @@ bash deploy/cloud/guard-cloud.sh                # 真修一次</code></pre>
 <p><code>check-cloud-health.sh</code> 十条，都是会失败的：</p>
 <ol><li>健康端口返回 0 且明说健康</li><li>未开端口返回 1 且说清"没有监听"（不静默通过）</li><li>未开时给了处置（不是只说坏了）</li><li><code>health.sh</code> 里没有真的停/起调用（处置文字里提到命令不算）</li><li>不健康 + <code>--dry-run</code>：只打印"将执行"，返回 1</li><li>预演没有真重起</li><li>预演后 PID 不变</li><li>预演后原网关仍在服务（<code>/health</code> 仍 200）</li><li>健康时守护说"无事"、返回 0，不动手</li><li>上述全过才报成立</li></ol>
 <p>在 <code>selftest.sh</code> 里它是第 28 项，但<strong>只在网关起着时跑</strong>：没起服就报 WARN 跳过，不让离线回归被云端状态拖住。这一点是刻意的——离线回归该证明"代码没问题"，不该证明"这台机器现在开着服务"。</p>
-<h2 id="四-现在是什么状态">四、现在是什么状态</h2>
+<h2 id="四-运行态放在哪-v0-51-改过">四、运行态放在哪（v0.51 改过）</h2>
+<p>PID 与日志放 <code>deploy/cloud/run/</code>（仓库内、已 <code>gitignore</code>），不再放 <code>/tmp</code>：</p>
+<ul><li><strong>原因</strong>：<code>/tmp</code> 会随环境回收被清空。实测网关"消失"时，连日志和 PID 一起没了——只剩一条"网关未起"的警告，没法判断是崩了还是被清了。</li><li>仓库文件在回收后还在，所以日志也就还在，事后能查。</li><li>三个脚本（start / stop / health）统一读 <code>RUN_DIR</code>，默认 <code>deploy/cloud/run</code>，可用 <code>HEIR_RUN_DIR</code> 改。</li><li><strong>进程本身不会自动回来</strong>：环境重建后要人跑一次 <code>start-cloud.sh</code>（启动约 45 秒）。不假装能自愈。</li></ul>
+<h2 id="五-现在是什么状态">五、现在是什么状态</h2>
 <ul><li>网关：<code>openclaw 2026.10.34</code>，端口 3000，<code>--bind loopback</code>，<code>--auth none</code>，健康检查 200。</li><li>起服耗时：约 42 秒（首启要 80–100 秒，插件与会话库初始化）。</li><li>已知未做：<code>--auth none</code> + loopback 是否需要加 token（内网谁会摸到这台机器，还没定）；长期方案是走 PVE 正式部署，而不是 npm 直装 + 自建守护。这两件都等本人决定，不擅自改。</li></ul>
 <div class="pager"><a href="doctor.html">← 换机体检</a><a href="frame-upgrade.html">框架升级 →</a></div>
 <footer>
