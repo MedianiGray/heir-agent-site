@@ -143,7 +143,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 </aside>
 <main id="main">
 <h1 id="部署指南-在-pve-上把继承者跑起来">部署指南 · 在 PVE 上把继承者跑起来</h1>
-<div class="toc"><b>本页目录</b><a href="#阶段-0-准备运行环境-约-30-分钟">阶段 0：准备运行环境（约 30 分钟）</a><a href="#阶段-1-配置-约-15-分钟">阶段 1：配置（约 15 分钟）</a><a href="#阶段-2-启动与验证-约-10-分钟">阶段 2：启动与验证（约 10 分钟）</a><a href="#阶段-3-接入真实岗位-持续">阶段 3：接入真实岗位（持续）</a><a href="#阶段-4-外部访问-可选">阶段 4：外部访问（可选）</a><a href="#备份与恢复">备份与恢复</a><a href="#常见问题">常见问题</a><a href="#安全提醒">安全提醒</a></div>
+<div class="toc"><b>本页目录</b><a href="#阶段-0-准备运行环境-约-30-分钟">阶段 0：准备运行环境（约 30 分钟）</a><a href="#阶段-1-配置-约-15-分钟">阶段 1：配置（约 15 分钟）</a><a href="#阶段-2-启动与验证-约-10-分钟">阶段 2：启动与验证（约 10 分钟）</a><a href="#阶段-3-接入真实岗位-持续">阶段 3：接入真实岗位（持续）</a><a href="#阶段-4-外部访问-可选">阶段 4：外部访问（可选）</a><a href="#备份与恢复">备份与恢复</a><a href="#读告警-三要素-六岗之后">读告警：三要素（六岗之后）</a><a href="#常见问题">常见问题</a><a href="#安全提醒">安全提醒</a></div>
 <blockquote><p>目标：在你现有的 PVE 上，用 Docker 部署一个能对话、有记忆、可执行的继承者，<br>第一阶段不买任何新硬件。按顺序执行，每步都有检查点。</p></blockquote>
 <h2 id="阶段-0-准备运行环境-约-30-分钟">阶段 0：准备运行环境（约 30 分钟）</h2>
 <h3 id="0-1-在-pve-上创建运行实例">0.1 在 PVE 上创建运行实例</h3>
@@ -202,6 +202,12 @@ heir.yourdomain.com {
 docker run --rm -v heir-agent_heir-data:/data -v $(pwd):/backup alpine \
   tar czf /backup/heir-data-$(date +%F).tar.gz -C /data .</code></pre>
 <ul><li>迁移到新机器：复制项目目录 + 恢复数据卷 + 重新配置 <code>.env</code> 即可，记忆随工作区一起走。</li></ul>
+<h2 id="读告警-三要素-六岗之后">读告警：三要素（六岗之后）</h2>
+<p><code>check-host.sh</code> 与 <code>doctor.sh</code> 输出的每条 <code>WARN</code> / <code>FAIL</code> 末尾固定带一段：</p>
+<pre><code>〔影响：全岗｜处置：我〕</code></pre>
+<ul><li><strong>影响</strong>：这条卡住谁——<code>全岗</code> 或某个岗位（<code>study</code> / <code>promo</code> / <code>monitor</code> / <code>discipline</code> / <code>life</code> / <code>league</code> / <code>heir</code>）；</li><li><strong>处置</strong>：谁去办——<code>我</code>（诊断、排障、改脚本）/ <code>本人</code>（密钥、账号、付款、签字）/ <code>运维</code>（机器与网络）。</li></ul>
+<p>判据是机器查的：<code>python3 deploy/scripts/check-alert-owner.py</code>，任何一条告警缺这两项或写了编制外的岗位，直接退出 1，<code>selftest.sh</code> 第十四项会跟着红。</p>
+<p>为什么非要写：六岗之后最常见的情况是——体检报了红，五个人都以为是别人的事。 写清影响面，学委不会去修宣传的排版依赖；写清处置人，密钥占位不会等着"系统自己好"。</p>
 <h2 id="常见问题">常见问题</h2>
 <div class="tw"><table><thead><tr><th scope="col">现象</th><th scope="col">排查方向</th></tr></thead><tbody><tr><td>容器起不来</td><td><code>docker compose logs --tail=100</code> 看报错，多为 <code>.env</code> 缺失或格式错误</td></tr><tr><td>Bot 不回复</td><td>检查 token、代理、出站网络；确认容器能访问消息平台</td></tr><tr><td>记忆不生效</td><td>核对工作区挂载路径（见 1.2）、文件权限</td></tr><tr><td>内存占用高</td><td>调小并发数与上下文 token，已在 compose 限制 1GB</td></tr><tr><td>权限报错</td><td><code>docker exec -u root heir-agent chown -R node:node /app/workspace</code></td></tr></tbody></table></div>
 <h2 id="安全提醒">安全提醒</h2>
