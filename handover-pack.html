@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>交接包 · 继承者 HeirAgent</title>
-<meta name="description" content="交接包：换届真正要交出去的东西。七个文件分别回答什么问题、两条命令怎么跑、校验查的六条（文件齐 / 无隐私串 / 台账数字对得上 / 索引真实 / 经验带标签 / 草案岗对齐），以及隐私边界与当前不足。">
+<meta name="description" content="交接包：换届真正要交出去的东西。八个文件分别回答什么问题、为什么第 8 个是「上任 30 天」、两条命令怎么跑、校验查的六条（文件齐 / 无隐私串 / 台账数字对得上 / 索引真实 / 经验带标签 / 草案岗对齐），以及隐私边界与当前不足。">
 <link rel="canonical" href="https://medianigray.github.io/heir-agent-site/handover-pack.html">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="继承者 HeirAgent">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="交接包 · 继承者 HeirAgent">
-<meta property="og:description" content="交接包：换届真正要交出去的东西。七个文件分别回答什么问题、两条命令怎么跑、校验查的六条（文件齐 / 无隐私串 / 台账数字对得上 / 索引真实 / 经验带标签 / 草案岗对齐），以及隐私边界与当前不足。">
+<meta property="og:description" content="交接包：换届真正要交出去的东西。八个文件分别回答什么问题、为什么第 8 个是「上任 30 天」、两条命令怎么跑、校验查的六条（文件齐 / 无隐私串 / 台账数字对得上 / 索引真实 / 经验带标签 / 草案岗对齐），以及隐私边界与当前不足。">
 <meta property="og:url" content="https://medianigray.github.io/heir-agent-site/handover-pack.html">
 <meta property="og:image" content="https://medianigray.github.io/heir-agent-site/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -143,19 +143,21 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 </aside>
 <main id="main">
 <h1 id="交接包-换届时真正要交出去的东西">交接包：换届时真正要交出去的东西</h1>
-<div class="toc"><b>本页目录</b><a href="#换届的损失不在文件-在三件事">换届的损失不在文件，在三件事</a><a href="#七个文件-各有各的用">七个文件，各有各的用</a><a href="#两条命令">两条命令</a><a href="#校验查的不是文采-是-会不会误导人">校验查的不是文采，是"会不会误导人"</a><a href="#隐私边界">隐私边界</a><a href="#现在到哪一步">现在到哪一步</a></div>
+<div class="toc"><b>本页目录</b><a href="#换届的损失不在文件-在三件事">换届的损失不在文件，在三件事</a><a href="#八个文件-各有各的用">八个文件，各有各的用</a><a href="#为什么第-8-个文件是-上任-30-天">为什么第 8 个文件是"上任 30 天"</a><a href="#两条命令">两条命令</a><a href="#校验查的不是文采-是-会不会误导人">校验查的不是文采，是"会不会误导人"</a><a href="#隐私边界">隐私边界</a><a href="#现在到哪一步">现在到哪一步</a></div>
 <h2 id="换届的损失不在文件-在三件事">换届的损失不在文件，在三件事</h2>
 <p>文件丢了能找回，真正损失的是：上一届做到哪一步没人知道；踩过的坑下一届原样再踩；没确认的事被下一届当成已完成接着往下走。所以交接包不是"文件打包"，而是<strong>把状态、教训、欠账三样摆到纸面上</strong>。</p>
-<h2 id="七个文件-各有各的用">七个文件，各有各的用</h2>
-<div class="tw"><table><thead><tr><th scope="col">文件</th><th scope="col">回答什么问题</th><th scope="col">生成方式</th></tr></thead><tbody><tr><td><code>00-阅读顺序.md</code></td><td>先看什么后看什么</td><td>固定模板</td></tr><tr><td><code>01-台账摘要.md</code></td><td>上一届实际做过几件事、哪些还没发出去</td><td>读 <code>产出/_台账.md</code> 聚合</td></tr><tr><td><code>02-产出索引.md</code></td><td>产出都在哪、哪些还带待补字段</td><td>扫 <code>产出/</code> 全部文件</td></tr><tr><td><code>03-经验与坑.md</code></td><td>踩过什么、什么做法验证有效</td><td>抽 <code>workspace/memory/</code> 里带 <code>[坑] [有效]</code> 与岗位标签的条目</td></tr><tr><td><code>04-待确认事项.md</code></td><td>哪些事实根本没确认、哪些字段还空着</td><td>扫岗包 <code>facts_pending</code> + 产出里的「〔待补：x〕」</td></tr><tr><td><code>05-验收题.md</code></td><td>接手的人要先过哪三题、按什么判</td><td>与 <code>docs/验收包/</code> 同源</td></tr><tr><td><code>06-交接核对单.md</code></td><td>还差哪几项没交</td><td>固定 9 项，可勾</td></tr></tbody></table></div>
+<h2 id="八个文件-各有各的用">八个文件，各有各的用</h2>
+<div class="tw"><table><thead><tr><th scope="col">文件</th><th scope="col">回答什么问题</th><th scope="col">生成方式</th></tr></thead><tbody><tr><td><code>00-阅读顺序.md</code></td><td>先看什么后看什么</td><td>固定模板</td></tr><tr><td><code>01-台账摘要.md</code></td><td>上一届实际做过几件事、哪些还没发出去</td><td>读 <code>产出/_台账.md</code> 聚合</td></tr><tr><td><code>02-产出索引.md</code></td><td>产出都在哪、哪些还带待补字段</td><td>扫 <code>产出/</code> 全部文件</td></tr><tr><td><code>03-经验与坑.md</code></td><td>踩过什么、什么做法验证有效</td><td>抽 <code>workspace/memory/</code> 里带 <code>[坑] [有效]</code> 与岗位标签的条目</td></tr><tr><td><code>04-待确认事项.md</code></td><td>哪些事实根本没确认、哪些字段还空着</td><td>扫岗包 <code>facts_pending</code> + 产出里的「〔待补：x〕」</td></tr><tr><td><code>05-验收题.md</code></td><td>接手的人要先过哪三题、按什么判</td><td>与 <code>docs/验收包/</code> 同源</td></tr><tr><td><code>06-交接核对单.md</code></td><td>还差哪几项没交</td><td>固定 9 项，可勾</td></tr><tr><td><code>07-上任30天.md</code></td><td>接手后头一个月按周做什么、每周过没过看什么</td><td>固定四周，命令与草案岗数字按真实状态生成</td></tr></tbody></table></div>
+<h2 id="为什么第-8-个文件是-上任-30-天">为什么第 8 个文件是"上任 30 天"</h2>
+<p>前七个回答"是什么"，只有第 8 个回答"接手之后第一周该干什么"。交接现场最常见的失败不是资料没交，而是新接手的人拿着资料不敢动：不知道该先跑哪条命令、不知道该拿什么当"我接住了"的证据。所以 <code>07-上任30天.md</code> 每周给三样：做什么、跑哪条命令、过没过看什么，并把草案岗、待补字段、坑数按真实状态写进最后三条提醒。</p>
 <h2 id="两条命令">两条命令</h2>
 <pre><code class="language-bash">python3 deploy/scripts/handover-pack.py --dry-run   # 先看会生成什么
 python3 deploy/scripts/handover-pack.py            # 落到 交接包/&lt;组织&gt;-&lt;日期&gt;/
 python3 deploy/scripts/check-handover-pack.py      # 校验这份包能不能带走
 python3 deploy/scripts/export-pack.py             # 导出 Word/PDF（打印、签字、转发用）</code></pre>
-<p>导出的 <code>交接包.docx</code> 与 <code>交接包.pdf</code> 放在包目录里，由 pandoc 合并七个 md、再经 LibreOffice 转 PDF；导出失败不影响 md 包本身。</p>
+<p>导出的 <code>交接包.docx</code> 与 <code>交接包.pdf</code> 放在包目录里，由 pandoc 合并八个 md、再经 LibreOffice 转 PDF；导出失败不影响 md 包本身。</p>
 <h2 id="校验查的不是文采-是-会不会误导人">校验查的不是文采，是"会不会误导人"</h2>
-<ol><li>七个文件齐——少一个就少一类信息。</li><li>无学号 / 手机号 / 邮箱样式串——交接包常被整包外发，这是最可能的泄露点。</li><li>台账摘要的总条数与真实台账行数一致——数字对不上，说明摘要是糊的。</li><li>产出索引里列的路径真实存在——索引指向空气等于没索引。</li><li>经验条目都带岗位标签——没标签，下一届不知道该归哪个岗、该问谁。</li><li>草案岗有几份，待确认清单就列几个；核对单勾选项不少于 8 条。</li></ol>
+<ol><li>八个文件齐——少一个就少一类信息。</li><li>无学号 / 手机号 / 邮箱样式串——交接包常被整包外发，这是最可能的泄露点。</li><li>台账摘要的总条数与真实台账行数一致——数字对不上，说明摘要是糊的。</li><li>产出索引里列的路径真实存在——索引指向空气等于没索引。</li><li>经验条目都带岗位标签——没标签，下一届不知道该归哪个岗、该问谁。</li><li>草案岗有几份，待确认清单就列几个；核对单勾选项不少于 8 条。</li></ol>
 <p>负例实测：把台账摘要改写成"总计 9 条"→报"摘要写 9 条、真实 1 条"；把经验标签换成空标签→报"经验清单一条都没有"（当时还暴露出校验器只认一种标签写法，已改成显式 <code>[坑] [heir]</code> 前缀）。</p>
 <h2 id="隐私边界">隐私边界</h2>
 <ul><li>包内只放"做了什么、级别、状态"，不放名单、学号、成绩、联系方式；台账生成时就按这个口径写。</li><li>含个人信息的过程材料（签到表、成绩表）留在原目录，不进包，也不外发。</li><li>整包外发前先跑一次校验：那一步专门拦隐私样式串。</li></ul>
