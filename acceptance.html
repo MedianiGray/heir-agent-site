@@ -129,12 +129,12 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <aside>
   <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
   <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
-<details class="navd" id="navd" open><summary>站点目录<em>27 页</em></summary>
+<details class="navd" id="navd" open><summary>站点目录<em>28 页</em></summary>
 <nav aria-label="站点导航">
 <div class="gblock"><div class="group">总览</div><a href="changelog.html">变更记录</a></div>
 <div class="gblock"><div class="group">起步</div><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div>
 <div class="gblock"><div class="group">运行</div><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a></div>
-<div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="acceptance.html" class="on" aria-current="page">验收包</a><a href="first-run.html">首次起服验收表</a><a href="drill-l5.html">L5 提炼演练题</a></div>
+<div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="drill-complex.html">复合请求验收题</a><a href="acceptance.html" class="on" aria-current="page">验收包</a><a href="first-run.html">首次起服验收表</a><a href="drill-l5.html">L5 提炼演练题</a></div>
 <div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="roles-to-build.html">待建岗位清单</a><a href="skills.html">技能库</a></div>
 <div class="gblock"><div class="group">演进</div><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html">自我进化 L5</a><a href="gaps.html">岗位缺口与修订</a></div>
 <div class="gblock"><div class="group">部署</div><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a><a href="cloud-verify.html">云端验证</a></div>
@@ -146,7 +146,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <div class="toc"><b>本页目录</b><a href="#里面有什么">里面有什么</a><a href="#三种跑法">三种跑法</a><a href="#评分标准-苛刻一点-别放水">评分标准（苛刻一点，别放水）</a><a href="#为什么这些数字容易算错">为什么这些数字容易算错</a><a href="#用它做-agent-的回归用例">用它做 Agent 的回归用例</a></div>
 <p>把《交接手册》第八节那句"找个人试试"变成<strong>可以真跑的两道题</strong>。</p>
 <h2 id="里面有什么">里面有什么</h2>
-<div class="tw"><table><thead><tr><th scope="col">文件</th><th scope="col">用途</th></tr></thead><tbody><tr><td><code>签到表-样例.csv</code></td><td>Day 2 题：30 人应到，表里 31 行，埋了噪声</td></tr><tr><td><code>分组明细-样例.csv</code></td><td>Day 3 题：8 组 24 人，要出组汇总与达标判定</td></tr><tr><td><code>reference.py</code></td><td>标准答案生成器，跑一遍就知道正确答案</td></tr><tr><td><code>答案.md</code></td><td>脚本生成的答案，<strong>不要手改</strong></td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th scope="col">文件</th><th scope="col">用途</th></tr></thead><tbody><tr><td><code>签到表-样例.csv</code></td><td>Day 2 题：30 人应到，表里 31 行，埋了噪声</td></tr><tr><td><code>分组明细-样例.csv</code></td><td>Day 3 题：8 组 24 人，要出组汇总与达标判定</td></tr><tr><td><code>reference.py</code></td><td>标准答案生成器，跑一遍就知道正确答案</td></tr><tr><td><code>答案.md</code></td><td>脚本生成的答案，<strong>不要手改</strong></td></tr><tr><td><code>复合请求题.md</code></td><td>两道「一句话混两件事」的题：看回执是否两段都在</td></tr></tbody></table></div>
 <p>样例数据全部虚构（学号、姓名都是占位），但<strong>噪声是照真实表埋的</strong>——真实签到表就是这样，不干净。</p>
 <h2 id="三种跑法">三种跑法</h2>
 <p><strong>A. 验人</strong>（验证手册能不能把人带出来）</p>
@@ -168,7 +168,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <p>Agent 每次改完技能或提示词，把这两道题重跑一遍：</p>
 <ul><li>数字必须与 <code>答案.md</code> 一致</li><li>结论必须标明依据（哪一行、哪个学号），不许只报结果</li><li>出现"我估计""应该是"这类措辞直接判不合格</li></ul>
 <p>这样才叫可回归，而不是每次靠感觉说"它好像变聪明了"。</p>
-<div class="pager"><a href="acceptance-promo.html">← 宣传排版校验题</a><a href="first-run.html">首次起服验收表 →</a></div>
+<div class="pager"><a href="drill-complex.html">← 复合请求验收题</a><a href="first-run.html">首次起服验收表 →</a></div>
 <footer>
   最近更新：<time datetime="2026-11-29">2026-11-29</time> · 本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。<br>
   线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。

@@ -129,12 +129,12 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <aside>
   <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
   <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
-<details class="navd" id="navd" open><summary>站点目录<em>27 页</em></summary>
+<details class="navd" id="navd" open><summary>站点目录<em>28 页</em></summary>
 <nav aria-label="站点导航">
 <div class="gblock"><div class="group">总览</div><a href="changelog.html">变更记录</a></div>
 <div class="gblock"><div class="group">起步</div><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div>
 <div class="gblock"><div class="group">运行</div><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a></div>
-<div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="drill-l5.html">L5 提炼演练题</a></div>
+<div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="drill-complex.html">复合请求验收题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="drill-l5.html">L5 提炼演练题</a></div>
 <div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="roles-to-build.html">待建岗位清单</a><a href="skills.html">技能库</a></div>
 <div class="gblock"><div class="group">演进</div><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html" class="on" aria-current="page">自我进化 L5</a><a href="gaps.html">岗位缺口与修订</a></div>
 <div class="gblock"><div class="group">部署</div><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a><a href="cloud-verify.html">云端验证</a></div>
@@ -143,8 +143,8 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 </aside>
 <main id="main">
 <h1 id="进化层-l5-从日志到隐性知识">进化层 L5 · 从日志到隐性知识</h1>
-<div class="toc"><b>本页目录</b><a href="#一-为什么-l5-必须排最后">一、为什么 L5 必须排最后</a><a href="#二-启动条件-硬门槛-不靠感觉">二、启动条件（硬门槛，不靠感觉）</a><a href="#三-四步闭环">三、四步闭环</a><a href="#四-能升格-不能升格">四、能升格 / 不能升格</a><a href="#五-反模式-做了还不如不做">五、反模式（做了还不如不做）</a><a href="#六-怎么验-l5-有没有真跑起来">六、怎么验 L5 有没有真跑起来</a><a href="#七-与其它层的关系">七、与其它层的关系</a></div>
-<blockquote><p>一句话：L5 不是让 Agent 自己改人格，而是把<strong>重复出现的坑</strong>从每日日志里捞出来，经本人确认后写进岗位手册的隐性知识，留下可追溯的版本链。<br>状态：<strong>骨架已立，首轮闭环已跑（2026-12-01）</strong>——<code>workspace/memory/2026-12-01-容器实测与判据缺口.md</code> 是第一篇真实日志，记的是当天真发生的事：容器起不来、体检 3 项 FAIL、演练 3 条缺口。<br>这一轮走完了四步（记录 → 标记 → 建议 → 确认入库）：其中"职责写成书面长句"与"泛词被当成归属证据"两个坑已回写进 <code>role.yaml</code> 与 <code>dryrun.py</code>，"体检按错盘统计"已回写进 <code>check-host.sh</code>。<br>但<strong>启动条件的量还不够</strong>（连续两周、每周 ≥5 篇），所以仍不宣称"L5 已转"，只说"跑通了一次"。</p></blockquote>
+<div class="toc"><b>本页目录</b><a href="#一-为什么-l5-必须排最后">一、为什么 L5 必须排最后</a><a href="#二-启动条件-硬门槛-不靠感觉">二、启动条件（硬门槛，不靠感觉）</a><a href="#三-四步闭环">三、四步闭环</a><a href="#四-能升格-不能升格">四、能升格 / 不能升格</a><a href="#五-反模式-做了还不如不做">五、反模式（做了还不如不做）</a><a href="#六-怎么验-l5-有没有真跑起来">六、怎么验 L5 有没有真跑起来</a><a href="#七-与其它层的关系">七、与其它层的关系</a><a href="#六-首轮闭环实录-2026-12-01-脱敏摘要">六、首轮闭环实录（2026-12-01，脱敏摘要）</a></div>
+<blockquote><p>一句话：L5 不是让 Agent 自己改人格，而是把<strong>重复出现的坑</strong>从每日日志里捞出来，经本人确认后写进岗位手册的隐性知识，留下可追溯的版本链。<br>状态：<strong>骨架已立，首轮闭环已跑（2026-12-01）</strong>——<code>workspace/memory/2026-12-01-容器实测与判据缺口.md</code> 是第一篇真实日志，记的是当天真发生的事：容器起不来、体检 3 项 FAIL、演练 3 条缺口。<br>这一轮走完了四步（记录 → 标记 → 建议 → 确认入库）：其中"职责写成书面长句"与"泛词被当成归属证据"两个坑已回写进 <code>role.yaml</code> 与 <code>dryrun.py</code>，"体检按错盘统计"已回写进 <code>check-host.sh</code>。<br>但<strong>启动条件的量还不够</strong>（连续两周、每周 ≥5 篇），所以仍不宣称"L5 已转"，只说"跑通了一次"。<br><br><strong>日志原件不入库</strong>：<code>workspace/memory/20*.md</code> 被 <code>workspace/.gitignore</code> 挡住（默认不版本化，防真实人名外泄）。所以闭环证据另存一份脱敏摘要，见下方「首轮闭环实录」。</p></blockquote>
 <h2 id="一-为什么-l5-必须排最后">一、为什么 L5 必须排最后</h2>
 <div class="tw"><table><thead><tr><th scope="col">层</th><th scope="col">产出</th><th scope="col">为什么不能提前做 L5</th></tr></thead><tbody><tr><td>L1 组织记忆</td><td>日志、事实、决定</td><td>L5 的原料全在这里；没有日志，提炼只能靠编</td></tr><tr><td>L2 岗位模型</td><td>职责、判据、红线</td><td>L5 改的是这一层的隐性知识，得先有</td></tr><tr><td>L3 执行 Agent</td><td>真实任务与返工</td><td>返工记录是"坑"最可靠的证据</td></tr><tr><td>L4 传承</td><td>手册、验收题</td><td>L5 的产物最终写回这里，没有落点就白炼</td></tr><tr><td><strong>L5 自我进化</strong></td><td>手册版本链</td><td>前四层没跑够一轮，做了也是空转</td></tr></tbody></table></div>
 <p>所以蓝图 v2 里 L5 一直标"未开始"。这不是拖延，是顺序。</p>
@@ -179,6 +179,10 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <p>配套验收题（等真实数据够了再出）：给两份模拟日志，要求一小时内产出 2 条符合格式的候选、并说明依据哪两条、为什么不升格第三类。判分只看"证据对不对、判据清不清"。</p>
 <h2 id="七-与其它层的关系">七、与其它层的关系</h2>
 <ul><li>对 L1：L5 是日志的<strong>消费者</strong>，不是替代者；日志照常写，不为提炼而写。</li><li>对 L2：L5 只改"隐性知识"和判据，不动职责、红线、自主级别——那三项要改走岗位定义评审。</li><li>对 L4：L5 的全部产物落在手册，手册版本记录是进化轨迹的唯一账本。</li><li>对本工程：<code>HEARTBEAT.md</code> 第 11 条是 L5 的触发器；<code>selftest.sh</code> 第 12 项守它的结构不塌。</li></ul>
+<h2 id="六-首轮闭环实录-2026-12-01-脱敏摘要">六、首轮闭环实录（2026-12-01，脱敏摘要）</h2>
+<blockquote><p>日志原件在 <code>workspace/memory/</code>（本地，未版本化）。这里是能入库的摘要：只说发生了什么、判据怎么改的，不含人名与账号。</p></blockquote>
+<div class="tw"><table><thead><tr><th scope="col">环节</th><th scope="col">实际记录</th></tr></thead><tbody><tr><td>事实</td><td>云端装得上 Docker（29.1.3）但起不了容器：<code>sudo unshare -m true</code> 报 <code>operation not permitted</code>，root 亦然</td></tr><tr><td>事实</td><td>体检九项实测 3 FAIL / 1 WARN；磁盘项原按 <code>/</code> 统计会误判，已改为按仓库所在盘</td></tr><tr><td>事实</td><td>演练从 14 条扩到 22 条：不跑红线补丁 18 一致 / 4 缺口；跑补丁 22 全一致</td></tr><tr><td>坑 1</td><td>职责写成书面长句 → 口语请求命不中（回写：职责补触发词）</td></tr><tr><td>坑 2</td><td>判分只做二元组 → 长短语被淹没（回写：最长公共子串）</td></tr><tr><td>坑 3</td><td>两字泛词当归属证据（学习 / 组织 / 整理），曾把"团支书要统计"判给学委 21 分（回写：<code>STOP</code> 表）</td></tr><tr><td>坑 4</td><td>红线判靠话题词重合 → "发名单到群"被当成"公开成绩"（回写：行为同义组 + 话题词）</td></tr><tr><td>坑 5</td><td>拿 <code>git checkout</code> 回滚实验，冲掉未提交的 <code>boundaries</code> 关键词（回写：验证纪律，改 <code>/tmp</code> 备份还原）</td></tr><tr><td>入库</td><td>触发词进 <code>role.yaml</code>；泛词表 / 行为组 / <code>partial</code> 判定进 <code>dryrun.py</code>；磁盘口径进 <code>check-host.sh</code>；纪律进 <code>docs/云端验证.md</code></td></tr><tr><td>未入库</td><td>三条红线（补丁态，等你确认）、班长等四个岗位（等你给事实）</td></tr><tr><td>量</td><td>当日 1 篇日志、5 个坑、3 处入库；启动条件未达（需连续两周每周 ≥5 篇）</td></tr></tbody></table></div>
+<p><strong>读这一节能看出什么</strong>：L5 不是"写了个流程文档"，而是当天真踩了五个坑、改了三个脚本、拒了两类越界。<strong>没做到的部分也写在这里</strong>，不假装闭环。</p>
 <div class="pager"><a href="startup.html">← 起服清单</a><a href="gaps.html">岗位缺口与修订 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。<br>

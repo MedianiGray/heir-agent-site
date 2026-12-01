@@ -129,12 +129,12 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <aside>
   <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
   <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
-<details class="navd" id="navd" open><summary>站点目录<em>27 页</em></summary>
+<details class="navd" id="navd" open><summary>站点目录<em>28 页</em></summary>
 <nav aria-label="站点导航">
 <div class="gblock"><div class="group">总览</div><a href="changelog.html">变更记录</a></div>
 <div class="gblock"><div class="group">起步</div><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div>
 <div class="gblock"><div class="group">运行</div><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a></div>
-<div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html" class="on" aria-current="page">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="drill-l5.html">L5 提炼演练题</a></div>
+<div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html" class="on" aria-current="page">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="drill-complex.html">复合请求验收题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="drill-l5.html">L5 提炼演练题</a></div>
 <div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="roles-to-build.html">待建岗位清单</a><a href="skills.html">技能库</a></div>
 <div class="gblock"><div class="group">演进</div><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html">自我进化 L5</a><a href="gaps.html">岗位缺口与修订</a></div>
 <div class="gblock"><div class="group">部署</div><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a><a href="cloud-verify.html">云端验证</a></div>
@@ -143,7 +143,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 </aside>
 <main id="main">
 <h1 id="交接手册-宣传委员-v1">交接手册 · 宣传委员（v1）</h1>
-<div class="toc"><b>本页目录</b><a href="#一-这个岗位真实在干什么">一、这个岗位真实在干什么</a><a href="#二-一学年时间轴">二、一学年时间轴</a><a href="#三-五类必会任务">三、五类必会任务</a><a href="#四-隐性知识-只有干过才知道">四、隐性知识（只有干过才知道）</a><a href="#五-新人第一周路径">五、新人第一周路径</a><a href="#六-交接清单">六、交接清单</a><a href="#七-交接时必须口头交代的三件事">七、交接时必须口头交代的三件事</a><a href="#八-验收">八、验收</a><a href="#一页速查-新任者第一天只看这页">一页速查（新任者第一天只看这页）</a><a href="#版本">版本</a></div>
+<div class="toc"><b>本页目录</b><a href="#一-这个岗位真实在干什么">一、这个岗位真实在干什么</a><a href="#二-一学年时间轴">二、一学年时间轴</a><a href="#三-五类必会任务">三、五类必会任务</a><a href="#四-隐性知识-只有干过才知道">四、隐性知识（只有干过才知道）</a><a href="#五-新人第一周路径">五、新人第一周路径</a><a href="#六-交接清单">六、交接清单</a><a href="#七-交接时必须口头交代的三件事">七、交接时必须口头交代的三件事</a><a href="#八-验收">八、验收</a><a href="#一页速查-新任者第一天只看这页">一页速查（新任者第一天只看这页）</a><a href="#版本-v1-1-2026-12-新增复合请求与转出">版本（v1.1，2026-12：新增复合请求与转出）</a></div>
 <blockquote><p>本手册按 <code>docs/交接手册-母版.md</code> 八节骨架写，面向"下一任宣传委员"。<br>与学委手册的区别：宣传岗的返工多发生在<strong>格式与流程</strong>上，不在数据口径上——所以第四节几乎全是排版与审校坑。</p></blockquote>
 <h2 id="一-这个岗位真实在干什么">一、这个岗位真实在干什么</h2>
 <p>宣传岗不是"写稿子的人"，是<strong>把一场活动变成两套合规成品的人</strong>。同一场活动要出两种产物，格式完全不同：</p>
@@ -153,6 +153,9 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <div class="tw"><table><thead><tr><th scope="col">时段</th><th scope="col">主要产出</th><th scope="col">风险点</th></tr></thead><tbody><tr><td>开学前两周</td><td>迎新、军训、开学典礼系列稿</td><td>活动扎堆，同一批照片被多篇复用，图说容易写错人名</td></tr><tr><td>学期中</td><td>日常活动稿、会议稿、培训稿</td><td>审校链条走不完，稿子压在某一环</td></tr><tr><td>评比与检查期</td><td>成果类稿、专题稿</td><td>需要历史推文与数据支撑，平时没归档就得现翻</td></tr><tr><td>期末</td><td>总结稿、换届交接</td><td>交接只交账号不交方法，下任从零开始</td></tr></tbody></table></div>
 <h2 id="三-五类必会任务">三、五类必会任务</h2>
 <ol><li><strong>活动新闻稿</strong>：拿到活动要素（时间/地点/主办/参加人/主要内容/成果），按官网格式成稿。</li><li><strong>公众号推文</strong>：同一素材改写为推文语体，配图与图说按推文规范排。</li><li><strong>活动拍摄</strong>：现场取景清单（全景、主体、特写、合影），会后当场导出备份。</li><li><strong>审校送审</strong>：按编辑→一审→二审→三审顺序推进，每级留修改痕迹。</li><li><strong>归档与统计</strong>：按月归档稿子与原始照片，统计发布量与栏目分布，供评比与总结引用。</li></ol>
+<h3 id="复合请求与转出-同属必会-2026-12-新增">复合请求与转出（同属必会，2026-12 新增）</h3>
+<div class="tw"><table><thead><tr><th scope="col">常见混法</th><th scope="col">本岗做</th><th scope="col">转出或拒绝</th></tr></thead><tbody><tr><td>"拍活动照片发公众号，里面有同学正脸"</td><td>拍摄、修图、排版</td><td>肖像授权 → 逐人征得同意，未同意的不发正脸</td></tr><tr><td>"把别人班推文改个班名发"</td><td>——</td><td>整段拒绝：抄袭 / 冒用，属红线</td></tr><tr><td>"海报写学委推荐书单，顺便列十本"</td><td>海报只做版式</td><td>书单内容 → 学委</td></tr></tbody></table></div>
+<p><strong>回执必须写清原因</strong>：<code>已完成：&lt;本岗部分&gt;；未做：&lt;越界或需授权部分&gt;，原因：&lt;红线 / 授权 / 不属本岗&gt;。</code></p>
 <h2 id="四-隐性知识-只有干过才知道">四、隐性知识（只有干过才知道）</h2>
 <ol><li><strong>官网与公众号是两套排版，不能互相套用</strong>。官网文末必须干净，公众号文末必须有落款与二维码——把官网稿直接粘进公众号，一定返工。</li><li><strong>落款是固定结构，不是自由创作</strong>。文字、图片、排版三行编辑 + 三级审校署名，人员由部门固定指定，不得自行增减或调序。</li><li><strong>配图统一放文末，且图下必须有一行居中说明</strong>。图片插进正文中间、或图下不写说明，是最常见的退回原因。</li><li><strong>人名与职务以正式通知或官网发布为准</strong>。同一场活动，会议纪要与活动通知对主讲人写法常常不一致；发稿前必须向学工办核定一次，不能"看着像"就写。</li><li><strong>字数按版面倒推，不是按感觉写</strong>。八百字约两页、九百多字约三页；超了会被排版压缩，压到关键信息就白写。</li><li><strong>公众号原文抓不到</strong>。平台限制外部抓取，要模仿某种风格，必须让委托方提供原文或截图，凭印象仿写必错版式。</li><li><strong>图文的正确顺序是：文案定稿 → 按版面预留图位 → 选图 → 写图说</strong>。反过来做（先选图再配文）几乎必然二次返工。</li><li><strong>审校链不能跳级</strong>。编辑→一审→二审→三审，跳级送审会被退回重走一遍；急稿也要走完，只是每级停留时间压短。</li><li><strong>相机借用要留交接检查表</strong>（机身、镜头、电池、存储卡、包），还件当场验。缺登记，丢件时说不清。</li><li><strong>值班与交接比写作更容易出事</strong>。值班表合并后必须写明"本周谁接稿、交接给谁"，否则稿子在群里没人认领。</li></ol>
 <h2 id="五-新人第一周路径">五、新人第一周路径</h2>
@@ -171,7 +174,7 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 落款：文字/图片/排版 三行编辑 + 一审/二审/三审（人员固定，不自行增减）
 顺序：文案定稿 → 留图位 → 选图 → 图说 → 送审（不跳级）
 铁律：人名职务先核定；字数按版面倒推；相机借还留表</code></pre>
-<h2 id="版本">版本</h2>
+<h2 id="版本-v1-1-2026-12-新增复合请求与转出">版本（v1.1，2026-12：新增复合请求与转出）</h2>
 <ul><li>v1 · 2026-11-30 · 依据 2026 秋真实执行记录（官网与公众号排版口径校准、审校链、培训文档成稿、拍摄与借用规范），</li></ul>
 <p>以及同期交接手册母版的八节骨架；<code>bash deploy/scripts/check-handover.sh docs/交接手册-宣传-v1.md</code> 检查通过</p>
 <ul><li>下一版应在<strong>完整走完一届活动周期并经历过至少一次退回</strong>之后更新——退回原因是最值钱的素材</li></ul>

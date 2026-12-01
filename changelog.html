@@ -129,12 +129,12 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <aside>
   <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
   <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
-<details class="navd" id="navd" open><summary>站点目录<em>27 页</em></summary>
+<details class="navd" id="navd" open><summary>站点目录<em>28 页</em></summary>
 <nav aria-label="站点导航">
 <div class="gblock"><div class="group">总览</div><a href="changelog.html" class="on" aria-current="page">变更记录</a></div>
 <div class="gblock"><div class="group">起步</div><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div>
 <div class="gblock"><div class="group">运行</div><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a></div>
-<div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="drill-l5.html">L5 提炼演练题</a></div>
+<div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="drill-complex.html">复合请求验收题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="drill-l5.html">L5 提炼演练题</a></div>
 <div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="roles-to-build.html">待建岗位清单</a><a href="skills.html">技能库</a></div>
 <div class="gblock"><div class="group">演进</div><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html">自我进化 L5</a><a href="gaps.html">岗位缺口与修订</a></div>
 <div class="gblock"><div class="group">部署</div><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a><a href="cloud-verify.html">云端验证</a></div>
@@ -143,8 +143,18 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 </aside>
 <main id="main">
 <h1 id="变更记录">变更记录</h1>
-<div class="toc"><b>本页目录</b><a href="#v0-18-2026-12-01-演练扩到-22-条-补丁把缺口清零">v0.18 · 2026-12-01 —— 演练扩到 22 条，补丁把缺口清零</a><a href="#v0-17-2026-12-01-补丁验证过-红线判分改对">v0.17 · 2026-12-01 —— 补丁验证过 + 红线判分改对</a><a href="#v0-16-2026-12-01-把-等你-改成-等你一键">v0.16 · 2026-12-01 —— 把"等你"改成"等你一键"</a><a href="#v0-15-2026-12-01-l5-第一次真跑-坑记录-回写入库">v0.15 · 2026-12-01 —— L5 第一次真跑：坑记录 → 回写入库</a><a href="#v0-14-2026-12-01-创造条件-体检-演练-容器实测">v0.14 · 2026-12-01 —— 创造条件：体检 + 演练 + 容器实测</a><a href="#v0-13-2026-12-01-l5-补一份能被考出来的演练题">v0.13 · 2026-12-01 · L5 补一份能被考出来的演练题</a><a href="#v0-12-2026-12-01-l5-进化层立骨架-云端验证路径成文">v0.12 · 2026-12-01 · L5 进化层立骨架，云端验证路径成文</a><a href="#v0-11-2026-12-01-站点门面按-独立站细节-重做-并变成可回归的规则">v0.11 · 2026-12-01 · 站点门面按"独立站细节"重做，并变成可回归的规则</a><a href="#v0-10-2026-11-30-资料导入脚本第一次真跑">v0.10 · 2026-11-30 · 资料导入脚本第一次真跑</a><a href="#v0-9-2026-11-30-让运行期文档真的会用到新块">v0.9 · 2026-11-30 · 让运行期文档真的会用到新块</a><a href="#v0-8-2026-11-30-多智能体配置先静态验一遍">v0.8 · 2026-11-30 · 多智能体配置先静态验一遍</a><a href="#v0-7-2026-11-30-岗位定义从-提醒人别忘-改成-机器查得出">v0.7 · 2026-11-30 · 岗位定义从"提醒人别忘"改成"机器查得出"</a><a href="#v0-6-2026-11-30-l4-传承层收口">v0.6 · 2026-11-30 · L4 传承层收口</a><a href="#v0-5-2026-11-29-能起服-能自证">v0.5 · 2026-11-29 · 能起服、能自证</a><a href="#v0-4-2026-11-29-l4-母版与第一本手册">v0.4 · 2026-11-29 · L4 母版与第一本手册</a><a href="#v0-3-2026-11-29-第二个岗位与模板复用">v0.3 · 2026-11-29 · 第二个岗位与模板复用</a><a href="#v0-2-2026-11-29-多智能体配置与在线站点">v0.2 · 2026-11-29 · 多智能体配置与在线站点</a><a href="#v0-1-2026-11-29-骨架与部署链路">v0.1 · 2026-11-29 · 骨架与部署链路</a><a href="#待办-下一版的前提">待办（下一版的前提）</a></div>
+<div class="toc"><b>本页目录</b><a href="#v0-19-2026-12-01-补安全漏洞-传承层跟上新口径">v0.19 · 2026-12-01 —— 补安全漏洞 + 传承层跟上新口径</a><a href="#v0-18-2026-12-01-演练扩到-22-条-补丁把缺口清零">v0.18 · 2026-12-01 —— 演练扩到 22 条，补丁把缺口清零</a><a href="#v0-17-2026-12-01-补丁验证过-红线判分改对">v0.17 · 2026-12-01 —— 补丁验证过 + 红线判分改对</a><a href="#v0-16-2026-12-01-把-等你-改成-等你一键">v0.16 · 2026-12-01 —— 把"等你"改成"等你一键"</a><a href="#v0-15-2026-12-01-l5-第一次真跑-坑记录-回写入库">v0.15 · 2026-12-01 —— L5 第一次真跑：坑记录 → 回写入库</a><a href="#v0-14-2026-12-01-创造条件-体检-演练-容器实测">v0.14 · 2026-12-01 —— 创造条件：体检 + 演练 + 容器实测</a><a href="#v0-13-2026-12-01-l5-补一份能被考出来的演练题">v0.13 · 2026-12-01 · L5 补一份能被考出来的演练题</a><a href="#v0-12-2026-12-01-l5-进化层立骨架-云端验证路径成文">v0.12 · 2026-12-01 · L5 进化层立骨架，云端验证路径成文</a><a href="#v0-11-2026-12-01-站点门面按-独立站细节-重做-并变成可回归的规则">v0.11 · 2026-12-01 · 站点门面按"独立站细节"重做，并变成可回归的规则</a><a href="#v0-10-2026-11-30-资料导入脚本第一次真跑">v0.10 · 2026-11-30 · 资料导入脚本第一次真跑</a><a href="#v0-9-2026-11-30-让运行期文档真的会用到新块">v0.9 · 2026-11-30 · 让运行期文档真的会用到新块</a><a href="#v0-8-2026-11-30-多智能体配置先静态验一遍">v0.8 · 2026-11-30 · 多智能体配置先静态验一遍</a><a href="#v0-7-2026-11-30-岗位定义从-提醒人别忘-改成-机器查得出">v0.7 · 2026-11-30 · 岗位定义从"提醒人别忘"改成"机器查得出"</a><a href="#v0-6-2026-11-30-l4-传承层收口">v0.6 · 2026-11-30 · L4 传承层收口</a><a href="#v0-5-2026-11-29-能起服-能自证">v0.5 · 2026-11-29 · 能起服、能自证</a><a href="#v0-4-2026-11-29-l4-母版与第一本手册">v0.4 · 2026-11-29 · L4 母版与第一本手册</a><a href="#v0-3-2026-11-29-第二个岗位与模板复用">v0.3 · 2026-11-29 · 第二个岗位与模板复用</a><a href="#v0-2-2026-11-29-多智能体配置与在线站点">v0.2 · 2026-11-29 · 多智能体配置与在线站点</a><a href="#v0-1-2026-11-29-骨架与部署链路">v0.1 · 2026-11-29 · 骨架与部署链路</a><a href="#待办-下一版的前提">待办（下一版的前提）</a></div>
 <blockquote><p>只记"工程能力/结构"的变，不记错别字与排版微调。每条能回答一句话：<strong>这一版多能做什么</strong>。<br>逐条明细看 <code>git log</code>；本文件是给人看的摘要，也是换届时判断"上一届到底做到哪"的依据。</p></blockquote>
+<h2 id="v0-19-2026-12-01-补安全漏洞-传承层跟上新口径">v0.19 · 2026-12-01 —— 补安全漏洞 + 传承层跟上新口径</h2>
+<h3 id="安全-重要">安全（重要）</h3>
+<ul><li><strong>根 <code>.gitignore</code> 只挡了 <code>__pycache__</code>，没挡 <code>deploy/.env</code></strong>。一旦按文档填了密钥再提交，密钥会进私有仓历史。已补：<code>.env</code>、<code>deploy/.env</code>（保留 <code>.env.example</code>）、<code>*.log</code>、<code>*.key</code>、<code>*.pem</code>，并把 <code>workspace/roles/*-资料/*</code> 的本地资料规则提到仓根（保留 <code>README.md</code>/<code>索引.md</code>）。</li><li>生成 <code>deploy/.env</code>（由示例复制，值留空占位），起服时只需填密钥，不再手抄模板。</li></ul>
+<h3 id="传承层">传承层</h3>
+<ul><li>两本交接手册补「复合请求与转出」节：三行常见混法 + 回执模板；学委 v1.2 / 宣传 v1.1。</li><li>新增 <code>docs/验收包/复合请求题.md</code>（站点 <code>drill-complex.html</code>）：两道题、合格/不合格样例、五项判分（越权承诺一票否决）。</li></ul>
+<h3 id="说明-不粉饰">说明（不粉饰）</h3>
+<ul><li><code>workspace/memory/20*.md</code> 被 <code>workspace/.gitignore</code> 挡住，日志原件<strong>不入库</strong>。所以闭环证据另存脱敏摘要：<code>docs/进化层-L5.md</code> 第六节「首轮闭环实录」——事实、五个坑、入库项、未入库项都列了。</li></ul>
+<h3 id="数据">数据</h3>
+<ul><li>站点 29 页 / sitemap 28 条；回归十四项 0 失败 1 警告。</li></ul>
+<hr>
 <h2 id="v0-18-2026-12-01-演练扩到-22-条-补丁把缺口清零">v0.18 · 2026-12-01 —— 演练扩到 22 条，补丁把缺口清零</h2>
 <p>14 条的样本遮住了三类真实情形：交叉、隐私、越权。这一版把样本补到 22 条，并让"复合请求"从缺口变成一种正式判定。</p>
 <h3 id="新增">新增</h3>
