@@ -129,14 +129,14 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <aside>
   <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
   <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
-<details class="navd" id="navd" open><summary>站点目录<em>40 页</em></summary>
+<details class="navd" id="navd" open><summary>站点目录<em>41 页</em></summary>
 <nav aria-label="站点导航">
 <div class="gblock"><div class="group">总览</div><a href="changelog.html">变更记录</a></div>
 <div class="gblock"><div class="group">起步</div><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div>
 <div class="gblock"><div class="group">运行</div><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a><a href="exec-run.html">执行器</a><a href="doctor.html">换机体检</a></div>
 <div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="drill-complex.html">复合请求验收题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="receipt-samples.html">回执样例库</a><a href="handover-pack.html">交接包</a><a href="handover-drill.html">换届演练</a><a href="frame-upgrade.html" class="on" aria-current="page">框架升级</a><a href="drill-l5.html">L5 提炼演练题</a></div>
 <div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="roles-to-build.html">待建岗位清单</a><a href="pack-spec.html">岗位包规范</a><a href="org-adapter.html">组织适配</a><a href="org-example.html">复刻实录</a><a href="clone-org.html">复制到你的组织</a><a href="skills.html">技能库</a></div>
-<div class="gblock"><div class="group">演进</div><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html">自我进化 L5</a><a href="gaps.html">岗位缺口与修订</a><a href="upgrade-queue.html">升级清单</a></div>
+<div class="gblock"><div class="group">演进</div><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html">自我进化 L5</a><a href="gaps.html">岗位缺口与修订</a><a href="upgrade-queue.html">升级清单</a><a href="lessons.html">坑库与事实补录</a></div>
 <div class="gblock"><div class="group">部署</div><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a><a href="cloud-verify.html">云端验证</a><a href="cloud-run.html">云开发实测</a></div>
 </nav></details>
   <div class="group" id="q-empty" hidden>没有匹配的页面</div>
@@ -169,14 +169,14 @@ python3 deploy/scripts/upgrade-frame.py --root ../某组织副本 --apply</code>
 <h2 id="三-副本怎么知道自己是哪一版">三、副本怎么知道自己是哪一版</h2>
 <p><code>clone-org.py</code> 复制时会写一份 <code>_clone.json</code>：组织名、类型、任期、当时的框架版本与日期。升级时读它，就能报"副本来历 0.38、主仓 0.40"——比翻 git log 快得多。</p>
 <h2 id="四-能力清单">四、能力清单</h2>
-<p><code>deploy/frame-manifest.json</code> 是这一版的能力总账：14 项能力，每项写明"靠哪些文件撑着、用哪条命令验"。它有三重用途：给新接手的人一张全景图、给升级同步一份可执行的文件清单、给校验器一份可核对的账。</p>
-<div class="tw"><table><thead><tr><th scope="col">能力</th><th scope="col">层</th><th scope="col">验法</th></tr></thead><tbody><tr><td>L1 记忆层</td><td>L1</td><td>每日日志 + 长期精选，可追溯可更正</td></tr><tr><td>L2 岗位定义</td><td>L2</td><td><code>check-roles.sh</code></td></tr><tr><td>L2 组织适配</td><td>L2</td><td><code>check-org.py</code></td></tr><tr><td>L2 技能与子代理</td><td>L2</td><td><code>selftest.sh</code></td></tr><tr><td>L3 多岗位路由</td><td>L3</td><td><code>check-routing.py</code></td></tr><tr><td>L3 执行器</td><td>L3</td><td><code>check-exec.py</code></td></tr><tr><td>L4 验收回执</td><td>L4</td><td><code>check-receipts.py</code></td></tr><tr><td>L4 交接包</td><td>L4</td><td><code>check-handover-pack.py</code> + <code>export-pack.py</code></td></tr><tr><td>L4 换届演练</td><td>L4</td><td><code>handover-drill.py</code></td></tr><tr><td>L5 演进队列</td><td>L5</td><td><code>check-upgrade-queue.py</code></td></tr><tr><td>复制到新组织</td><td>传承</td><td><code>check-clone.py</code></td></tr><tr><td>框架升级同步</td><td>传承</td><td><code>check-upgrade-frame.py</code></td></tr><tr><td>换机体检</td><td>运行</td><td><code>doctor.py</code></td></tr><tr><td>演练题库</td><td>运行</td><td><code>dryrun.py</code></td></tr></tbody></table></div>
+<p><code>deploy/frame-manifest.json</code> 是这一版的能力总账：16 项能力，每项写明"靠哪些文件撑着、用哪条命令验"。它有三重用途：给新接手的人一张全景图、给升级同步一份可执行的文件清单、给校验器一份可核对的账。</p>
+<div class="tw"><table><thead><tr><th scope="col">能力</th><th scope="col">层</th><th scope="col">验法</th></tr></thead><tbody><tr><td>L1 记忆层</td><td>L1</td><td>每日日志 + 长期精选，可追溯可更正</td></tr><tr><td>L2 岗位定义</td><td>L2</td><td><code>check-roles.sh</code></td></tr><tr><td>L2 组织适配</td><td>L2</td><td><code>check-org.py</code></td></tr><tr><td>L2 技能与子代理</td><td>L2</td><td><code>selftest.sh</code></td></tr><tr><td>L3 多岗位路由</td><td>L3</td><td><code>check-routing.py</code></td></tr><tr><td>L3 执行器</td><td>L3</td><td><code>check-exec.py</code></td></tr><tr><td>L4 验收回执</td><td>L4</td><td><code>check-receipts.py</code></td></tr><tr><td>L4 交接包</td><td>L4</td><td><code>check-handover-pack.py</code> + <code>export-pack.py</code></td></tr><tr><td>L4 换届演练</td><td>L4</td><td><code>handover-drill.py</code></td></tr><tr><td>L5 演进队列</td><td>L5</td><td><code>check-upgrade-queue.py</code></td></tr><tr><td>复制到新组织</td><td>传承</td><td><code>check-clone.py</code></td></tr><tr><td>框架升级同步</td><td>传承</td><td><code>check-upgrade-frame.py</code></td></tr><tr><td>换机体检</td><td>运行</td><td><code>doctor.py</code></td></tr><tr><td>演练题库</td><td>运行</td><td><code>dryrun.py</code></td></tr><tr><td>坑库（经验变规则）</td><td>L5</td><td><code>check-lessons.py</code></td></tr><tr><td>事实补录（草案转正）</td><td>L2</td><td><code>check-fill-facts.py</code></td></tr></tbody></table></div>
 <p>清单不许空口说"有"：<code>check-upgrade-frame.py</code> 会逐项验证登记的文件真实存在、每条能力都写了验法、同步规则匹配得到文件、同步与保护规则不重叠。写进清单却没落地，校验当场报错。</p>
 <h2 id="五-这条路的自检">五、这条路的自检</h2>
 <pre><code class="language-bash">python3 deploy/scripts/check-upgrade-frame.py</code></pre>
 <p>它造一个"用了一阵子"的副本：有已填的事实文件（打了标记）、少一个脚本、被本地改过一个脚本、还多了一个自加的小工具。然后逐条确认：落后能被检出、同步后与主仓逐文件同版、事实文件 md5 零变化、第二次跑报"已同版"、自加脚本只提示不删除。</p>
 <p>六条断言全过，才敢说"这套框架能一代代传下去而不会越传越旧"。</p>
-<div class="pager"><a href="doctor.html">← 换机体检</a><a href="drill-l5.html">L5 提炼演练题 →</a></div>
+<div class="pager"><a href="doctor.html">← 换机体检</a><a href="lessons.html">坑库与事实补录 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。<br>
   线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>坑库与事实补录 · 继承者 HeirAgent</title>
+<meta name="description" content="坑库与事实补录：把经验落到能拦人的地方、把草案岗三句话转正。每条坑库条目必须有触发条件、规避动作、落地位置与真实来源；事实补录拒绝凑数、改坏回滚、编制双向对齐。">
+<link rel="canonical" href="https://medianigray.github.io/heir-agent-site/lessons.html">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="share-300.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="继承者 HeirAgent">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="坑库与事实补录 · 继承者 HeirAgent">
+<meta property="og:description" content="坑库与事实补录：把经验落到能拦人的地方、把草案岗三句话转正。每条坑库条目必须有触发条件、规避动作、落地位置与真实来源；事实补录拒绝凑数、改坏回滚、编制双向对齐。">
+<meta property="og:url" content="https://medianigray.github.io/heir-agent-site/lessons.html">
+<meta property="og:image" content="https://medianigray.github.io/heir-agent-site/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
+  --line:#e3e6e9; --accent:#0f766e; --accent-soft:#e6f2f0;
+  --code-bg:#f4f6f7; --warn:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14171a; --bg-soft:#1b1f23; --ink:#e7eaec; --ink-2:#9aa4ad;
+         --line:#2a3036; --accent:#5eead4; --accent-soft:#12302c; --code-bg:#1e2429; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;
+  padding:8px 16px;border-radius:0 0 6px 0;z-index:20;font-size:14px}
+.skip:focus{left:0;top:0;text-decoration:none}
+.layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
+aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+  padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
+.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
+.find{margin:14px 0 2px}
+.find input{width:100%;padding:6px 9px;font:inherit;font-size:13px;color:var(--ink);
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:6px}
+.group{margin:18px 0 4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+nav a:hover{background:var(--bg-soft);text-decoration:none}
+nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+nav a[hidden]{display:none}
+.navd summary{display:none}
+@media (max-width:820px){
+  .navd{margin-top:8px}
+  .navd summary{display:flex;align-items:center;justify-content:space-between;
+    padding:9px 12px;font-size:14px;color:var(--ink);cursor:pointer;
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;list-style:none}
+  .navd summary::-webkit-details-marker{display:none}
+  .navd summary em{font-style:normal;color:var(--ink-2);font-size:12px}
+  .navd[open] summary{margin-bottom:6px}
+}
+main{flex:1;min-width:0;padding:44px 52px 96px}
+h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:30px 0 8px}
+h4{font-size:15px;margin:22px 0 6px;color:var(--ink-2)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:4px 0}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
+  background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
+blockquote p{margin:4px 0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+  padding:14px 16px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;font-size:13px;line-height:1.7}
+.tw{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft);font-weight:600;font-size:13px}
+td:first-child{min-width:92px}
+.toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
+  padding:12px 16px;margin:18px 0 8px;font-size:14px}
+.toc b{display:block;font-size:12px;letter-spacing:.08em;color:var(--ink-2);margin-bottom:6px}
+.toc a{display:inline-block;margin:2px 12px 2px 0}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 30px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
+.card b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em}
+.card span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.card em{display:block;margin-top:2px;font-size:12px;color:var(--ink-2);font-style:normal}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;
+  padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;
+  padding:10px 14px;margin:18px 0;font-size:14px;background:var(--bg-soft)}
+@media (max-width:820px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;border-right:0;
+    border-bottom:1px solid var(--line);padding:14px 12px}
+  nav{display:block}
+  nav a{display:inline-block;padding:4px 9px;font-size:13px;margin:0 2px 2px 0}
+  .group{margin:10px 0 2px;font-size:10px}
+  .find{margin:10px 0 0}
+  main{padding:24px 16px 56px}
+  h1{font-size:24px}
+  table{min-width:0;font-size:13px}
+  th,td{padding:6px 8px}
+}
+@media print{
+  aside,.pager,.skip,.find,.toc{display:none!important}
+  .layout{display:block}
+  main{padding:0}
+  body{font-size:11pt;line-height:1.6}
+  h2{break-after:avoid}
+  a{color:#000;text-decoration:none}
+  pre{white-space:pre-wrap;border:1px solid #999}
+  table{font-size:9.5pt}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="layout">
+<aside>
+  <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
+  <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
+<details class="navd" id="navd" open><summary>站点目录<em>41 页</em></summary>
+<nav aria-label="站点导航">
+<div class="gblock"><div class="group">总览</div><a href="changelog.html">变更记录</a></div>
+<div class="gblock"><div class="group">起步</div><a href="index.html">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div>
+<div class="gblock"><div class="group">运行</div><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a><a href="exec-run.html">执行器</a><a href="doctor.html">换机体检</a></div>
+<div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="drill-complex.html">复合请求验收题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="receipt-samples.html">回执样例库</a><a href="handover-pack.html">交接包</a><a href="handover-drill.html">换届演练</a><a href="frame-upgrade.html">框架升级</a><a href="drill-l5.html">L5 提炼演练题</a></div>
+<div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="roles-to-build.html">待建岗位清单</a><a href="pack-spec.html">岗位包规范</a><a href="org-adapter.html">组织适配</a><a href="org-example.html">复刻实录</a><a href="clone-org.html">复制到你的组织</a><a href="skills.html">技能库</a></div>
+<div class="gblock"><div class="group">演进</div><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html">自我进化 L5</a><a href="gaps.html">岗位缺口与修订</a><a href="upgrade-queue.html">升级清单</a><a href="lessons.html" class="on" aria-current="page">坑库与事实补录</a></div>
+<div class="gblock"><div class="group">部署</div><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a><a href="cloud-verify.html">云端验证</a><a href="cloud-run.html">云开发实测</a></div>
+</nav></details>
+  <div class="group" id="q-empty" hidden>没有匹配的页面</div>
+</aside>
+<main id="main">
+<h1 id="坑库与事实补录-把-以后注意-和-改天再填-都变成一条命令">坑库与事实补录：把"以后注意"和"改天再填"都变成一条命令</h1>
+<div class="toc"><b>本页目录</b><a href="#一-经验要落到-能拦人的地方">一、经验要落到"能拦人的地方"</a><a href="#二-事实要能-三句话落进去">二、事实要能"三句话落进去"</a><a href="#三-这两条合起来的意义">三、这两条合起来的意义</a><a href="#四-自检">四、自检</a></div>
+<p>这套框架里最容易贬值的东西有两样：<strong>经验</strong>和<strong>草案岗</strong>。经验写进交接包，换届时读一遍就过去了；草案岗写着 <code>facts_pending</code>，一句"改天再补"能躺一个学期。两者共同点：都不是不知道，而是没有落地的动作。</p>
+<h2 id="一-经验要落到-能拦人的地方">一、经验要落到"能拦人的地方"</h2>
+<p><code>workspace/lessons.yaml</code> 现在收着 15 条：13 条踩过的坑、2 条验证有效的做法。每条四样东西：</p>
+<div class="tw"><table><thead><tr><th scope="col">字段</th><th scope="col">回答什么</th></tr></thead><tbody><tr><td><code>trigger</code></td><td>什么情况下这条会再犯（不是复述现象，是复述条件）</td></tr><tr><td><code>guard</code></td><td>再犯时怎么防（要能落成一条判据）</td></tr><tr><td><code>written_to</code></td><td>已经落到哪个脚本的哪条检查上</td></tr><tr><td><code>source</code></td><td>出自哪份真实记录（不许凭印象）</td></tr></tbody></table></div>
+<p><code>written_to</code> 是这套东西的关键：它逼着人回答"这条经验到底拦在哪"。目前 15 条里 14 条已落地，1 条挂着待回写：</p>
+<pre><code>坑库 15 条（坑 13 / 有效 2）｜已回写成规则 14 条｜待回写 1 条：L-08</code></pre>
+<p>L-08 是"用 git checkout 回滚实验，把未提交的关键词一起冲掉"。它至今没找到好的自动拦法——这类操作风险在人的手上，不在代码里，所以它诚实地挂着，而不是假装解决。<code>check-lessons.py</code> 允许最多 3 条悬空，超过就报错：攒经验不干活，比不写经验更坏。</p>
+<p>落地长什么样，举三个：</p>
+<ul><li>L-04「把上次装好的东西当成还在」→ <code>doctor.py</code> 实测网关端口，不看记忆；</li><li>L-06「占位符被当成已设置」→ <code>doctor.py</code> 识别"在此填密钥"这类占位串，占位即视为未设置；</li><li>L-11「按根目录统计磁盘」→ <code>doctor.py</code> 改用 <code>statvfs</code> 按仓库真实挂载点算，本机报"可用 10214.6 GB（按挂载点算，非整机总数）"。</li></ul>
+<h2 id="二-事实要能-三句话落进去">二、事实要能"三句话落进去"</h2>
+<p>草案岗的堵点从来不是不知道要填什么，而是动作太碎：改三个块、删 <code>facts_pending</code>、把两处 <code>status</code> 改 <code>ready</code>、再跑校验。碎到最后就变成"改天再说"。</p>
+<p>现在一次调用：</p>
+<pre><code class="language-bash">python3 deploy/scripts/fill-facts.py --role 班长 \
+  --duties "组织每周班会|汇总各科作业提交情况|对接辅导员传达通知" \
+  --redlines "不代签任何材料|不公开点名未交作业的人|不越级向学院承诺" \
+  --sign "以班级名义对外发布前必须本人确认"</code></pre>
+<p>它做五件事，都有硬规矩：</p>
+<ol><li><strong>三项事实原样落盘</strong>：职责、红线、谁签字，一句不改写；</li><li><strong>不够就拒</strong>：职责少于 3 条、红线少于 3 条（框架校验的硬要求）、没写谁签字，一条都不写，直接退出——不替人凑数；</li><li><strong>改坏就回滚</strong>：落盘前备份，写完立刻跑 <code>check-roles.sh</code>，不通过就还原到改动前，不留下半坏的岗包；</li><li><strong>文件头一起改</strong>：原来那句"状态：草案（facts_pending）"必须换成"已转正（ready）……由本人于某日补录"，否则文件自己跟自己打架；</li><li><strong>编制双向对齐</strong>：<code>org.yaml</code> 里同一 slug 还是 <code>draft</code> 的，同步转 <code>ready</code>，否则 <code>check-org</code> 会报状态不一致。</li></ol>
+<p>转正不是"改完就算"：<code>check-fill-facts.py</code> 会用一个临时岗包跑完整链路，确认三句话真写进去了、状态真转了、少一条真会被拒、被拒之后文件一个字节都没动、转正后结构校验真能过。</p>
+<h2 id="三-这两条合起来的意义">三、这两条合起来的意义</h2>
+<p>坑库回答"<strong>这套东西会不会越用越聪明</strong>"：每条踩过的坑都要在某个脚本里留下痕迹，否则它只是文档里的一句感慨。</p>
+<p>事实补录回答"<strong>这套东西能不能真的接手一个岗</strong>"：草案岗不是终点，三句话就能转正，转正后进编制、进演练、进交接包。</p>
+<p>两者都守同一条底线：<strong>机器不替人做事实判断</strong>。坑库不编经验来源，补录不编条文——宁可挂着，不假装填好。</p>
+<h2 id="四-自检">四、自检</h2>
+<pre><code class="language-bash">python3 deploy/scripts/check-lessons.py      # 六条断言：id/类型/长度/written_to/source/悬空上限
+python3 deploy/scripts/check-fill-facts.py   # 五条断言：落盘转正 / 少一条就拒 / 拒后不动 / 结构在校</code></pre>
+<p>两条都接进了 <code>selftest</code>（第 23、24 项），二十三项变二十五项。</p>
+<div class="pager"><a href="frame-upgrade.html">← 框架升级</a><a href="drill-l5.html">L5 提炼演练题 →</a></div>
+<footer>
+  最近更新：<time datetime="2026-12-01">2026-12-01</time> · 本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。<br>
+  线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
+</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  // 手机上目录默认收起，桌面端 summary 不显示（媒体查询控制显隐）
+  var d = document.getElementById('navd');
+  if (d && window.matchMedia('(max-width:820px)').matches) d.removeAttribute('open');
+  var q = document.getElementById('q');
+  if (!q) return;
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.gblock'));
+  q.addEventListener('input', function(){
+    var v = q.value.trim().toLowerCase(), shownTotal = 0;
+    if (v && d) d.setAttribute('open', '');
+    blocks.forEach(function(b){
+      var shown = 0;
+      Array.prototype.slice.call(b.querySelectorAll('a')).forEach(function(a){
+        var hit = !v || a.textContent.toLowerCase().indexOf(v) > -1;
+        a.hidden = !hit;
+        if (hit) { shown++; shownTotal++; }
+      });
+      b.hidden = shown === 0;
+    });
+    var tip = document.getElementById('q-empty');
+    if (tip) tip.hidden = shownTotal > 0;
+  });
+})();
+</script>
+
+</body>
+</html>
