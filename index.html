@@ -129,10 +129,10 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <aside>
   <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
   <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
-<details class="navd" id="navd" open><summary>站点目录<em>44 页</em></summary>
+<details class="navd" id="navd" open><summary>站点目录<em>45 页</em></summary>
 <nav aria-label="站点导航">
 <div class="gblock"><div class="group">总览</div><a href="changelog.html">变更记录</a></div>
-<div class="gblock"><div class="group">起步</div><a href="index.html" class="on" aria-current="page">概览</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div>
+<div class="gblock"><div class="group">起步</div><a href="index.html" class="on" aria-current="page">概览</a><a href="generic.html">通用性说明</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div>
 <div class="gblock"><div class="group">运行</div><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a><a href="exec-run.html">执行器</a><a href="report.html">补全与汇报</a><a href="doctor.html">换机体检</a></div>
 <div class="gblock"><div class="group">传承</div><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="drill-complex.html">复合请求验收题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="receipt-samples.html">回执样例库</a><a href="handover-pack.html">交接包</a><a href="handover-drill.html">换届演练</a><a href="frame-upgrade.html">框架升级</a><a href="drill-l5.html">L5 提炼演练题</a></div>
 <div class="gblock"><div class="group">岗位</div><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="roles-to-build.html">待建岗位清单</a><a href="pack-spec.html">岗位包规范</a><a href="org-adapter.html">组织适配</a><a href="org-example.html">复刻实录</a><a href="clone-org.html">复制到你的组织</a><a href="pending-facts.html">岗位事实待确认</a><a href="skills.html">技能库</a></div>
@@ -145,10 +145,11 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <div class="hero"><div class="card"><b>架构</b><span>五层 · L1–L5</span><em>记忆/建模/执行/传承/进化</em></div><div class="card"><b>岗位</b><span>2 个</span><em>学习委员 · 宣传委员</em></div><div class="card"><b>技能</b><span>8 个</span><em>通知/纪要/跟进/汇总/核对/填报/文稿/视觉</em></div><div class="card"><b>当前卡点</b><span>待起服</span><em>模型密钥需本人填</em></div></div><h1 id="继承者-heiragent-可落地的岗位能力传承智能体">继承者 HeirAgent · 可落地的岗位能力传承智能体</h1>
 <div class="toc"><b>本页目录</b><a href="#它现在真的能做什么">它现在真的能做什么</a><a href="#三分钟上手">三分钟上手</a><a href="#一次活怎么走完-五步">一次活怎么走完（五步）</a><a href="#目录结构">目录结构</a><a href="#现在到哪一步">现在到哪一步</a><a href="#还没做的-如实">还没做的（如实）</a><a href="#底线">底线</a><a href="#命令速查">命令速查</a></div>
 <p>让一个岗位的经验不随人走，让每一届都站在上一届的肩膀上。</p>
-<p>不是"再做一个 AI 助手"，而是把<strong>一个职务</strong>做成可交接的东西：职责能判对错、红线能拦事、活能干完、账能对上、换届能交出去。班级、部门、社团、项目组都能用同一套骨架复制。</p>
+<p>不是"再做一个 AI 助手"，而是把<strong>一个职务</strong>做成可交接的东西：职责能判对错、红线能拦事、活能干完、账能对上、换届能交出去。</p>
+<p><strong>班级只是第一个样本，不是这个系统的定义。</strong> 同一套骨架现在跑着三种编制：班级六岗、部门三岗、实验室单岗一人。判据表、红线、签字位这三样与"是班级还是部门"无关；<code>clone-org.py --type</code> 五类（班级 / 部门 / 社团 / 项目组 / 单岗）一键铺骨架。为什么这么设计、什么活儿适合套、哪些地方还没通用到底：见 <a href="docs/通用性.md">docs/通用性.md</a>。</p>
 <p><strong>在线文档（手机也能看）</strong>：https://medianigray.github.io/heir-agent-site/ 本仓库（含个人信息）保持 Private；站点与产物在同账号的公开仓库 <code>MedianiGray/heir-agent-site</code>。</p>
 <h2 id="它现在真的能做什么">它现在真的能做什么</h2>
-<div class="tw"><table><thead><tr><th scope="col">能力</th><th scope="col">一条命令</th><th scope="col">现在的结果</th></tr></thead><tbody><tr><td>判该不该我做、什么级别</td><td><code>python3 deploy/scripts/heir-exec.py "…"</code></td><td>八类意图，判错就停，撞红线就拒</td></tr><tr><td>出一份能改的草稿</td><td>同上</td><td>缺的字段写 <code>〔待补：x〕</code>，绝不编</td></tr><tr><td>把草稿补满</td><td><code>python3 deploy/scripts/fill-draft.py</code></td><td>多键一次补完；没补完返回 2</td></tr><tr><td>交出前过闸、出稿、记账</td><td><code>python3 deploy/scripts/send-out.py</code></td><td>有占位就拦；审批人从岗包读；<strong>不代发</strong></td></tr><tr><td>从台账出周报</td><td><code>python3 deploy/scripts/ledger-report.py --days 7</code></td><td>数字只从台账取</td></tr><tr><td>换组织铺骨架</td><td><code>python3 deploy/scripts/clone-org.py --type class</code></td><td>班级/部门/社团/项目组四类</td></tr><tr><td>换机器看缺什么</td><td><code>python3 deploy/scripts/doctor.py</code></td><td>三档：阻断 / 建议 / 正常</td></tr><tr><td>副本落后同步代码</td><td><code>python3 deploy/scripts/upgrade-frame.py --root ../副本</code></td><td>只同步代码，事实文件零改动</td></tr><tr><td>交接一整套</td><td><code>python3 deploy/scripts/handover-pack.py</code></td><td>八件套 + Word/PDF</td></tr><tr><td>换届演练</td><td><code>python3 deploy/scripts/handover-drill.py</code></td><td>两虚拟角色对跑，缺口成节</td></tr><tr><td>看下一件事做什么</td><td><code>python3 deploy/scripts/upgrade-queue.py</code></td><td>缺口按阻力最小排队</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th scope="col">能力</th><th scope="col">一条命令</th><th scope="col">现在的结果</th></tr></thead><tbody><tr><td>判该不该我做、什么级别</td><td><code>python3 deploy/scripts/heir-exec.py "…"</code></td><td>八类意图，判错就停，撞红线就拒</td></tr><tr><td>出一份能改的草稿</td><td>同上</td><td>缺的字段写 <code>〔待补：x〕</code>，绝不编</td></tr><tr><td>把草稿补满</td><td><code>python3 deploy/scripts/fill-draft.py</code></td><td>多键一次补完；没补完返回 2</td></tr><tr><td>交出前过闸、出稿、记账</td><td><code>python3 deploy/scripts/send-out.py</code></td><td>有占位就拦；审批人从岗包读；<strong>不代发</strong></td></tr><tr><td>从台账出周报</td><td><code>python3 deploy/scripts/ledger-report.py --days 7</code></td><td>数字只从台账取</td></tr><tr><td>换组织铺骨架</td><td><code>python3 deploy/scripts/clone-org.py --type post</code></td><td>五类：班级/部门/社团/项目组/单岗</td></tr><tr><td>换机器看缺什么</td><td><code>python3 deploy/scripts/doctor.py</code></td><td>三档：阻断 / 建议 / 正常</td></tr><tr><td>副本落后同步代码</td><td><code>python3 deploy/scripts/upgrade-frame.py --root ../副本</code></td><td>只同步代码，事实文件零改动</td></tr><tr><td>交接一整套</td><td><code>python3 deploy/scripts/handover-pack.py</code></td><td>八件套 + Word/PDF</td></tr><tr><td>换届演练</td><td><code>python3 deploy/scripts/handover-drill.py</code></td><td>两虚拟角色对跑，缺口成节</td></tr><tr><td>看下一件事做什么</td><td><code>python3 deploy/scripts/upgrade-queue.py</code></td><td>缺口按阻力最小排队</td></tr></tbody></table></div>
 <p>两个真实跑过的样本（不是示例假数据）：</p>
 <ul><li>学委：催交通知、会议纪要（5 处待补补满）、作业汇总——<code>产出/学习委员/</code></li><li>纪律委员：本周考勤记录——<code>产出/纪律委员/</code>（证明六个岗不是只有学委能干活）</li></ul>
 <h2 id="三分钟上手">三分钟上手</h2>
@@ -193,7 +194,7 @@ python3 deploy/scripts/pending-facts.py --write                      # 草案岗
     ├── pve/                  # 宿主机一键部署（尚未真跑）
     └── frame-manifest.json   # 能力清单，副本靠它同步升级</code></pre>
 <h2 id="现在到哪一步">现在到哪一步</h2>
-<ul><li><strong>架构</strong>：五层（人格/记忆/岗位/传承/进化）全部落地，不是设计稿。</li><li><strong>自检</strong>：31 项，最新一轮 0 失败 1 警告（警告是四个草案岗的事实未确认，属等你）。</li><li><strong>演练</strong>：班级 26 条场景 <strong>26 一致 / 0 缺口</strong>；部门 12/12。缺口是补岗包红线关掉的，不是调参调没的。</li><li><strong>站点</strong>：45 个页面（44 个内容页 + 404），sitemap 44 条。</li><li><strong>云端</strong>：openclaw 2026.10.34 在 3000 端口跑着，只绑 loopback，<code>/health</code> 200。</li><li><strong>交接</strong>：八件套 + 30 天路线 + 换届演练；交接包 docx 16 KB / pdf 143 KB。</li></ul>
+<ul><li><strong>架构</strong>：五层（人格/记忆/岗位/传承/进化）全部落地，不是设计稿。</li><li><strong>自检</strong>：31 项，最新一轮 0 失败 1 警告（警告是四个草案岗的事实未确认，属等你）。</li><li><strong>演练</strong>：班级 26 条场景 <strong>26 一致 / 0 缺口</strong>；部门 12/12。缺口是补岗包红线关掉的，不是调参调没的。</li><li><strong>站点</strong>：46 个页面（45 个内容页 + 404），sitemap 45 条。</li><li><strong>云端</strong>：openclaw 2026.10.34 在 3000 端口跑着，只绑 loopback，<code>/health</code> 200。</li><li><strong>交接</strong>：八件套 + 30 天路线 + 换届演练；交接包 docx 16 KB / pdf 143 KB。</li></ul>
 <h2 id="还没做的-如实">还没做的（如实）</h2>
 <ul><li><strong>四个草案岗</strong>（班长、纪律、生活、团支书）三项事实未确认。命令已备好：<code>docs/岗位事实待确认.md</code>，你认就原样跑，不认就改字。我代跑等于替你签字，所以没跑。</li><li><strong><code>deploy/.env</code> 模型密钥</strong>仍是占位；云端网关现在 <code>--auth none</code> + loopback，要不要加 token 未定。</li><li><strong>PVE 正式部署</strong>（<code>deploy/pve/deploy.sh</code>）从未真跑；云主机走的是 npm 直装 + 自建守护，属临时方案。</li><li><strong>L5 启动条件</strong>：连续两周每周 ≥5 篇记忆日志，目前 2 篇，没到。</li><li>长期方案二选一（npm 直装+守护 / PVE 正式部署）等你表态，我不擅自换路。</li></ul>
 <h2 id="底线">底线</h2>
@@ -209,7 +210,7 @@ python3 deploy/scripts/upgrade-queue.py              # 看下一步
 bash deploy/scripts/publish-site.sh -m "sync: …"     # 构建 + 发布站点
 bash deploy/cloud/health.sh                          # 云端活着没有</code></pre>
 <p>玩法与判据都在站点上，代码与真实档案在本仓库。</p><div class="note"><b>线上版本说明</b>：这里是仓库文档的阅读版。个人档案（USER.md）、岗位实况、验收包参考答案<b>不在线上</b>，只留在私有仓库与本地。</div>
-<div class="pager"><span></span><a href="blueprint.html">五层蓝图 →</a></div>
+<div class="pager"><span></span><a href="generic.html">通用性说明 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-01">2026-12-01</time> · 本页由仓库内 Markdown 生成（<code>deploy/scripts/build-site.py</code>）。<br>
   线上仅收录可公开文档：个人档案、岗位实况、验收包参考答案不在站点内。
