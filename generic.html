@@ -161,9 +161,17 @@ footer{margin-top:40px;color:var(--ink-2);font-size:12px;line-height:1.9}
 <ol><li><strong>有交接点</strong>——这个职务会换人，或者你自己会忘（一年后回看要能接上）。</li><li><strong>有不能干的事</strong>——踩了就出事故的线，能写成"绝不做什么"。</li><li><strong>有可交付的产物</strong>——通知、台账、清单、报表，不是纯口头协调。</li></ol>
 <p>三条缺一条就别硬套：没有交接点的临时活儿，套上只会多出一堆要维护的空壳。</p>
 <h2 id="四-把你自己那个职务放进来">四、把你自己那个职务放进来</h2>
-<p>四件事，缺一件就跑不通（跑 <code>clone-org.py</code> 会生成待填清单，逐行告诉你在哪填）：</p>
+<p>四件事，缺一件就跑不通（<code>clone-org.py</code> 与 <code>bootstrap.py</code> 都会生成待填清单，逐行告诉你在哪填）：</p>
 <ol><li>组织是谁、编制几岗、出事找谁（<code>org.yaml</code>）。</li><li>每岗职责 3–5 条、红线 ≥3 条、什么事必须谁签字（<code>roles/</code>）。</li><li>判据表：一条请求进来，按什么顺序判归谁（<code>ROUTING.md</code>）。</li><li>10–20 条真实请求做样本，含该拒的和该拆的（<code>scenarios/</code>）。</li></ol>
 <p>填完跑 <code>check-org.py</code> → <code>check-routing.py</code> → <code>dryrun.py</code>，三关都过才算能用。</p>
+<p><strong>两条入口，按你手上的东西选：</strong></p>
+<ul><li>你手上已经有一套现成编制（"这是个六人班委/三人部门"）→ <code>clone-org.py --type class|department|club|team|post</code>，它按类型铺好岗位名，你改内容。</li><li>你手上只有一个职务，连组织类型都没想好（宿舍长、图书角管理员、某场会议的记录人）→ <code>bootstrap.py</code>，说清四样东西就生成：</li></ul>
+<pre><code>python3 deploy/scripts/bootstrap.py --name "3 号宿舍" --post "宿舍长" --slug dorm-leader \
+  --upper "宿管老师" \
+  --duties "每晚查寝并登记;调解宿舍矛盾;组织公共区轮值" \
+  --red "不替人代签请假;不在群里公开个人隐私;不代收任何费用" \
+  --signs "涉及纪律处分的建议，先报宿管老师"</code></pre>
+<p>生成物当场过组织档案、岗包、判据表三关。只写职务、不写职责也能生成，但会标 <code>draft + facts_pending</code>，<code>check-org</code> 当场拦住——<strong>空壳不许装成能用</strong>，这条有反向断言（<code>check-bootstrap.py</code>）看着。</p>
 <h2 id="五-为通用性做的改动">五、为通用性做的改动</h2>
 <p><strong>模板不再写组织称呼</strong>。八个模板里原来写着"班级群""辅导员""班委群"，换组织就得逐个改模板——那不叫通用，叫换个地方硬编码。现在模板只写 <code>{{工作群}}</code> <code>{{内部群}}</code> <code>{{上级}}</code> <code>{{成员}}</code>，具体叫什么由场景文件的 <code>labels</code> 决定：班级渲染出"班级群/辅导员/同学"，部门渲染出"部门群/分管辅导员/成员"，单岗渲染出"组内群/实验室负责人/同组同学"。同一份模板，三套说法。</p>
 <p><strong>执行器认环境变量</strong>。<code>HEIR_PROFILE=deploy/scenarios/single.json</code> 设一次，副本里就不用每次传 <code>--profile</code>。不传也没有环境变量时，仍然退到班级样本（这是"默认样本"，不是"默认语义"，代码注释和 <code>--help</code> 都写清了）。</p>
