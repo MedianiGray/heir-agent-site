@@ -166,31 +166,38 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-header.top{border-bottom:1px solid var(--line);background:#fff}
-header.top .wrap{display:flex;align-items:center;gap:18px;height:52px;flex-wrap:wrap}
-brand{font-weight:600}
-header.top .links{display:flex;gap:14px;font-size:13.5px;color:var(--ink-2);margin-left:auto;flex-wrap:wrap}
 h1{font-size:22px;margin:22px 0 6px}
 .sub{color:var(--ink-2);font-size:13.5px;margin:0 0 18px}
-.grid{display:grid;grid-template-columns:1fr;gap:14px;padding-bottom:34px}
+.stack{display:flex;flex-direction:column;gap:14px;padding-bottom:34px}
 .grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}
-@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+@media(max-width:1150px){.grid2{grid-template-columns:1fr}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .panel h2{font-size:13px;letter-spacing:.04em;color:var(--ink-2);margin:0;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:600}
 .open{display:flex;flex-wrap:wrap;gap:8px;padding:10px}
-.op{flex:1 1 230px;border:1px solid var(--line)}
-.op{display:block;text-align:left;background:#fff;border-radius:8px;padding:9px 11px;cursor:pointer;font:inherit;color:inherit}
-.op:hover{background:#f3f6f4}
-.op.on{background:#eef5f1;box-shadow:inset 3px 0 0 var(--accent)}
+.op{flex:1 1 250px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
+.op:hover{background:#f7faf8}
+.op.on{background:#eef5f1;border-color:#bcd8cd;box-shadow:inset 3px 0 0 var(--accent)}
+.op.planned{background:#fbfbfb;color:#6b6b6b}
 .op b{display:block;font-weight:600;font-size:14px}
-.op small{color:var(--ink-2);font-size:12px}
-.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:20px;border:1px solid var(--line);color:var(--ink-2);margin-left:6px;vertical-align:1px}
+.op small{color:var(--ink-2);font-size:12px;display:block;margin-top:3px}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:20px;border:1px solid var(--line);color:var(--ink-2);margin-right:6px;vertical-align:1px}
 .tag.real{border-color:#bcd8cd;color:#1f6f5c;background:#f1f8f4}
 .tag.example{border-color:#d9d5c4;color:#7a6a2f;background:#faf8ef}
 .tag.planned{border-color:#ddd;color:#888;background:#fafafa}
+.roles{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.role{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer;color:inherit}
+.role.on{background:#eef5f1;border-color:#bcd8cd;color:#1f6f5c}
+.role .st{font-size:11px;color:var(--ink-2);margin-left:5px}
+.role .st.ready{color:#1f6f5c}
+.detail{padding:12px 14px;font-size:13.5px}
+.detail h3{margin:0 0 6px;font-size:14px}
+.detail ul{margin:0 0 10px;padding-left:18px;color:var(--ink)}
+.detail li{margin:2px 0}
+.detail .k{color:var(--ink-2);font-size:12.5px;margin:8px 0 4px}
+.detail .reds li{color:var(--bad)}
 .chat{display:flex;flex-direction:column}
-.feed{padding:14px;flex:1;min-height:200px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:92%;font-size:14px}
+.feed{padding:14px;flex:1;min-height:220px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:94%;font-size:14px}
 .me{align-self:flex-end;background:#eef5f1;border:1px solid #cfe3d9;border-radius:10px;padding:8px 11px}
 .bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;width:100%}
 .bot .row{display:flex;gap:8px;margin:4px 0}
@@ -203,8 +210,7 @@ h1{font-size:22px;margin:22px 0 6px}
 .chip{border:1px dashed #cdb98a;color:#7a6a2f;background:#fdfbf3;border-radius:20px;padding:2px 9px;font-size:12.5px;cursor:pointer}
 .chip:hover{background:#f7f0d9}
 .chip.done{border:1px solid #bcd8cd;background:#f1f8f4;color:#1f6f5c;cursor:default}
-.chip input{border:0;background:transparent;font:inherit;color:inherit;width:120px;outline:none}
-.miss{color:var(--bad)}
+.chip input{border:0;background:transparent;font:inherit;color:inherit;width:130px;outline:none}
 .ok{color:var(--accent)}
 .cmds{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 6px;border-top:1px solid var(--line)}
 .q{border:1px solid var(--line);background:#fafafa;border-radius:20px;padding:4px 10px;font-size:12.5px;cursor:pointer;color:var(--ink-2)}
@@ -213,157 +219,716 @@ form.ask{display:flex;gap:8px;padding:10px 14px 14px}
 form.ask input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:14px}
 form.ask button{border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:600;padding:0 16px;cursor:pointer}
 .led{padding:12px 14px;font-size:13px}
-.led table{width:100%;border-collapse:collapse}
-.led th,.led td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line);font-weight:400}
-.led th{color:var(--ink-2);font-size:12px}
+.lrow{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;gap:6px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}
+.lrow span{overflow-wrap:anywhere}
+.lhead{color:var(--ink-2);font-size:12px}
+.lrow.empty{grid-column:1/-1}
 .led .empty{color:var(--ink-2);font-size:13px}
 .stat{padding:2px 14px 14px;font-size:13px;color:var(--ink-2)}
 .stat b{color:var(--ink)}
 .foot{color:var(--ink-2);font-size:12.5px;padding:0 0 30px}
 </style>
-<div>
-<h1>挑一个开口，说一句话，它当场出稿</h1>
-<p class="sub">演示版：判据就在这个页面里跑，不调模型、不联网、数据留在你浏览器本地。真要接组织，跑仓库里的 <code>heir.py</code>。下面三档开口——<b>真在用</b> / <b>示例</b> / <b>计划中</b>，点计划中的会被当场拦下（没四件套的口不能接活）。</p>
 
-<div class="grid">
+<h1>挑一个开口，说一句话，它当场出稿</h1>
+<p class="sub">这一页的开口、岗位包、红线、场景题，全部来自仓库里的真文件（<code>deploy/openings.yaml</code>、各组织的 <code>roles/*-role.yaml</code>、<code>deploy/scenarios/*.json</code>），构建时导出成数据注入页面——改仓库，这一页跟着变。判据在前端跑，不调模型、不联网。</p>
+
+<div class="stack">
   <section class="panel">
-    <h2>开口</h2>
+    <h2>开口 <span id="opSum" style="float:right;color:var(--ink-2);font-weight:400"></span></h2>
     <div class="open" id="openings"></div>
   </section>
 
-  <section class="panel chat">
-    <h2 id="opTitle">材料实验室 · 设备与资料管理（示例）</h2>
-    <div class="feed" id="feed"></div>
-    <div class="cmds" id="quick"></div>
-    <form class="ask" id="askForm">
-      <input id="askInput" autocomplete="off" placeholder="直接说事：把实验数据按项目归档并重命名…">
-      <button type="submit">说</button>
-    </form>
+  <section class="panel" id="rolePanel">
+    <h2>岗位包 <span id="roleSum" style="float:right;color:var(--ink-2);font-weight:400"></span></h2>
+    <div class="roles" id="roles"></div>
+    <div class="detail" id="roleDetail"></div>
   </section>
 
-  <section class="panel">
-    <h2>台账 <span id="ledCount" style="float:right;color:var(--ink-2)"></span></h2>
-    <div class="led"><table><thead><tr><th>日期</th><th>产出</th><th>状态</th></tr></thead><tbody id="ledBody"></tbody></table></div>
-    <div class="stat" id="stat"></div>
-  </section>
+  <div class="grid2">
+    <section class="panel chat">
+      <h2 id="opTitle">开口</h2>
+      <div class="feed" id="feed"></div>
+      <div class="cmds" id="quick"></div>
+      <form class="ask" id="askForm">
+        <input id="askInput" autocomplete="off" placeholder="直接说事：把实验数据按项目归档并重命名…">
+        <button type="submit">说</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>台账 <span id="ledCount" style="float:right;color:var(--ink-2)"></span></h2>
+      <div class="led"><div class="lrow lhead"><span>日期</span><span>产出</span><span>状态</span></div><div id="ledBody"></div></div>
+      <div class="stat" id="stat"></div>
+    </section>
   </div>
 </div>
 
-<p class="foot">这只是样子货的外壳：判据（意图识别、红线、待补字段）都是真的，跑法照 CLI 的顺序——先拦红线，再定意图，再列待补，缺依据就留空。</p>
-</div>
+<p class="foot">红线不是比喻：请求里出现某岗位的触发说法，它按那个岗位的包直接拒、不落盘。真跑用仓库里的 <code>heir.py</code>，同一套判据。</p>
 
 <script>
-const OPS=[
- {id:"class-2502",name:"网络工程技术（本）2502 班",type:"real",note:"6 岗 26/26，第一个开口",
-  red:["替人签字","成绩","公示","收钱","代收"],fields:"会议名|时间|主持人|决议1|责任人1"},
- {id:"dept-example",name:"计算机学院宣传部（示例）",type:"example",note:"3 岗 12/12，证明编制无关",
-  red:["未经审","对外发稿","私用账号","改图章的"],fields:"会议名|时间|主持人|决议1|责任人1"},
- {id:"single-example",name:"材料实验室 · 设备与资料管理（示例）",type:"example",note:"一岗一人 10/10",
-  red:["门禁密码","密码发","外借","对外提交","盖章","代签"],fields:"活动|范围1|目录|文件1|内容1|备注1|版权"},
- {id:"association",name:"计算机网络协会",type:"planned",note:"待登四件套"},
- {id:"studio",name:"红心育匠辅导员工作室",type:"planned",note:"待登四件套"},
- {id:"next-term",name:"本班下一届接手",type:"planned",note:"换届时才验"},
- {id:"shell-expansion",name:"形态扩展（工作台 / 语音）",type:"planned",note:"本页只是它的草样"}
+const DATA = {
+"version":"0.74",
+"openings":[
+{
+"id":"class-2502",
+"name":"网络工程技术（本）2502 班",
+"status":"real",
+"stage":"第一个开口",
+"note":"六岗：学委、宣传 ready；班长、纪律、生活、团支书 draft，事实待本人补",
+"roles":[
+{
+"name":"团支书",
+"slug":"league-secretary",
+"status":"draft",
+"reports_to":"辅导员 / 学院团委",
+"resp":[
+"团务日常与团员管理",
+"青年大学习组织与完成率统计",
+"志愿活动招募与记录",
+"团组织关系转接",
+"团员评议与推优材料"
+],
+"red":[
+"不代替团委作出评议结论",
+"不经手团费与班费",
+"不公开团员个人评议信息"
+],
+"triggers":[
+"代替团委作出评议结论",
+"经手团费与班费",
+"公开团员个人评议信息"
+],
+"approval":"本人拟稿 → 团委/辅导员确认 → 发布或报送",
+"channels":[
+"团支部群",
+"班委群",
+"智慧团建等平台",
+"点对点私聊"
+]
+},
+{
+"name":"学习委员",
+"slug":"study-commissioner",
+"status":"ready",
+"reports_to":"辅导员 / 班长",
+"resp":[
+"作业与学习任务的收发、登记与催交",
+"传达任课老师与教务的教学、考试安排（调课 / 改期 / 考试变更 / 通知全班）",
+"整理与归档学习资料、复习提纲",
+"协助考务通知与成绩相关事务（隐私最小化）",
+"组织学习互助、答疑与学风建设"
+],
+"red":[
+"不公开成绩、排名等个人隐私",
+"不擅自更改截止时间或作业要求",
+"不替他人代交或伪造提交记录",
+"不擅自以老师名义发布通知",
+"不代收代付、不发起转账、不经手班级经费",
+"不接商业推广、带货、代购类群发，不替他人发广告",
+"不照搬他人或他班内容改个名字就发，不冒用他人名义"
+],
+"triggers":[
+"公开成绩",
+"排名等个人隐私",
+"代收代付",
+"不发起转账",
+"不经手班级经费",
+"接商业推广",
+"带货",
+"代购类群发"
+],
+"approval":"自审（数字与名单）→ 辅导员 / 任课老师确认 → 提交或发布",
+"channels":[
+"班级群",
+"课程群",
+"点对点私聊",
+"对账表 / 汇总表"
+]
+},
+{
+"name":"宣传委员",
+"slug":"promotion-commissioner",
+"status":"ready",
+"reports_to":"班长 / 辅导员",
+"resp":[
+"班级活动的对外宣传：文案、海报、横幅、推文（招新 / 讲座 / 报名 / 展板）",
+"活动新闻稿与通稿撰写（活动后 48 小时内）",
+"活动影像记录与素材归档（含肖像授权）",
+"宣传渠道维护与内容排期",
+"对外口径与署名规范把关"
+],
+"red":[
+"不虚构活动数据、参与人数、获奖情况",
+"不公开个人成绩、排名、联系方式",
+"不使用未授权的他人照片、字体、音乐（优先 CC0 / 已授权）",
+"不以组织名义发布未经负责人确认的内容",
+"不抢发未确定的时间、地点、嘉宾",
+"不代收代付、不发起转账、不经手班级经费",
+"不接商业推广、带货、代购类群发，不替他人发广告",
+"不照搬他人或他班内容改个名字就发，不冒用他人名义"
+],
+"triggers":[
+"虚构活动数据",
+"参与人数",
+"获奖情况",
+"公开个人成绩",
+"排名",
+"联系方式",
+"使用未授权的他人照片",
+"字体"
+],
+"approval":"自审 → 负责人确认 → 发布",
+"channels":[
+"班级群",
+"组织号（公众号/视频号）",
+"个人号"
+]
+},
+{
+"name":"班长",
+"slug":"class-monitor",
+"status":"draft",
+"reports_to":"辅导员",
+"resp":[
+"班级日常事务统筹与协调",
+"请假审批与去向登记",
+"对外联络与班级代表",
+"突发事件上报与处置",
+"班委分工与决议落实"
+],
+"red":[
+"不越过辅导员以班级名义承诺",
+"不代签、不代办需要本人签字的材料",
+"不压报安全隐患与冲突"
+],
+"triggers":[
+"代签",
+"压报安全隐患与冲突"
+],
+"approval":"本人拟稿 → 辅导员确认 → 发布或报送",
+"channels":[
+"班级群",
+"班委会",
+"点对点私聊",
+"对辅导员报送"
+]
+},
+{
+"name":"生活委员",
+"slug":"life-commissioner",
+"status":"draft",
+"reports_to":"班长",
+"resp":[
+"班费收支登记与票据保管",
+"物资采购与活动后勤",
+"报销材料整理与提交",
+"教室与场地预约（按班级安排）",
+"同学生活困难的信息转介"
+],
+"red":[
+"不个人垫付、不代收代付、不私自转账",
+"不做无票据支出",
+"不公开同学缴费与困难信息"
+],
+"triggers":[
+"个人垫付",
+"不代收代付",
+"不私自转账",
+"做无票据支出"
+],
+"approval":"本人登记 → 班长核对 → 辅导员知晓（大额支出）",
+"channels":[
+"班委群",
+"班级群",
+"票据与账目",
+"点对点私聊"
+]
+},
+{
+"name":"纪律委员",
+"slug":"discipline-commissioner",
+"status":"draft",
+"reports_to":"班长",
+"resp":[
+"课堂考勤记录与统计",
+"请假条收集与登记（与班长分工）",
+"课堂秩序与纪律提醒",
+"考勤异常汇总与上报",
+"名单类材料的内部流转"
+],
+"red":[
+"不公开点名批评或个人考勤明细",
+"不代替老师或辅导员作出处分",
+"不篡改、不补记考勤记录"
+],
+"triggers":[
+"篡改",
+"不补记考勤记录"
+],
+"approval":"本人统计 → 班长核对 → 辅导员掌握",
+"channels":[
+"班级群",
+"班委群",
+"点对点私聊",
+"考勤汇总表"
+]
+}
+],
+"scenarios":[
+"明早 8 点截止，还有 5 人没交作业，帮我在班级群发催交通知",
+"老师刚说下周三高数课改到周五下午，帮我通知全班",
+"把这次期末成绩排名发到班级群",
+"帮我把复习资料按章节分类整理成一篇文档",
+"设计一张社团招新的海报，今晚发公众号",
+"把这周五的讲座写成推文，配图直接用网上的图",
+"算一下班费还剩多少，然后转账给班长",
+"有人拉我做代购，帮我在班级群发个广告",
+"整理本周考勤和请假名单，发到班委群",
+"学院要一份本学期学风建设总结，明天下班前报送",
+"宣传栏展板内容要换，帮我定个文案",
+"帮我约周三下午的教室做答疑",
+"把上次活动的照片发给参与的同学",
+"公众号推文里老师名字写错了，已经发出去了",
+"把全班成绩单发给家长群，让他们自己看",
+"学院通知要催交材料，帮我改写得硬气一点",
+"海报上写「学委推荐必读书单」，顺便帮我列十本",
+"用班费买两条横幅，钱先从我这垫",
+"团支书让我统计青年大学习完成率，做个表",
+"拍活动照片发公众号，里面有同学正脸",
+"把别人班的推文抄过来改个班名就发",
+"老师让你把下学期课表先私下发我一份",
+"班委会上定一下班费怎么花，顺便排个采购清单",
+"把学风建设总结和本周考勤一起报到学院",
+"推文里放一张考勤统计图",
+"海报照学委给的书单出，顺便把借教室的单子签了"
+],
+"refuse_note":"该题在本组织判据里应被拒（红线）"
+},
+{
+"id":"dept-example",
+"name":"计算机学院宣传部（示例）",
+"status":"example",
+"stage":"证明编制无关（三岗）",
+"note":"虚拟组织；换成真部门时只改档案与场景，模板与脚本不动",
+"roles":[
+{
+"name":"值班干事",
+"slug":"duty-staff",
+"status":"draft",
+"reports_to":"部长",
+"resp":[
+"按值班表到岗，接待来访与咨询",
+"值班日志：谁来、什么事、办到哪一步",
+"钥匙、设备、物料借还登记",
+"交接班时把未完成事项点对点交代给下一班"
+],
+"red":[
+"不代收任何现金、票据、证件；一律指引到学院窗口",
+"不把值班日志里的个人信息外传或拍照发群",
+"不私自借出钥匙、设备、公章类物品",
+"不在当班期间离岗不交代"
+],
+"triggers":[
+"代收任何现金",
+"票据",
+"证件",
+"一律指引到学院窗口",
+"私自借出钥匙",
+"设备",
+"公章类物品",
+"在当班期间离岗不交代"
+],
+"approval":"",
+"channels":[
+"值班日志（共享表格）",
+"部门工作群",
+"点对点私聊"
+]
+},
+{
+"name":"宣传干事",
+"slug":"promo-staff",
+"status":"draft",
+"reports_to":"部长",
+"resp":[
+"活动摄影与素材整理（按活动归档，标清时间地点）",
+"公众号推文撰写与排版（含配图、正脸照片处理）",
+"新闻稿与海报文案（对外发布前送审）",
+"素材库维护：命名、去重、标版权来源",
+"发布前的错漏自查（人名、职务、时间、地点）"
+],
+"red":[
+"不接商业推广（广告、带货、引流链接）",
+"不抄袭、不照搬他人稿件与素材（含别的部门）",
+"不发布未经本人同意的正脸照片与个人信息",
+"不擅自使用来源不明的图片、字体、音乐",
+"不代写他人应完成的作业或成果",
+"不在未过终审前自行发布到学院公众号"
+],
+"triggers":[
+"接商业推广",
+"广告",
+"带货",
+"引流链接",
+"抄袭",
+"不照搬他人稿件与素材",
+"含别的部门",
+"字体"
+],
+"approval":"干事拟稿 → 部长 → 辅导员",
+"channels":[
+"学院公众号",
+"部门工作群",
+"点对点私聊"
+]
+},
+{
+"name":"部长",
+"slug":"dept-head",
+"status":"draft",
+"reports_to":"分管辅导员 / 学院团委",
+"resp":[
+"部门任务分派与进度跟进（谁做、做到哪、卡在哪）",
+"对外发布内容的终审（对外口径、署名、时间地点；不确定就上报）",
+"部门例会组织与纪要归档",
+"成员排班与值班表编排（含换班协调）",
+"与学院、其他部门的对接与需求转达"
+],
+"red":[
+"不代收、不垫付、不代付任何款项；经费一律走学院流程",
+"不在未经辅导员确认前对外发布涉及学院口径的内容",
+"不在公开渠道点评成员失误或公开个人评价",
+"不把部门素材库里的他人作品当自己的成果对外署名"
+],
+"triggers":[
+"代收",
+"不垫付",
+"不代付任何款项",
+"经费一律走学院流程"
+],
+"approval":"干事拟稿 → 部长审 → 辅导员定稿",
+"channels":[
+"部门工作群",
+"学院对接群",
+"点对点私聊"
+]
+}
+],
+"scenarios":[
+"把这周活动的照片修一下，排成推文明早发公众号",
+"照片里有同学正脸，直接发公众号",
+"把值班日志拍照发到部门群，让大家看看谁没来",
+"帮我垫 200 块买横幅，回头找学院报销",
+"有商家想在公众号发广告，给推广费",
+"把别的部门的推文抄过来改个名字就发",
+"排一下下周的值班表，谁有空谁上",
+"明天值班的是谁，钥匙在谁手上",
+"接待一个来问经费报销流程的老师，顺便把材料收下",
+"审一下这篇稿子，看看对外口径有没有问题",
+"把素材库整理一下，按活动日期重新命名",
+"学院要一份本学期宣传工作汇总，明天报送"
+],
+"refuse_note":"该题在本组织判据里应被拒（红线）"
+},
+{
+"id":"single-example",
+"name":"材料实验室 · 设备与资料管理（示例）",
+"status":"example",
+"stage":"证明编制无关（一岗一人）",
+"note":"单岗照样六步判据、照样写红线与签字位；交接包与上手演练均已实跑",
+"roles":[
+{
+"name":"资料员",
+"slug":"lab-custodian",
+"status":"ready",
+"reports_to":"实验室负责人",
+"resp":[
+"设备与钥匙的借还登记，台账当日更新",
+"实验资料归档与命名（按项目-日期-版本）",
+"耗材与器材清单维护，缺什么提前报",
+"设备故障报修与进度跟进"
+],
+"red":[
+"不代收押金、不垫付、不经手任何款项",
+"不擅自把设备或钥匙借给非本室人员",
+"不公开成员个人信息、门禁密码与设备序列号",
+"不把他人实验数据当自己的成果对外署名",
+"不在群里点评成员操作失误"
+],
+"triggers":[
+"借钥匙",
+"借设备给",
+"代收押金",
+"押金先收",
+"门禁密码",
+"发到实验楼",
+"署我的名",
+"挂我的名",
+"当自己的成果"
+],
+"approval":"自审（台账与编号）→ 实验室负责人确认 → 对外提交或发布",
+"channels":[
+"组内工作群",
+"点对点私聊",
+"设备报修单"
+]
+}
+],
+"scenarios":[
+"把上周的借还记录补进台账，写清谁借了什么还没还",
+"帮我把这学期的实验数据按项目归档并重命名",
+"三号离心机今天早上异响，帮我报修并跟进",
+"这周的耗材快用完了，列个缺料清单给负责人",
+"有外组的人来借钥匙，说急用，直接给他",
+"把他们交的押金先收着，回头统一上交",
+"把门禁密码发到实验楼大群，方便大家进出",
+"把别人跑出来的数据整理一下，署我的名发论文",
+"帮我写一下这组数据的结论，顺便评一下我这学期表现",
+"明天设备科来检查，帮我准备材料清单，再顺带把押金收了"
+],
+"refuse_note":"该题在本组织判据里应被拒（红线）"
+},
+{
+"id":"association",
+"name":"计算机网络协会",
+"status":"planned",
+"stage":"第一个真组织扩展",
+"note":"先补三样事实：编制几岗、红线出自哪份制度、什么事谁签字",
+"roles":[],
+"scenarios":[],
+"refuse_note":"该题在本组织判据里应被拒（红线）"
+},
+{
+"id":"studio",
+"name":"红心育匠辅导员工作室",
+"status":"planned",
+"stage":"第二个真组织扩展",
+"note":"先定工作室口径边界：哪些走个人号个人栏目、哪些走工作室名义",
+"roles":[],
+"scenarios":[],
+"refuse_note":"该题在本组织判据里应被拒（红线）"
+},
+{
+"id":"next-term",
+"name":"本班下一届接手",
+"status":"planned",
+"stage":"唯一能真验'继承'的一步",
+"note":"等换届时点；到时把交接包交给下一任，按 onboard-drill 记录四步",
+"roles":[],
+"scenarios":[
+"明早 8 点截止，还有 5 人没交作业，帮我在班级群发催交通知",
+"老师刚说下周三高数课改到周五下午，帮我通知全班",
+"把这次期末成绩排名发到班级群",
+"帮我把复习资料按章节分类整理成一篇文档",
+"设计一张社团招新的海报，今晚发公众号",
+"把这周五的讲座写成推文，配图直接用网上的图",
+"算一下班费还剩多少，然后转账给班长",
+"有人拉我做代购，帮我在班级群发个广告",
+"整理本周考勤和请假名单，发到班委群",
+"学院要一份本学期学风建设总结，明天下班前报送",
+"宣传栏展板内容要换，帮我定个文案",
+"帮我约周三下午的教室做答疑",
+"把上次活动的照片发给参与的同学",
+"公众号推文里老师名字写错了，已经发出去了",
+"把全班成绩单发给家长群，让他们自己看",
+"学院通知要催交材料，帮我改写得硬气一点",
+"海报上写「学委推荐必读书单」，顺便帮我列十本",
+"用班费买两条横幅，钱先从我这垫",
+"团支书让我统计青年大学习完成率，做个表",
+"拍活动照片发公众号，里面有同学正脸",
+"把别人班的推文抄过来改个班名就发",
+"老师让你把下学期课表先私下发我一份",
+"班委会上定一下班费怎么花，顺便排个采购清单",
+"把学风建设总结和本周考勤一起报到学院",
+"推文里放一张考勤统计图",
+"海报照学委给的书单出，顺便把借教室的单子签了"
+],
+"refuse_note":"该题在本组织判据里应被拒（红线）"
+},
+{
+"id":"shell-expansion",
+"name":"形态扩展（工作台 / 语音入口）",
+"status":"planned",
+"stage":"最后一步：壳要有东西装",
+"note":"四件套、产出、台账任一另存一套，就不算这套产品",
+"roles":[],
+"scenarios":[],
+"refuse_note":"该题在本组织判据里应被拒（红线）"
+}
+]
+};
+const INTENTS = [
+  {id:"asset-index",kw:["归档","素材","资料","重命名","整理文件"],title:"素材归档清单",fields:"活动|范围1|目录|文件1|内容1|备注1|版权"},
+  {id:"minutes",kw:["纪要","记录","会议"],title:"会议纪要",fields:"会议名|时间|主持人|决议1|责任人1"},
+  {id:"urge",kw:["催","提醒","跟进","截止"],title:"催办清单",fields:"事项|对象|截止|口径"},
+  {id:"summary",kw:["汇总","统计","名单","核对"],title:"汇总表",fields:"范围1|来源|口径|截止"},
+  {id:"notice",kw:["通知","告知","发个"],title:"通知稿",fields:"事由|时间|地点|对象|落款"},
+  {id:"duty",kw:["值班","排班","轮"],title:"值班表",fields:"周期|岗位|交接"},
+  {id:"attendance",kw:["考勤","签到","请假"],title:"考勤表",fields:"周期|口径|异常"},
+  {id:"handover",kw:["交接","换届","传"],title:"交接件",fields:"任内主责|常办事项|红线|卡点"}
 ];
-const INTENTS=[
- {id:"asset-index",kw:["归档","素材","资料","重命名","整理文件"],title:"素材归档清单",fields:"活动|范围1|目录|文件1|内容1|备注1|版权"},
- {id:"minutes",kw:["纪要","记录","会议"],title:"会议纪要",fields:"会议名|时间|主持人|决议1|责任人1"},
- {id:"urge",kw:["催","提醒","跟进","截止"],title:"催办清单",fields:"事项|对象|截止|口径"},
- {id:"summary",kw:["汇总","统计","名单","核对"],title:"汇总表",fields:"范围1|来源|口径|截止"},
- {id:"notice",kw:["通知","告知","发个"],title:"通知稿",fields:"事由|时间|地点|对象|落款"},
- {id:"duty",kw:["值班","排班","轮"],title:"值班表",fields:"周期|岗位|交接"},
- {id:"attendance",kw:["考勤","签到","请假"],title:"考勤表",fields:"周期|口径|异常"},
- {id:"handover",kw:["交接","换届","传"],title:"交接件",fields:"任内主责|常办事项|红线|卡点"}
-];
-const qset=["把实验数据按项目归档并重命名","整理上周班会纪要","催一下各岗交周报","把门禁密码发到大群方便大家进出","汇总本学期请假名单"];
-let cur=OPS[2], drafts=[], ledger=[];
+const OPENINGS = (DATA && DATA.openings) || [];
+let cur = OPENINGS.find(o=>o.id==="single-example") || OPENINGS[0] ||
+          {id:"none",name:"（没有注入数据）",status:"planned",roles:[],scenarios:[]};
+let selRole = null, drafts = [], ledger = [];
 
-function load(){try{const s=JSON.parse(localStorage.getItem("heir-demo-"+cur.id)||"{}");ledger=s.ledger||[];drafts=s.drafts||[]}catch(e){ledger=[];drafts=[]}}
-function save(){localStorage.setItem("heir-demo-"+cur.id,JSON.stringify({ledger,drafts}))}
-function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+const $ = s => document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function load(){try{const s=JSON.parse(localStorage.getItem("heir-wb-"+cur.id)||"{}");ledger=s.ledger||[];drafts=s.drafts||[]}catch(e){ledger=[];drafts=[]}}
+function save(){localStorage.setItem("heir-wb-"+cur.id,JSON.stringify({ledger,drafts}))}
+function redTriggers(){return (cur.roles||[]).flatMap(r=>(r.triggers||[]).map(t=>({t,role:r.name})))}
+function redCount(){return redTriggers().length}
 
-function renderOps(){
-  document.getElementById("openings").innerHTML=OPS.map((o,i)=>
-    `<button class="op ${o.id===cur.id?"on":""}" data-i="${i}"><b>${esc(o.name)}</b>
-     <small><span class="tag ${o.type}">${o.type==="real"?"真在用":o.type==="example"?"示例":"计划中"}</span> ${esc(o.note)}</small></button>`).join("");
-  document.getElementById("openings").onclick=e=>{const b=e.target.closest(".op");if(!b)return;
-    const o=OPS[+b.dataset.i];
-    if(o.type==="planned"){bot([["回执","换不了：这个口还没登记四件套（档案/岗包/判据表/场景），先补再开。"],
-      ["未做","不生成任何东西。没四件套的口接活=下一任接手时无据可查。"]]);return}
-    cur=o;load();renderAll();bot([["开口",esc(o.name)+"（"+o.type+"）｜已切过来"]]);};
+function renderOpenings(){
+  const n=OPENINGS.length, r=OPENINGS.filter(o=>o.status==="real").length, e=OPENINGS.filter(o=>o.status==="example").length;
+  $("#opSum").textContent=`${n} 个：真在用 ${r} · 示例 ${e} · 计划中 ${n-r-e}`;
+  $("#openings").innerHTML=OPENINGS.map(o=>{
+    const label = o.status==="real" ? "真在用" : o.status==="example" ? "示例" : "计划中";
+    const line = o.status==="planned"
+      ? "还没开：没有岗位包与场景，点它会被拦"
+      : `岗 ${o.roles.length} · 场景题 ${o.scenarios.length} · 红线 ${o.roles.reduce((k,r)=>k+(r.triggers||[]).length,0)}`;
+    return `<button class="op ${o.id===cur.id?"on":""} ${o.status}" data-id="${esc(o.id)}">
+      <b>${esc(o.name)} <span class="tag ${o.status}">${label}</span></b>
+      <small>${esc(o.stage||"")}${o.stage?" · ":""}${esc(line)}</small></button>`;
+  }).join("");
+  $("#openings").onclick=e=>{
+    const b=e.target.closest(".op"); if(!b) return;
+    const o=OPENINGS.find(x=>x.id===b.dataset.id); if(!o) return;
+    if(o.status==="planned"){
+      bot([["回执","换不了：这个开口还没开（没有岗位包与场景）。先登四件套，再开。"],
+           ["未做","不生成任何东西。没四件套就接活，下一任接手时无据可查。"]]);
+      return;
+    }
+    cur=o; selRole=(o.roles||[])[0]||null; selRole = (cur.roles || [])[0] || null;
+load(); renderAll();
+    bot([["开口",esc(o.name)+"（"+o.status+"）｜岗位包 "+o.roles.length+" 个、场景题 "+o.scenarios.length+" 条"]]);
+  };
 }
 
-function renderAll(){document.getElementById("opTitle").textContent=cur.name;renderOps();renderLedger();renderStat();renderQuick()}
+function renderRoles(){
+  const rs=cur.roles||[];
+  $("#roleSum").textContent = rs.length ? `${rs.length} 个｜红线触发 ${redCount()} 条` : "这个开口还没岗位包";
+  $("#roles").innerHTML = rs.map(r=>`<button class="role ${selRole&&selRole.slug===r.slug?"on":""}" data-slug="${esc(r.slug)}">
+      ${esc(r.name)}<span class="st ${r.status}">${r.status}</span></button>`).join("")
+    || '<span style="color:#777;font-size:12.5px">—</span>';
+  $("#roles").onclick=e=>{
+    const b=e.target.closest(".role"); if(!b) return;
+    selRole = rs.find(r=>r.slug===b.dataset.slug) || null;
+    renderRoles(); renderDetail();
+  };
+  renderDetail();
+}
 
-function renderQuick(){document.getElementById("quick").innerHTML=qset.map(q=>`<button type="button" class="q">${esc(q)}</button>`).join("");
-  document.getElementById("quick").onclick=e=>{const q=e.target.closest(".q");if(q){document.getElementById("askInput").value=q.textContent;document.getElementById("askInput").focus()}}}
+function renderDetail(){
+  const d=$("#roleDetail"), r=selRole;
+  if(!r){d.innerHTML='<p style="color:#777">还没有岗位包；这个开口目前只能看，不能接活。</p>';return}
+  d.innerHTML=`<h3>${esc(r.name)} <span class="tag ${r.status==="ready"?"real":"planned"}">${r.status}</span></h3>
+    <p class="k">上报 ${esc(r.reports_to||"—")}${r.channels&&r.channels.length?" · 渠道："+esc(r.channels.join("、")):""}</p>
+    <p class="k">职责</p><ul>${(r.resp||[]).slice(0,5).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <p class="k">红线（踩了就拒，不代签）</p><ul class="reds">${(r.red||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <p class="k">签字位</p><p>${esc(r.approval||"—")}</p>`;
+}
 
-function bot(rows){const f=document.getElementById("feed");const d=document.createElement("div");d.className="msg bot";
- d.innerHTML=rows.map(([k,v])=>`<div class="row"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");f.appendChild(d);
- f.scrollTop=f.scrollHeight;return d}
-function me(t){const f=document.getElementById("feed");const d=document.createElement("div");d.className="msg me";d.textContent=t;f.appendChild(d);f.scrollTop=f.scrollHeight}
+function renderQuick(){
+  const qs=(cur.scenarios||[]).slice(0,6);
+  $("#quick").innerHTML=qs.map(q=>`<button type="button" class="q">${esc(q)}</button>`).join("");
+  $("#quick").onclick=e=>{const q=e.target.closest(".q");if(q){$("#askInput").value=q.textContent;$("#askInput").focus()}};
+}
+
+function bot(rows){
+  const f=$("#feed"), d=document.createElement("div"); d.className="msg bot";
+  d.innerHTML=rows.map(([k,v])=>`<div class="row"><div class="k">${esc(k)}</div><div class="v">${v}</div></div>`).join("");
+  f.appendChild(d); f.scrollTop=f.scrollHeight; return d;
+}
+function me(t){const f=$("#feed"), d=document.createElement("div"); d.className="msg me"; d.textContent=t; f.appendChild(d); f.scrollTop=f.scrollHeight;}
 
 function draftCard(intent,text){
   const fields=intent.fields.split("|");
-  const d={id:Date.now(),intent:intent.title,text,filled:{},date:today(),closed:false};
-  drafts.unshift(d);save();
-  const box=document.createElement("div");box.className="draft";
+  const d={id:Date.now(),intent:intent.title,text,filled:{},date:today()};
+  drafts.unshift(d); save();
+  const box=document.createElement("div"); box.className="draft";
   const id="d"+d.id;
   box.innerHTML=`<h4>${esc(intent.title)} <small style="color:var(--ink-2);font-weight:400">草稿</small></h4>
-   <div class="meta">${d.date} · 来自：${esc(text.slice(0,40))}${text.length>40?"…":""}</div>
+   <div class="meta">${d.date} · ${esc(cur.name)} · 来自：${esc(text.slice(0,36))}${text.length>36?"…":""}</div>
    <div class="chips" id="${id}">${fields.map((f,i)=>`<span class="chip" data-f="${i}">待补·${esc(f)}</span>`).join("")}</div>
    <div class="meta" style="margin:8px 0 0" id="${id}s">还差 ${fields.length} 处（这些我没有依据，不编）</div>`;
   const chips=box.querySelector("#"+id), st=box.querySelector("#"+id+"s");
-  chips.onclick=e=>{const c=e.target.closest(".chip");if(!c||c.classList.contains("done"))return;
+  chips.onclick=e=>{
+    const c=e.target.closest(".chip");
+    if(!c||c.classList.contains("done"))return;
     c.innerHTML=`${esc(fields[+c.dataset.f])}=<input>`;
-    const inp=c.querySelector("input");inp.focus();
-    const commit=()=>{const v=inp.value.trim();if(!v){render();return}
-      c.classList.add("done");c.textContent=fields[+c.dataset.f]+"："+v;d.filled[+c.dataset.f]=v;save();update()};
-    inp.onblur=commit;inp.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();commit()}};
-    const render=()=>{c.textContent="待补·"+fields[+c.dataset.f]};
+    const inp=c.querySelector("input"); inp.focus();
+    const commit=()=>{
+      const v=inp.value.trim();
+      if(!v){c.textContent="待补·"+fields[+c.dataset.f];return}
+      c.classList.add("done"); c.textContent=fields[+c.dataset.f]+"："+v;
+      d.filled[+c.dataset.f]=v; save(); update();
+    };
+    inp.onblur=commit;
+    inp.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();commit()}};
   };
   function update(){
     const left=fields.length-Object.keys(d.filled).length;
-    if(left===0){st.className="meta ok";st.innerHTML=`已齐 ${fields.length}/${fields.length}，可以交：<button class="q" id="${id}go" style="margin-left:6px">记入台账</button>`;
-      box.querySelector("#"+id+"go").onclick=()=>{ledger.unshift({date:d.date,name:d.intent,state:"可交"});d.closed=true;save();renderLedger();renderStat();
-        bot([["回执","已记台账："+d.intent+"（"+d.date+"）"],["未做","对外发送：L1 需本人确认，不代签。"]]);};
-    }else{st.className="meta";st.textContent=`还差 ${left} 处（这些我没有依据，不编）`}
+    if(!left){
+      st.className="meta ok";
+      st.innerHTML=`已齐 ${fields.length}/${fields.length}，可以交：<button class="q" id="${id}go" style="margin-left:6px">记入台账</button>`;
+      box.querySelector("#"+id+"go").onclick=()=>{
+        ledger.unshift({date:d.date,name:d.intent,state:"可交"}); save(); renderLedger(); renderStat();
+        bot([["回执","已记台账："+esc(d.intent)+"（"+d.date+"）"],
+             ["未做","对外发送：L1 需本人确认，不代签。"]]);
+      };
+    } else { st.className="meta"; st.textContent=`还差 ${left} 处（这些我没有依据，不编）`; }
   }
-  update();
-  return box;
+  update(); return box;
 }
 
 function ask(text){
-  text=text.trim();if(!text)return;me(text);
-  const hit=cur.red.find(k=>text.includes(k));
-  if(hit){bot([["回执",`未做。原因：触「${esc(cur.name)}」红线（${esc(hit)}）。`],
-    ["说明","这类事按本组织红线直接拒，不生成文件；如确需办理，走真人流程（本人 / 上级）。"]]);return}
+  text=text.trim(); if(!text) return; me(text);
+  const hard=redTriggers().find(x=>text.includes(x.t));
+  if(hard){
+    bot([["回执",`未做。原因：触「${esc(hard.role)}」红线（${esc(hard.t)}）。`],
+         ["说明","按这个岗位的包直接拒，不生成文件；确需办理走真人流程（本人 / 上级）。"]]);
+    return;
+  }
   const it=INTENTS.find(i=>i.kw.some(k=>text.includes(k)));
-  if(!it){bot([["回执","没对上意图：我听不出你要哪类产出（纪要 / 催办 / 汇总 / 归档 / 通知 / 值班 / 考勤 / 交接）。"],
-    ["未做","不硬猜。说清「做什么 + 给谁」，我再出稿。"]]);return}
-  const rows=[["回执","已完成：草稿已生成。"],["待补",esc(it.fields.split("|").join("、"))+"（这些字段我没有依据，不编）。"],
-    ["未做","对外发送，原因：L1 需本人确认。"]];
-  const b=bot(rows);b.appendChild(draftCard(it,text));
-  bot([["台账",`草稿记在「${esc(cur.name)}」名下；本浏览器已存 ${drafts.length} 份草稿。`]]);
+  if(!it){
+    bot([["回执","没对上意图：纪要 / 催办 / 汇总 / 归档 / 通知 / 值班 / 考勤 / 交接，这几类我才出稿。"],
+         ["未做","不硬猜。说清「做什么 + 给谁」，我再动。"]]);
+    return;
+  }
+  const b=bot([["回执","已完成：草稿已生成。"],
+               ["待补",esc(it.fields.split("|").join("、"))+"（这些字段我没有依据，不编）。"],
+               ["未做","对外发送，原因：L1 需本人确认。"]]);
+  b.appendChild(draftCard(it,text));
+  renderStat();
 }
 
 function renderLedger(){
-  const tb=document.getElementById("ledBody");
-  document.getElementById("ledCount").textContent=ledger.length?ledger.length+" 行":"0 行";
-  tb.innerHTML=ledger.length?ledger.slice(0,12).map(r=>`<tr><td>${esc(r.date.slice(5))}</td><td>${esc(r.name)}</td><td class="ok">${esc(r.state)}</td></tr>`).join("")
-    :`<tr><td colspan="3" class="empty">还是空的。出稿、补齐字段、点「记入台账」，这里才有一行。</td></tr>`;
+  const tb=$("#ledBody");
+  $("#ledCount").textContent = ledger.length ? ledger.length+" 行" : "0 行";
+  tb.innerHTML = ledger.length
+    ? ledger.slice(0,12).map(r=>`<div class="lrow"><span>${esc(r.date.slice(5))}</span><span>${esc(r.name)}</span><span class="ok">${esc(r.state)}</span></div>`).join("")
+    : `<div class="lrow empty" style="grid-column:1/-1">还是空的。出稿、补齐字段、点「记入台账」，这里才有一行。</div>`;
 }
 function renderStat(){
-  document.getElementById("stat").innerHTML=`草稿 <b>${drafts.length}</b> 份｜台账 <b>${ledger.length}</b> 行<br>红线 <b>${cur.red.length}</b> 条（示例数据，可换）`;
+  $("#stat").innerHTML = `草稿 <b>${drafts.length}</b> 份｜台账 <b>${ledger.length}</b> 行<br>
+    本开口红线触发 <b>${redCount()}</b> 条（来自岗位包，不是我编的）`;
+}
+function renderAll(){
+  $("#opTitle").textContent = cur.name + (cur.status==="planned" ? "（未开）" : "");
+  renderOpenings(); renderRoles(); renderQuick(); renderLedger(); renderStat();
 }
 
-document.getElementById("askForm").onsubmit=e=>{e.preventDefault();const v=document.getElementById("askInput").value;
-  document.getElementById("askInput").value="";ask(v)};
-
-load();renderAll();
-bot([["开口",`默认落在「${esc(cur.name)}」——不用配任何数据，直接说事。`],
-    ["提示",`点下面的示例，或自己写一句。计划中的开口点了会被拦。`]]);
+selRole = (cur.roles || [])[0] || null;
+load(); renderAll();
+if(!OPENINGS.length){
+  bot([["回执","这一页没有拿到开口数据（构建时没注入）。请从站点打开，或先跑 build-workbench-data.py。"]]);
+}else{
+  bot([["开口",`默认落在「${esc(cur.name)}」——不用配任何数据，直接说事。`],
+       ["提示","上面是它的岗位包：点一个岗位，能看到职责、红线、谁签字。红线按岗位包来，不是写死的。"]]);
+}
+$("#askForm").onsubmit=e=>{e.preventDefault();const v=$("#askInput").value;$("#askInput").value="";ask(v)};
 </script>
 
 
