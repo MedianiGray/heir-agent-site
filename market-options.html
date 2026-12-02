@@ -161,7 +161,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 </aside>
 <main id="main">
 <h1 id="情报学习-市面方案怎么选-2026-12-02-核对版">情报学习：市面方案怎么选（2026-12-02 核对版）</h1>
-<details class="toc" open><summary>本页目录<em>5 节</em></summary><a href="#一-开发向-造-agent-的工具">一、开发向：造 Agent 的工具</a><a href="#二-应用向-直接干活的桌面-agent">二、应用向：直接干活的桌面 Agent</a><a href="#三-真正要学的四件事">三、真正要学的四件事</a><a href="#四-保留的一个有用框架">四、保留的一个有用框架</a><a href="#五-模型训练侧-minimind-与我们不同层-只借可复现这一条">五、模型训练侧：MiniMind（与我们不同层，只借可复现这一条）</a></details>
+<details class="toc" open><summary>本页目录<em>6 节</em></summary><a href="#一-开发向-造-agent-的工具">一、开发向：造 Agent 的工具</a><a href="#二-应用向-直接干活的桌面-agent">二、应用向：直接干活的桌面 Agent</a><a href="#三-真正要学的四件事">三、真正要学的四件事</a><a href="#四-保留的一个有用框架">四、保留的一个有用框架</a><a href="#五-模型训练侧-minimind-与我们不同层-只借可复现这一条">五、模型训练侧：MiniMind（与我们不同层，只借可复现这一条）</a><a href="#六-执行层三条路线-本地运行栈-2026-12-03-核对">六、执行层三条路线 + 本地运行栈（2026-12-03 核对）</a></details>
 <blockquote><p>来源：一份外部梳理（开发向 LangGraph / Dify / CrewAI / Coze；应用向 WorkBuddy / ToDesk AI / Kimi Work / AiPy）。<br>本文不照单全收：每条按 <strong>【事实】可核 / 【推论】我的判断 / 【评价】价值判断</strong> 三档分开，未核的写明。</p></blockquote>
 <h2 id="一-开发向-造-agent-的工具">一、开发向：造 Agent 的工具</h2>
 <div class="tw"><table><thead><tr><th scope="col">方案</th><th scope="col">定位（事实）</th><th scope="col">核对状态</th><th scope="col">对我们的关系</th></tr></thead><tbody><tr><td>LangGraph</td><td>图结构编排框架，状态、条件分支、循环显式建模</td><td>事实成立，版本细节未核</td><td>不选它做底座：我们走 MCP + 技能目录，不绑框架</td></tr><tr><td>Dify</td><td>低代码平台，拖拽编排、知识库、工作流</td><td>事实成立</td><td>同上；它是"平台"，我们是"包"，不在一个层</td></tr><tr><td>CrewAI</td><td>以角色/团队为单位的多智能体编排</td><td>事实成立</td><td>它的"角色"概念可借，但<strong>我们的角色带任期与签字位</strong>，它没有</td></tr><tr><td>Coze 扣子</td><td>零代码 Bot 平台，插件生态</td><td>事实成立</td><td>不进我们的技术链；它的插件是平台内格式，MCP 才是跨平台格式</td></tr></tbody></table></div>
@@ -177,7 +177,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <p>AiPy 由安全厂商知道创宇维护，模型生成代码本地执行。它的沙箱与权限边界值得对照我们 v0.78 的钩子设计；同时再次印证：模型写代码能绕过工具接口，shell 沙箱兜底不能省。</p>
 <ol><li><strong>框架与平台都在"造 Agent"，我们只做"装得进任何 Agent 的包"。</strong>【推论】</li></ol>
 <p>LangGraph、Dify、CrewAI、Coze 解决的是"怎么造"；我们解决"造出来之后，换人怎么接"。只要开口包坚持技能目录规范，这些生态换壳时都能读，不被任何一家绑死。</p>
-<details class="toc"><summary>其余 2 节<em>四、保留的一个有用框架 / 五、模型训练侧：MiniMind（与我们不同层，只借可复现这一条）</em></summary><h2 id="四-保留的一个有用框架">四、保留的一个有用框架</h2>
+<details class="toc"><summary>其余 3 节<em>四、保留的一个有用框架 / 五、模型训练侧：MiniMind（与我们不同层，只借可复现这一条） / 六、执行层三条路线 + 本地运行栈（2026-12-03 核对）</em></summary><h2 id="四-保留的一个有用框架">四、保留的一个有用框架</h2>
 <p>原文的二分法成立，收进来：<strong>执行型</strong>（ToDesk AI、WorkBuddy、AiPy）解决"动手"，<strong>对话型</strong>解决"问答"。继承者属于执行型，但执行边界由岗位包与 admission gate 决定，不由模型决定。</p>
 <h2 id="五-模型训练侧-minimind-与我们不同层-只借可复现这一条">五、模型训练侧：MiniMind（与我们不同层，只借可复现这一条）</h2>
 <blockquote><p>来源：外部整理稿。逐条核对后，<strong>事实 / 推论 / 评价</strong>分开；转述稿里三处说法未核到，已标出。</p></blockquote>
@@ -187,10 +187,22 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <ul><li><strong>“7.2 万星”</strong>：未核到。11-24 快照约 6.95 万（69,492），fork 约 9 千；数字随时间变，引用时以 GitHub 实时为准。</li><li><strong>“体积是 GPT-3 的 1/2700”</strong>：64M / 175B 算术上约 1/2734，但“参数比”不等于“权重体积比”，口径未核，不当事实写。</li><li><strong>“一键复现 Skill 打包版”</strong>：仓库有环境脚本、参数模板、本地 WebUI；“Skill 打包版”这个说法在官方资料里没见到，属转述加工。</li></ul>
 <h3 id="对继承者的三条判断-推论">对继承者的三条判断（推论）</h3>
 <ol><li><strong>不同层，不接训练链。</strong> MiniMind 解决“怎么造出一个小模型”；我们解决“模型换人之后怎么接得住”。我们不训练、不蒸馏，模型只做抽取/解释/归类提议。</li><li><strong>可复现这一条值得借。</strong> 它用 4,730 行 Python 把全链路摊开、一行命令复现；对应我们的非功能“可复现”——判据文本可断言、回归可重跑，不靠黑盒手感。</li><li><strong>离线小模型是一条后备路线。</strong> 64M 模型约 0.5GB、自带 OpenAI 兼容接口，意味着将来断网或密钥不到位时，抽取/归类提议可以先接本地小模型兜底；但<strong>判据仍在工具里</strong>，模型换大换小都不改这条边界。</li></ol>
-<blockquote><p>个人侧备注：这是吃透 LLM 底层的教学项目，适合个人备赛与技术积累；按既定口径，个人折腾产物不进班级门户仓库，只在本情报档留一条对照。</p></blockquote></details>
+<blockquote><p>个人侧备注：这是吃透 LLM 底层的教学项目，适合个人备赛与技术积累；按既定口径，个人折腾产物不进班级门户仓库，只在本情报档留一条对照。</p></blockquote>
+<h2 id="六-执行层三条路线-本地运行栈-2026-12-03-核对">六、执行层三条路线 + 本地运行栈（2026-12-03 核对）</h2>
+<blockquote><p>来源：一份转述稿（CLI-Anything、Ollama、Hermes Agent、Pi、OpenJarvis、NemoClaw、最小 Python 实现）。核对后：两条属实且有价值，三条未核到，一处数字对不上。</p></blockquote>
+<h3 id="6-1-cli-anything-把软件变成-可断言接口-这条最对我们胃口">6.1 CLI-Anything：把软件变成"可断言接口"，这条最对我们胃口</h3>
+<div class="tw"><table><thead><tr><th scope="col">项</th><th scope="col">核对结果</th></tr></thead><tbody><tr><td>出身</td><td>港大 HKUDS（数据智能实验室，同团队做过 RAG-Anything），Apache-2.0，Python。<strong>事实</strong></td></tr><tr><td>做法</td><td>分析软件能力 → 生成 CLI 外壳 → Agent 用命令操作；另建 CLI-Hub 注册表/包管理器，已有外壳可直接装（<code>pip install cli-anything-hub</code>）。<strong>事实</strong></td></tr><tr><td>规模</td><td>官方页写 40+ CLI 工具、2,461+ 测试；Star 数在不同快照里从 2k+ 到 4.9 万不等，转述稿的"6.9 万、趋势第 3、v0.4.0"<strong>未核到</strong>，不引用</td></tr><tr><td>"CLI-Matrix 一句话拼多软件工作流"</td><td><strong>未核到</strong>，官方口径是 CLI-Hub 注册表；转述稿疑似把规划中的功能当已发布</td></tr></tbody></table></div>
+<p><strong>对我们的判断（推论）</strong>：CLI 外壳比 GUI 点击更适合继承——命令是可复制、可 diff、可回归的文本，鼠标轨迹不是。所以开口包里的"动作"应<strong>优先 CLI 化</strong>，GUI 自动化只作兜底。这和我们"判据可断言"是同一条思路的延伸。</p>
+<h3 id="6-2-本地运行栈-模型-助手-编码-教学四层">6.2 本地运行栈：模型、助手、编码、教学四层</h3>
+<div class="tw"><table><thead><tr><th scope="col">层</th><th scope="col">方案</th><th scope="col">核对</th></tr></thead><tbody><tr><td>模型运行</td><td>Ollama：<code>ollama run qwen2.5:7b</code>，一键拉取运行</td><td>事实（通用）</td></tr><tr><td>通用常驻助手</td><td>Hermes Agent（Nous Research）：一行脚本安装，内置学习循环、可自建技能，支持 Linux/macOS/WSL2/Termux</td><td>事实；"5.28 万星"未核到</td></tr><tr><td>编码专用</td><td>Pi（<code>@mariozechner/pi-coding-agent</code>）配 <code>qwen2.5-coder:7b</code></td><td>本轮机型与包名未核，标待验</td></tr><tr><td>企业治理</td><td>NemoClaw（NVIDIA）：开源参考栈，把 Hermes / LangChain Deep Agents / OpenClaw 与 OpenShell 安全运行时、Nemotron 模型打包，一条命令起一个受治理的常驻助手；带运行时控制、模型路由、策略执行、可观测</td><td>事实（NVIDIA 官网/文档）</td></tr><tr><td>教学最小实现</td><td>PyTorch + Transformers 手写工具调用循环</td><td>事实，属教学范例</td></tr></tbody></table></div>
+<p><strong>未核到的一条</strong>：转述稿说"OpenJarvis 是斯坦福开源的本地个人 AI 框架"。没有找到可核来源，暂不收录，避免把"名校背书"当事实。</p>
+<h3 id="6-3-三处要守住的边界-评价-推论">6.3 三处要守住的边界（评价 + 推论）</h3>
+<ol><li><strong>"自学习、自建技能"是双刃。</strong> Hermes 把技能自动增长当卖点；在我们的场景里，模型自建的可执行技能等于不可审计的权限扩张。规则不变：模型可以提议技能，但<strong>只能进 pending 池，必须人审后入包</strong>。</li><li><strong>NemoClaw 的交付形态值得学，模型栈不必接。</strong> "一条命令起一个受治理的常驻助手"正是我们缺的那半步体感；它的三层（运行时控制 / 策略执行 / 可观测）恰好对应我们的 L0–L3、红线拦截、双账。可对标，不必换底座。</li><li><strong>本地栈只作后备。</strong> 断网或密钥不到位时，Ollama + 小模型可顶"抽取/归类提议"这一段；判据仍在 <code>heir_judge</code>，模型换谁都不动边界。</li></ol>
+<h3 id="6-4-由此改两处">6.4 由此改两处</h3>
+<ul><li>工具层补一条：<strong>桌面软件动作优先走 CLI 外壳（CLI-Anything 式），GUI 自动化仅兜底</strong>；外壳生成物进仓库、进回归，不进对话。</li><li>路线图 v0.82 增一项：<code>heir-mcp</code> 增加"CLI 外壳注册表"读取（只登记命令与参数白名单，不执行生成）。</li></ul></details>
 <div class="pager"><a href="roadmap-v1.html">← 路线图 v1.0（通壳到五关）</a><a href="routing.html">多岗位路由 →</a></div>
 <footer>
-  最近更新：<time datetime="2026-12-02">2026-12-02</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
+  最近更新：<time datetime="2026-12-03">2026-12-03</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
 </footer>
 </main>
 </div>

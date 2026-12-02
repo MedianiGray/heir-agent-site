@@ -177,7 +177,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <h3 id="v0-81-开口包外装演练-跨壳一致性">v0.81 · 开口包外装演练（跨壳一致性）</h3>
 <ul><li>交付：<code>deploy/scripts/install-skill.py</code>（把 <code>skills/&lt;开口&gt;/&lt;岗位&gt;</code> 复制到目标壳的技能目录，<code>--target claude|codex|workbuddy|dsh</code>）；<code>docs/外装指南.md</code>。</li><li>验收：同一份包在两家壳里读到的红线条数与触发词完全一致；不一致即失败。</li><li>依据：Codex 支持仓库级 <code>.codex/skills</code>；Agent Skills 目录规范。</li></ul>
 <h3 id="v0-82-主动面-到点自己开口-可选-最后做">v0.82 · 主动面：到点自己开口（可选，最后做）</h3>
-<ul><li>交付：<code>scheduler.py</code>（只做"到点提醒/到点收数"，不代替人签字）；接 cron。</li><li>验收：每周一 8:00 提醒学委收作业；到点不自动发群，只出草稿等人点发送。</li><li>依据：个人 Agent 八连发都在卷"主动"，我们只卷"主动到边界为止"。</li></ul>
+<ul><li>交付：<code>scheduler.py</code>（只做"到点提醒/到点收数"，不代替人签字）；接 cron；<code>heir-mcp</code> 增读"CLI 外壳注册表"（只登记命令与参数白名单，不执行外壳生成）。</li><li>验收：每周一 8:00 提醒学委收作业；到点不自动发群，只出草稿等人点发送。</li><li>依据：个人 Agent 八连发都在卷"主动"，我们只卷"主动到边界为止"。</li></ul>
 <h3 id="v1-0-五关齐-m1-m5">v1.0 · 五关齐（M1–M5）</h3>
 <p>M1 协议可装 · M2 判据可拦 · M3 任期可换 · M4 记忆可查 · M5 跨届可演。五关各有一条命令、一份记录，缺一不算到。</p>
 <h2 id="明确不做">明确不做</h2>
@@ -186,7 +186,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <div class="tw"><table><thead><tr><th scope="col">卡点</th><th scope="col">影响</th><th scope="col">绕过</th></tr></thead><tbody><tr><td>模型密钥仍是占位</td><td>草稿的"写正文"只能走模板</td><td>先用模板跑通全链，密钥到位只换这一段</td></tr><tr><td>四个草案岗缺事实</td><td>班长/纪律/生活/团支书红线不全</td><td>保持 draft，判据只认已写部分，宁缺不编</td></tr><tr><td>未定运行时壳</td><td>外装演练只能逐家试</td><td>先 Claude Code + Codex 两家，WorkBuddy/DSH 后补</td></tr></tbody></table></div>
 <div class="pager"><a href="roadmap.html">← 落地路线图</a><a href="market-options.html">情报：市面方案怎么选 →</a></div>
 <footer>
-  最近更新：<time datetime="2026-12-02">2026-12-02</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
+  最近更新：<time datetime="2026-12-03">2026-12-03</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
 </footer>
 </main>
 </div>
