@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工程蓝图 · 继承者 HeirAgent</title>
+<meta name="description" content="六层怎么搭：接入/理解/状态/产出/传承/保障，判据归脚本、状态全文本、继承落四个载体。">
+<link rel="canonical" href="https://medianigray.github.io/heir-agent-site/blueprint-eng.html">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="share-300.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="继承者 HeirAgent">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="工程蓝图 · 继承者 HeirAgent">
+<meta property="og:description" content="六层怎么搭：接入/理解/状态/产出/传承/保障，判据归脚本、状态全文本、继承落四个载体。">
+<meta property="og:url" content="https://medianigray.github.io/heir-agent-site/blueprint-eng.html">
+<meta property="og:image" content="https://medianigray.github.io/heir-agent-site/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
+  --line:#e3e6e9; --accent:#0f766e; --accent-soft:#e6f2f0;
+  --code-bg:#f4f6f7; --warn:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14171a; --bg-soft:#1b1f23; --ink:#e7eaec; --ink-2:#9aa4ad;
+         --line:#2a3036; --accent:#5eead4; --accent-soft:#12302c; --code-bg:#1e2429; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;
+  padding:8px 16px;border-radius:0 0 6px 0;z-index:20;font-size:14px}
+.skip:focus{left:0;top:0;text-decoration:none}
+.layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
+aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+  padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
+.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
+.find{margin:14px 0 2px}
+.find input{width:100%;padding:6px 9px;font:inherit;font-size:13px;color:var(--ink);
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:6px}
+.group{margin:18px 0 4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+nav a:hover{background:var(--bg-soft);text-decoration:none}
+nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+nav a[hidden]{display:none}
+.navd summary{display:none}
+@media (max-width:820px){
+  .navd{margin-top:8px}
+  .navd summary{display:flex;align-items:center;justify-content:space-between;
+    padding:9px 12px;font-size:14px;color:var(--ink);cursor:pointer;
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;list-style:none}
+  .navd summary::-webkit-details-marker{display:none}
+  .navd summary em{font-style:normal;color:var(--ink-2);font-size:12px}
+  .navd[open] summary{margin-bottom:6px}
+}
+main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:20px 0 5px}
+h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:20px}
+li{margin:2px 0}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
+  background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
+blockquote p{margin:4px 0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+  padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0;font-size:13px;line-height:1.7}
+.tw{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft);font-weight:600;font-size:13px}
+td:first-child{min-width:92px}
+.toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
+  padding:10px 14px;margin:14px 0 6px;font-size:13px}
+.toc summary{cursor:pointer;color:var(--ink-2);font-size:12px;letter-spacing:.06em;list-style:none;
+  display:flex;justify-content:space-between}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary em{font-style:normal}
+.toc a{display:inline-block;margin:3px 12px 0 0}
+.navg{margin:6px 0 0;border-radius:6px}
+.navg summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;
+  padding:5px 9px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);
+  border-radius:6px}
+.navg summary::-webkit-details-marker{display:none}
+.navg summary em{font-style:normal;letter-spacing:0;font-size:11px;opacity:.7}
+.navg summary:hover{background:var(--bg-soft)}
+.navg summary.cur{color:var(--accent);font-weight:600}
+.gblock{padding-left:2px}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:4px 0 24px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
+.card b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em}
+.card span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.card em{display:block;margin-top:2px;font-size:12px;color:var(--ink-2);font-style:normal}
+.lead{font-size:14px;color:var(--ink-2);margin:0 0 18px}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;
+  padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink-2);font-size:12px;line-height:1.7}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;
+  padding:10px 14px;margin:18px 0;font-size:14px;background:var(--bg-soft)}
+@media (max-width:820px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;border-right:0;
+    border-bottom:1px solid var(--line);padding:14px 12px}
+  nav{display:block}
+  nav a{display:inline-block;padding:4px 9px;font-size:13px;margin:0 2px 2px 0}
+  .group{margin:10px 0 2px;font-size:10px}
+  .find{margin:10px 0 0}
+  main{padding:20px 14px 48px}
+  h1{font-size:23px}
+  .hero{grid-template-columns:1fr 1fr;gap:8px}
+  .card{padding:11px 12px}
+  .card span{font-size:15px}
+  td:first-child{min-width:0}
+  table{min-width:0;font-size:13px}
+  th,td{padding:6px 8px}
+}
+@media print{
+  aside,.pager,.skip,.find,.toc{display:none!important}
+  .layout{display:block}
+  main{padding:0}
+  body{font-size:11pt;line-height:1.6}
+  h2{break-after:avoid}
+  a{color:#000;text-decoration:none}
+  pre{white-space:pre-wrap;border:1px solid #999}
+  table{font-size:9.5pt}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="layout">
+<aside>
+  <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
+  <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
+<details class="navd" id="navd" open><summary>站点目录<em>47 页</em></summary>
+<nav aria-label="站点导航">
+<div class="gblock"><div class="group">总览</div><a href="changelog.html">变更记录</a></div>
+<details class="navg" open><summary class="cur">起步<em>6</em></summary><div class="gblock"><a href="index.html">概览</a><a href="generic.html">通用性说明</a><a href="blueprint-eng.html" class="on" aria-current="page">工程蓝图</a><a href="positioning.html">在智能体谱系里的位置</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div></details>
+<details class="navg"><summary class="">运行<em>7</em></summary><div class="gblock"><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a><a href="exec-run.html">执行器</a><a href="report.html">补全与汇报</a><a href="doctor.html">换机体检</a></div></details>
+<details class="navg"><summary class="">传承<em>12</em></summary><div class="gblock"><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="drill-complex.html">复合请求验收题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="receipt-samples.html">回执样例库</a><a href="handover-pack.html">交接包</a><a href="handover-drill.html">换届演练</a><a href="frame-upgrade.html">框架升级</a><a href="drill-l5.html">L5 提炼演练题</a></div></details>
+<details class="navg"><summary class="">岗位<em>9</em></summary><div class="gblock"><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="roles-to-build.html">待建岗位清单</a><a href="pack-spec.html">岗位包规范</a><a href="org-adapter.html">组织适配</a><a href="org-example.html">复刻实录</a><a href="clone-org.html">复制到你的组织</a><a href="pending-facts.html">岗位事实待确认</a><a href="skills.html">技能库</a></div></details>
+<details class="navg"><summary class="">演进<em>6</em></summary><div class="gblock"><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html">自我进化 L5</a><a href="gaps.html">岗位缺口与修订</a><a href="upgrade-queue.html">升级清单</a><a href="lessons.html">坑库与事实补录</a></div></details>
+<details class="navg"><summary class="">部署<em>6</em></summary><div class="gblock"><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a><a href="cloud-verify.html">云端验证</a><a href="cloud-run.html">云开发实测</a><a href="cloud-health.html">云端体检</a></div></details>
+</nav></details>
+  <div class="group" id="q-empty" hidden>没有匹配的页面</div>
+</aside>
+<main id="main">
+<h1 id="工程蓝图-一个继承型-agent-怎么搭">工程蓝图：一个继承型 Agent 怎么搭</h1>
+<details class="toc" open><summary>本页目录<em>10 节</em></summary><a href="#一-它的边界">一、它的边界</a><a href="#二-六层结构">二、六层结构</a><a href="#三-一条请求怎么走完">三、一条请求怎么走完</a><a href="#四-三个工程取舍">四、三个工程取舍</a><a href="#五-继承落在四个具体载体">五、继承落在四个具体载体</a><a href="#六-班级是第一个开口">六、班级是第一个开口</a><a href="#七-两种运行形态">七、两种运行形态</a><a href="#八-还没建的-别当成已有">八、还没建的（别当成已有）</a><a href="#九-演化的顺序">九、演化的顺序</a><a href="#十-边界-判断-不是事实">十、边界（判断，不是事实）</a></details>
+<blockquote><p>它是一个 Agent，不是一套文档模板。它的特色只有一个：<strong>继承</strong>。<br>普通 Agent 假定"用户不变、上下文在"；继承型 Agent 假定"人一定会换，上下文一定会断"，所以它把状态、判据、规矩都做成可以交给下一任的东西。<br>班级不是它的定义，是它<strong>第一个选定的开口</strong>——第一个真在用的组织。</p></blockquote>
+<h2 id="一-它的边界">一、它的边界</h2>
+<div class="tw"><table><thead><tr><th scope="col">是</th><th scope="col">不是</th></tr></thead><tbody><tr><td>一个按判据干活的岗位 Agent</td><td>通用聊天助手</td></tr><tr><td>会记账、会出稿、会写回执的执行体</td><td>只答不做的问答机器人</td></tr><tr><td>能把整套东西交接出去的系统</td><td>绑定某个人或某台机器的工具</td></tr><tr><td>单岗起步、可扩到多岗</td><td>一开始就多智能体编队</td></tr></tbody></table></div>
+<h2 id="二-六层结构">二、六层结构</h2>
+<pre><code>① 接入    CLI: heir-exec.py │ 云端 gateway:3000（OpenClaw，可选）│ 多 Agent bindings（未起服）
+② 理解    意图 8 类 │ 岗位打分（短语 + 二元组）│ 红线触发说法 │ 复合请求拆解
+③ 状态    org.yaml 编制 │ roles/*.yaml 职责/红线/签字位 │ memory/ │ lessons.yaml │ 台账
+④ 产出    8 类模板 → 占位渲染 → 〔待补〕标注 → 补全引导 → 落盘 + 记账
+⑤ 传承    交接包八件 │ 换届演练 │ 新人上手演练 │ 一命令四关
+⑥ 保障    离线自检 37 项 │ 环境体检 │ 逐条可反向验证的断言 │ 经验回流提案</code></pre>
+<div class="tw"><table><thead><tr><th scope="col">层</th><th scope="col">实现</th><th scope="col">接口 / 契约</th><th scope="col">现状</th></tr></thead><tbody><tr><td>接入</td><td><code>deploy/scripts/heir-exec.py</code>、<code>deploy/cloud/</code>、<code>deploy/multi-agent/agents.json5</code></td><td>一句请求进，一份产出 + 一条回执出</td><td>CLI 稳定；云端网关未长跑</td></tr><tr><td>理解</td><td><code>heir-exec.py</code> 的 <code>INTENTS</code>、<code>dryrun.py</code> 的 <code>decide()</code> / <code>has_red_line()</code></td><td>输入文本 → 意图 / 岗位 / 级别 / 是否越线</td><td>三套场景 26/12/10 全对</td></tr><tr><td>状态</td><td><code>workspace/org.yaml</code>、<code>roles/</code>、<code>memory/</code>、<code>lessons.yaml</code>、<code>产出/_台账.md</code></td><td>纯文本，可 diff、可审计、可整目录移交</td><td>21 条坑全部落到断言</td></tr><tr><td>产出</td><td><code>deploy/templates/*.md</code>（8 个）、<code>fill-draft.py</code></td><td>模板只放正文，称呼走 <code>{{工作群}}</code> 等占位</td><td>8 类产出，跨编制验证</td></tr><tr><td>传承</td><td><code>handover-pack.py</code>、<code>handover-drill.py</code>、<code>onboard-drill.py</code>、<code>verify-org.py</code></td><td>包能出、题能跑、新人能走到第一份产出</td><td>两套编制实跑留痕</td></tr><tr><td>保障</td><td><code>selftest.sh</code>、<code>doctor.py</code>、17 个 <code>check-*.py/sh</code></td><td>每条规则都能反向验证：去掉它，自检要红</td><td>37 项，0 失败 2 警告</td></tr></tbody></table></div>
+<h2 id="三-一条请求怎么走完">三、一条请求怎么走完</h2>
+<pre><code>"明早 8 点截止，还有 5 人没交作业"
+  → 意图匹配  urge（催交）
+  → 岗位打分  学委 top1（短语命中权重高于二元组）
+  → 红线判定  不触发（触发说法先比，再比字面重合）
+  → 分级       L1：出稿可以，对外发送需本人确认
+  → 模板渲染  urge.md + labels（工作群=班级群、上级=辅导员）
+  → 缺的标注  课程 / 截止 / 未交名单 → 〔待补〕并给出处
+  → 落盘      产出/学习委员/…-urge-….md ＋ 台账记一行
+  → 回执      做了 / 待补 / 没做（没做要写为什么、审批人是谁）</code></pre>
+<p>这条链跑不通时，四关里总有一关会红：<code>check-exec.py</code> 管产出，<code>check-routing.py</code> 管判据表，<code>dryrun.py</code> 管归属，<code>check-org.py</code> 管编制。</p>
+<details class="toc"><summary>其余 7 节<em>四、三个工程取舍 / 五、继承落在四个具体载体 / 六、班级是第一个开口 …</em></summary><h2 id="四-三个工程取舍">四、三个工程取舍</h2>
+<ol><li><strong>判据不交给模型</strong>。归属、红线、分级由脚本算；模型最多补两件事——意图兜底、措辞润色。理由很硬：这几项要能被断言、能复现，换个温度就换结论的东西不能当规矩。</li><li><strong>零依赖，纯标准库</strong>。不上 LangChain / 向量库。代价是没有语义检索；收益是断网可跑、任何机器 <code>python3</code> 就动、37 项回归几十秒出结果。</li><li><strong>状态全是文本</strong>。能力、红线、场景、台账都是 md/yaml/json。换一届＝复制目录改内容，不做数据库迁移。</li></ol>
+<h2 id="五-继承落在四个具体载体">五、继承落在四个具体载体</h2>
+<p>这是它区别于普通 Agent 的全部：</p>
+<div class="tw"><table><thead><tr><th scope="col">载体</th><th scope="col">继承什么</th><th scope="col">文件</th></tr></thead><tbody><tr><td>能力包</td><td>这个岗干什么、绝不干什么、谁签字</td><td><code>roles/*-role.yaml</code></td></tr><tr><td>判据表</td><td>一件事怎么判归谁、判不出问谁</td><td><code>ROUTING.md</code></td></tr><tr><td>台账与产出</td><td>做过什么、哪些数字对不上</td><td><code>产出/</code>、<code>_台账.md</code></td></tr><tr><td>交接件</td><td>怎么教给下一任、怎么验他接住了</td><td><code>交接包/</code>、<code>交接手册</code>、演练记录</td></tr></tbody></table></div>
+<p>四件缺一件，换届就退回"口口相传"。</p>
+<h2 id="六-班级是第一个开口">六、班级是第一个开口</h2>
+<p>选它不是因为它是主题，是因为它条件最全：编制清楚（6 岗）、红线明确（成绩与隐私、不经手钱）、有真实交接点（每学年换人）、有可交付物（通知、台账、清单）。</p>
+<p>开口可换，机制不变：</p>
+<ul><li><strong>换编制</strong>：<code>clone-org.py --type class|department|club|team|post</code></li><li><strong>换到任意职务</strong>：<code>bootstrap.py</code>，说清组织名/职务/职责/红线/签字就起骨架，并自动出 5 道自检题</li><li><strong>换称呼</strong>：模板不写组织名，<code>{{工作群}}</code> <code>{{内部群}}</code> <code>{{上级}}</code> <code>{{成员}}</code> 由场景 <code>labels</code> 决定</li><li><strong>不指定就不猜</strong>：执行器与演练器在没有场景文件时停下并列可选，不默认套班级</li></ul>
+<p>三套编制已经在跑：班级 6 岗 26/26、部门 3 岗 12/12、单岗 1 人 10/10；交接机制对单岗同样成立。</p>
+<h2 id="七-两种运行形态">七、两种运行形态</h2>
+<div class="tw"><table><thead><tr><th scope="col"></th><th scope="col">A · 单 Agent 多岗</th><th scope="col">B · 多 Agent</th></tr></thead><tbody><tr><td>形态</td><td>一个执行器按判据切岗位口径</td><td>heir 总管 + study / promo 专家，各自 workspace</td></tr><tr><td>依赖</td><td>无</td><td>容器 + 多套账号绑定</td></tr><tr><td>风险</td><td>口径串味</td><td>记忆分叉</td></tr><tr><td>现状</td><td>在用</td><td><code>agents.json5</code> 已静态校验，未起服</td></tr></tbody></table></div>
+<p>上的条件写死了：单岗真跑满 4 周、出现两次并行冲突、口径串味出过一次可复盘的小事故。三条不齐就不上，因为 B 的成本里有一项 A 能提前付掉：分工边界与冲突判定。</p>
+<h2 id="八-还没建的-别当成已有">八、还没建的（别当成已有）</h2>
+<ul><li><strong>语义检索</strong>：找资料靠文件名与关键词，没有 embedding；</li><li><strong>长期记忆索引</strong>：<code>memory/</code> 是流水文件，未按岗位/主题/时间建索引；</li><li><strong>操作界面</strong>：站点是文档站，不是工作台；</li><li><strong>模型闭环</strong>：网关能起，未接真模型跑满一周。</li></ul>
+<h2 id="九-演化的顺序">九、演化的顺序</h2>
+<div class="tw"><table><thead><tr><th scope="col">序</th><th scope="col">事</th><th scope="col">为什么这个位置</th></tr></thead><tbody><tr><td>1</td><td>模型接一条最小闭环（只做意图兜底 + 措辞）</td><td>唯一还没打通的一层，判据仍归脚本，风险可控</td></tr><tr><td>2</td><td>记忆建索引（岗位/主题/时间）</td><td>篇数一多就找不到，越晚做越贵</td></tr><tr><td>3</td><td>台账 → 一页状态（做了多少、待补多少、卡在哪）</td><td>替代翻目录，交接时先看这一页</td></tr><tr><td>4</td><td>B 形态</td><td>等条件，不提前</td></tr></tbody></table></div>
+<h2 id="十-边界-判断-不是事实">十、边界（判断，不是事实）</h2>
+<p>通用性成立的范围是<strong>组织内职务</strong>：编制无关、称呼无关、默认无关都已验证。<strong>行业无关不成立</strong>——医院、银行那类要行业知识图谱的活，现在只能靠场景文件与红线手工补。说它是"通用智能体"，这个标签目前只配得上前半句。</p></details>
+<div class="pager"><a href="generic.html">← 通用性说明</a><a href="positioning.html">在智能体谱系里的位置 →</a></div>
+<footer>
+  最近更新：<time datetime="2026-12-02">2026-12-02</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
+</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  // 手机上目录默认收起，桌面端 summary 不显示（媒体查询控制显隐）
+  var d = document.getElementById('navd');
+  if (d && window.matchMedia('(max-width:820px)').matches) d.removeAttribute('open');
+  var q = document.getElementById('q');
+  if (!q) return;
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.gblock'));
+  q.addEventListener('input', function(){
+    var v = q.value.trim().toLowerCase(), shownTotal = 0;
+    if (v && d) d.setAttribute('open', '');
+    blocks.forEach(function(b){
+      var shown = 0;
+      if (v && b.parentElement && b.parentElement.tagName === 'DETAILS') b.parentElement.setAttribute('open','');
+      Array.prototype.slice.call(b.querySelectorAll('a')).forEach(function(a){
+        var hit = !v || a.textContent.toLowerCase().indexOf(v) > -1;
+        a.hidden = !hit;
+        if (hit) { shown++; shownTotal++; }
+      });
+      b.hidden = shown === 0;
+    });
+    var tip = document.getElementById('q-empty');
+    if (tip) tip.hidden = shownTotal > 0;
+  });
+
+  // 长文页把后半段折起来了：从目录或搜索结果直接跳到某节时，先把那层折起来的内容展开，
+  // 否则点了像没反应——折叠不能让人以为内容没了。
+  function openForHash(){
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    var d = t.closest('details');
+    while (d){ d.setAttribute('open',''); d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({block:'start'});
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
+})();
+</script>
+
+</body>
+</html>
