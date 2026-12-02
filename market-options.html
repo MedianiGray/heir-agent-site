@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>情报：市面方案怎么选 · 继承者 HeirAgent</title>
+<meta name="description" content="纠正一处：原文"LangGraph 公认最强大"是评价，不是事实。它是图编排路线的代表，不是唯一答案；"产品化首选"也不成立——选型看约束，不看口碑。">
+<link rel="canonical" href="https://medianigray.github.io/heir-agent-site/market-options.html">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="share-300.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="继承者 HeirAgent">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="情报：市面方案怎么选 · 继承者 HeirAgent">
+<meta property="og:description" content="纠正一处：原文"LangGraph 公认最强大"是评价，不是事实。它是图编排路线的代表，不是唯一答案；"产品化首选"也不成立——选型看约束，不看口碑。">
+<meta property="og:url" content="https://medianigray.github.io/heir-agent-site/market-options.html">
+<meta property="og:image" content="https://medianigray.github.io/heir-agent-site/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
+  --line:#e3e6e9; --accent:#0f766e; --accent-soft:#e6f2f0;
+  --code-bg:#f4f6f7; --warn:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14171a; --bg-soft:#1b1f23; --ink:#e7eaec; --ink-2:#9aa4ad;
+         --line:#2a3036; --accent:#5eead4; --accent-soft:#12302c; --code-bg:#1e2429; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;
+  padding:8px 16px;border-radius:0 0 6px 0;z-index:20;font-size:14px}
+.skip:focus{left:0;top:0;text-decoration:none}
+.layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
+aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+  padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
+.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
+.find{margin:14px 0 2px}
+.find input{width:100%;padding:6px 9px;font:inherit;font-size:13px;color:var(--ink);
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:6px}
+.group{margin:18px 0 4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+nav a:hover{background:var(--bg-soft);text-decoration:none}
+nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+nav a[hidden]{display:none}
+.navd summary{display:none}
+@media (max-width:820px){
+  .navd{margin-top:8px}
+  .navd summary{display:flex;align-items:center;justify-content:space-between;
+    padding:9px 12px;font-size:14px;color:var(--ink);cursor:pointer;
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;list-style:none}
+  .navd summary::-webkit-details-marker{display:none}
+  .navd summary em{font-style:normal;color:var(--ink-2);font-size:12px}
+  .navd[open] summary{margin-bottom:6px}
+}
+main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:20px 0 5px}
+h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:20px}
+li{margin:2px 0}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
+  background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
+blockquote p{margin:4px 0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+  padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0;font-size:13px;line-height:1.7}
+.tw{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft);font-weight:600;font-size:13px}
+td:first-child{min-width:92px}
+.toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
+  padding:10px 14px;margin:14px 0 6px;font-size:13px}
+.toc summary{cursor:pointer;color:var(--ink-2);font-size:12px;letter-spacing:.06em;list-style:none;
+  display:flex;justify-content:space-between}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary em{font-style:normal}
+.toc a{display:inline-block;margin:3px 12px 0 0}
+.navg{margin:6px 0 0;border-radius:6px}
+.navg summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;
+  padding:5px 9px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);
+  border-radius:6px}
+.navg summary::-webkit-details-marker{display:none}
+.navg summary em{font-style:normal;letter-spacing:0;font-size:11px;opacity:.7}
+.navg summary:hover{background:var(--bg-soft)}
+.navg summary.cur{color:var(--accent);font-weight:600}
+.gblock{padding-left:2px}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:4px 0 24px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
+.card b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em}
+.card span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.card em{display:block;margin-top:2px;font-size:12px;color:var(--ink-2);font-style:normal}
+.lead{font-size:14px;color:var(--ink-2);margin:0 0 18px}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;
+  padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink-2);font-size:12px;line-height:1.7}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;
+  padding:10px 14px;margin:18px 0;font-size:14px;background:var(--bg-soft)}
+@media (max-width:820px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;border-right:0;
+    border-bottom:1px solid var(--line);padding:14px 12px}
+  nav{display:block}
+  nav a{display:inline-block;padding:4px 9px;font-size:13px;margin:0 2px 2px 0}
+  .group{margin:10px 0 2px;font-size:10px}
+  .find{margin:10px 0 0}
+  main{padding:20px 14px 48px}
+  h1{font-size:23px}
+  .hero{grid-template-columns:1fr 1fr;gap:8px}
+  .card{padding:11px 12px}
+  .card span{font-size:15px}
+  td:first-child{min-width:0}
+  table{min-width:0;font-size:13px}
+  th,td{padding:6px 8px}
+}
+@media print{
+  aside,.pager,.skip,.find,.toc{display:none!important}
+  .layout{display:block}
+  main{padding:0}
+  body{font-size:11pt;line-height:1.6}
+  h2{break-after:avoid}
+  a{color:#000;text-decoration:none}
+  pre{white-space:pre-wrap;border:1px solid #999}
+  table{font-size:9.5pt}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="layout">
+<aside>
+  <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
+  <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
+<details class="navd" id="navd" open><summary>站点目录<em>52 页</em></summary>
+<nav aria-label="站点导航">
+<div class="gblock"><div class="group">用起来</div><a href="agent.html">工作台（演示）</a></div>
+<details class="navg" open><summary class="cur">总览<em>2</em></summary><div class="gblock"><a href="market-options.html" class="on" aria-current="page">情报：市面方案怎么选</a><a href="changelog.html">变更记录</a></div></details>
+<details class="navg"><summary class="">起步<em>9</em></summary><div class="gblock"><a href="index.html">概览</a><a href="generic.html">通用性说明</a><a href="blueprint-eng.html">工程蓝图</a><a href="heir-os.html">继承者 OS 蓝图</a><a href="openings.html">产品挂载与开口排期</a><a href="positioning.html">在智能体谱系里的位置</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a><a href="roadmap-v1.html">路线图 v1.0（通壳到五关）</a></div></details>
+<details class="navg"><summary class="">运行<em>7</em></summary><div class="gblock"><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a><a href="exec-run.html">执行器</a><a href="report.html">补全与汇报</a><a href="doctor.html">换机体检</a></div></details>
+<details class="navg"><summary class="">传承<em>12</em></summary><div class="gblock"><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="drill-complex.html">复合请求验收题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="receipt-samples.html">回执样例库</a><a href="handover-pack.html">交接包</a><a href="handover-drill.html">换届演练</a><a href="frame-upgrade.html">框架升级</a><a href="drill-l5.html">L5 提炼演练题</a></div></details>
+<details class="navg"><summary class="">岗位<em>9</em></summary><div class="gblock"><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="roles-to-build.html">待建岗位清单</a><a href="pack-spec.html">岗位包规范</a><a href="org-adapter.html">组织适配</a><a href="org-example.html">复刻实录</a><a href="clone-org.html">复制到你的组织</a><a href="pending-facts.html">岗位事实待确认</a><a href="skills.html">技能库</a></div></details>
+<details class="navg"><summary class="">演进<em>6</em></summary><div class="gblock"><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html">自我进化 L5</a><a href="gaps.html">岗位缺口与修订</a><a href="upgrade-queue.html">升级清单</a><a href="lessons.html">坑库与事实补录</a></div></details>
+<details class="navg"><summary class="">部署<em>6</em></summary><div class="gblock"><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a><a href="cloud-verify.html">云端验证</a><a href="cloud-run.html">云开发实测</a><a href="cloud-health.html">云端体检</a></div></details>
+</nav></details>
+  <div class="group" id="q-empty" hidden>没有匹配的页面</div>
+</aside>
+<main id="main">
+<h1 id="情报学习-市面方案怎么选-2026-12-02-核对版">情报学习：市面方案怎么选（2026-12-02 核对版）</h1>
+<details class="toc" open><summary>本页目录<em>4 节</em></summary><a href="#一-开发向-造-agent-的工具">一、开发向：造 Agent 的工具</a><a href="#二-应用向-直接干活的桌面-agent">二、应用向：直接干活的桌面 Agent</a><a href="#三-真正要学的四件事">三、真正要学的四件事</a><a href="#四-保留的一个有用框架">四、保留的一个有用框架</a></details>
+<blockquote><p>来源：一份外部梳理（开发向 LangGraph / Dify / CrewAI / Coze；应用向 WorkBuddy / ToDesk AI / Kimi Work / AiPy）。<br>本文不照单全收：每条按 <strong>【事实】可核 / 【推论】我的判断 / 【评价】价值判断</strong> 三档分开，未核的写明。</p></blockquote>
+<h2 id="一-开发向-造-agent-的工具">一、开发向：造 Agent 的工具</h2>
+<div class="tw"><table><thead><tr><th scope="col">方案</th><th scope="col">定位（事实）</th><th scope="col">核对状态</th><th scope="col">对我们的关系</th></tr></thead><tbody><tr><td>LangGraph</td><td>图结构编排框架，状态、条件分支、循环显式建模</td><td>事实成立，版本细节未核</td><td>不选它做底座：我们走 MCP + 技能目录，不绑框架</td></tr><tr><td>Dify</td><td>低代码平台，拖拽编排、知识库、工作流</td><td>事实成立</td><td>同上；它是"平台"，我们是"包"，不在一个层</td></tr><tr><td>CrewAI</td><td>以角色/团队为单位的多智能体编排</td><td>事实成立</td><td>它的"角色"概念可借，但<strong>我们的角色带任期与签字位</strong>，它没有</td></tr><tr><td>Coze 扣子</td><td>零代码 Bot 平台，插件生态</td><td>事实成立</td><td>不进我们的技术链；它的插件是平台内格式，MCP 才是跨平台格式</td></tr></tbody></table></div>
+<p>纠正一处：原文"LangGraph 公认最强大"是<strong>评价</strong>，不是事实。它是图编排路线的代表，不是唯一答案；"产品化首选"也不成立——选型看约束，不看口碑。</p>
+<h2 id="二-应用向-直接干活的桌面-agent">二、应用向：直接干活的桌面 Agent</h2>
+<div class="tw"><table><thead><tr><th scope="col">方案</th><th scope="col">已核事实</th><th scope="col">出处</th></tr></thead><tbody><tr><td>WorkBuddy（腾讯）</td><td>基于 WorkBuddy Harness 内核；5.6.0 多根工作区、PostToolUse Hook、技能批量管理；办公 Agent 月活第二</td><td>腾讯云文档、QuestMobile</td></tr><tr><td>ToDesk AI（ToClaw）</td><td>模拟真人操作电脑的 GUI 执行 Agent，对标 OpenClaw；<strong>智能审计：每步关键操作自动截图留底、风险动作自动定级</strong>；支持定时任务、跨设备调度</td><td>ToDesk 官网与帮助中心</td></tr><tr><td>Kimi Work</td><td>本地桌面 Agent，以 Kimi Code 为内核、K3 模型；<strong>Agent Swarm 最多 300 个子智能体并行</strong>，支持技能安装与定时任务；长任务可达数十小时</td><td>Kimi 官方文档</td></tr><tr><td>AiPy（爱派）</td><td>知道创宇开源（<code>knownsec/aipyapp</code>，<code>pip install aipyapp</code>）；<strong>Python-Use 范式</strong>：模型写 Python 并在本地执行；可完全本地部署</td><td>官网、GitHub、腾讯云开发者社区</td></tr></tbody></table></div>
+<h2 id="三-真正要学的四件事">三、真正要学的四件事</h2>
+<ol><li><strong>ToDesk 的智能审计，补我们台账缺的一层。</strong>【事实+推论】</li></ol>
+<p>我们的台账只记文字与哈希；ToDesk 每步截图留底、风险动作自动定级。→ 后续动作类工具（L1 起）要支持"操作证据"：截图或录屏文件的哈希一并入账。写进 v0.80 记忆层，不另起版本。</p>
+<ol><li><strong>300 子智能体的并发，我们不跟。</strong>【事实+评价】</li></ol>
+<p>Kimi Work 的卖点是大规模并行拆分；我们的规则相反：<strong>同岗单实例，并发只发生在跨岗</strong>。岗位工作的风险是"两个自己同时表态"，不是算力不够。</p>
+<ol><li><strong>Python-Use 就是 Code Mode 的本土实现，要看安全厂商怎么做沙箱。</strong>【事实+推论】</li></ol>
+<p>AiPy 由安全厂商知道创宇维护，模型生成代码本地执行。它的沙箱与权限边界值得对照我们 v0.78 的钩子设计；同时再次印证：模型写代码能绕过工具接口，shell 沙箱兜底不能省。</p>
+<ol><li><strong>框架与平台都在"造 Agent"，我们只做"装得进任何 Agent 的包"。</strong>【推论】</li></ol>
+<p>LangGraph、Dify、CrewAI、Coze 解决的是"怎么造"；我们解决"造出来之后，换人怎么接"。只要开口包坚持技能目录规范，这些生态换壳时都能读，不被任何一家绑死。</p>
+<h2 id="四-保留的一个有用框架">四、保留的一个有用框架</h2>
+<p>原文的二分法成立，收进来：<strong>执行型</strong>（ToDesk AI、WorkBuddy、AiPy）解决"动手"，<strong>对话型</strong>解决"问答"。继承者属于执行型，但执行边界由岗位包与 admission gate 决定，不由模型决定。</p>
+<div class="pager"><a href="roadmap-v1.html">← 路线图 v1.0（通壳到五关）</a><a href="routing.html">多岗位路由 →</a></div>
+<footer>
+  最近更新：<time datetime="2026-12-02">2026-12-02</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
+</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  // 手机上目录默认收起，桌面端 summary 不显示（媒体查询控制显隐）
+  var d = document.getElementById('navd');
+  if (d && window.matchMedia('(max-width:820px)').matches) d.removeAttribute('open');
+  var q = document.getElementById('q');
+  if (!q) return;
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.gblock'));
+  q.addEventListener('input', function(){
+    var v = q.value.trim().toLowerCase(), shownTotal = 0;
+    if (v && d) d.setAttribute('open', '');
+    blocks.forEach(function(b){
+      var shown = 0;
+      if (v && b.parentElement && b.parentElement.tagName === 'DETAILS') b.parentElement.setAttribute('open','');
+      Array.prototype.slice.call(b.querySelectorAll('a')).forEach(function(a){
+        var hit = !v || a.textContent.toLowerCase().indexOf(v) > -1;
+        a.hidden = !hit;
+        if (hit) { shown++; shownTotal++; }
+      });
+      b.hidden = shown === 0;
+    });
+    var tip = document.getElementById('q-empty');
+    if (tip) tip.hidden = shownTotal > 0;
+  });
+
+  // 长文页把后半段折起来了：从目录或搜索结果直接跳到某节时，先把那层折起来的内容展开，
+  // 否则点了像没反应——折叠不能让人以为内容没了。
+  function openForHash(){
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    var d = t.closest('details');
+    while (d){ d.setAttribute('open',''); d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({block:'start'});
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
+})();
+</script>
+
+</body>
+</html>
