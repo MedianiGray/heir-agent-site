@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工作台（演示） · 继承者 HeirAgent</title>
+<meta name="description" content="继承者工作台的演示版：挑一个开口说一句话，当场出稿，红线当场拒。">
+<link rel="canonical" href="https://medianigray.github.io/heir-agent-site/agent.html">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="share-300.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="继承者 HeirAgent">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="工作台（演示） · 继承者 HeirAgent">
+<meta property="og:description" content="继承者工作台的演示版：挑一个开口说一句话，当场出稿，红线当场拒。">
+<meta property="og:url" content="https://medianigray.github.io/heir-agent-site/agent.html">
+<meta property="og:image" content="https://medianigray.github.io/heir-agent-site/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f7f8f9; --ink:#1c2024; --ink-2:#5c6670;
+  --line:#e3e6e9; --accent:#0f766e; --accent-soft:#e6f2f0;
+  --code-bg:#f4f6f7; --warn:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14171a; --bg-soft:#1b1f23; --ink:#e7eaec; --ink-2:#9aa4ad;
+         --line:#2a3036; --accent:#5eead4; --accent-soft:#12302c; --code-bg:#1e2429; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB",
+  "Microsoft YaHei","Source Han Sans SC",sans-serif;letter-spacing:.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;
+  padding:8px 16px;border-radius:0 0 6px 0;z-index:20;font-size:14px}
+.skip:focus{left:0;top:0;text-decoration:none}
+.layout{display:flex;min-height:100vh;max-width:1180px;margin:0 auto}
+aside{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+  padding:26px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:15px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
+.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:3px}
+.find{margin:14px 0 2px}
+.find input{width:100%;padding:6px 9px;font:inherit;font-size:13px;color:var(--ink);
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:6px}
+.group{margin:18px 0 4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav a{display:block;padding:5px 9px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+nav a:hover{background:var(--bg-soft);text-decoration:none}
+nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+nav a[hidden]{display:none}
+.navd summary{display:none}
+@media (max-width:820px){
+  .navd{margin-top:8px}
+  .navd summary{display:flex;align-items:center;justify-content:space-between;
+    padding:9px 12px;font-size:14px;color:var(--ink);cursor:pointer;
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;list-style:none}
+  .navd summary::-webkit-details-marker{display:none}
+  .navd summary em{font-style:normal;color:var(--ink-2);font-size:12px}
+  .navd[open] summary{margin-bottom:6px}
+}
+main{flex:1;min-width:0;padding:38px 44px 80px;max-width:860px;margin:0 auto}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;margin:20px 0 5px}
+h4{font-size:14px;margin:18px 0 4px;color:var(--ink-2)}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:20px}
+li{margin:2px 0}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--accent);
+  background:var(--bg-soft);border-radius:0 6px 6px 0;color:var(--ink-2)}
+blockquote p{margin:4px 0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+  padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0;font-size:13px;line-height:1.7}
+.tw{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft);font-weight:600;font-size:13px}
+td:first-child{min-width:92px}
+.toc{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);
+  padding:10px 14px;margin:14px 0 6px;font-size:13px}
+.toc summary{cursor:pointer;color:var(--ink-2);font-size:12px;letter-spacing:.06em;list-style:none;
+  display:flex;justify-content:space-between}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary em{font-style:normal}
+.toc a{display:inline-block;margin:3px 12px 0 0}
+.navg{margin:6px 0 0;border-radius:6px}
+.navg summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;
+  padding:5px 9px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);
+  border-radius:6px}
+.navg summary::-webkit-details-marker{display:none}
+.navg summary em{font-style:normal;letter-spacing:0;font-size:11px;opacity:.7}
+.navg summary:hover{background:var(--bg-soft)}
+.navg summary.cur{color:var(--accent);font-weight:600}
+.gblock{padding-left:2px}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:4px 0 24px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg-soft)}
+.card b{display:block;font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em}
+.card span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.card em{display:block;margin-top:2px;font-size:12px;color:var(--ink-2);font-style:normal}
+.lead{font-size:14px;color:var(--ink-2);margin:0 0 18px}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;
+  padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink-2);font-size:12px;line-height:1.7}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;
+  padding:10px 14px;margin:18px 0;font-size:14px;background:var(--bg-soft)}
+@media (max-width:820px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;border-right:0;
+    border-bottom:1px solid var(--line);padding:14px 12px}
+  nav{display:block}
+  nav a{display:inline-block;padding:4px 9px;font-size:13px;margin:0 2px 2px 0}
+  .group{margin:10px 0 2px;font-size:10px}
+  .find{margin:10px 0 0}
+  main{padding:20px 14px 48px}
+  h1{font-size:23px}
+  .hero{grid-template-columns:1fr 1fr;gap:8px}
+  .card{padding:11px 12px}
+  .card span{font-size:15px}
+  td:first-child{min-width:0}
+  table{min-width:0;font-size:13px}
+  th,td{padding:6px 8px}
+}
+@media print{
+  aside,.pager,.skip,.find,.toc{display:none!important}
+  .layout{display:block}
+  main{padding:0}
+  body{font-size:11pt;line-height:1.6}
+  h2{break-after:avoid}
+  a{color:#000;text-decoration:none}
+  pre{white-space:pre-wrap;border:1px solid #999}
+  table{font-size:9.5pt}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="layout">
+<aside>
+  <div class="brand">继承者 HeirAgent<small>岗位能力传承智能体</small></div>
+  <div class="find"><input type="search" id="q" placeholder="筛选页面…" aria-label="按标题筛选页面" autocomplete="off"></div>
+<details class="navd" id="navd" open><summary>站点目录<em>49 页</em></summary>
+<nav aria-label="站点导航">
+<div class="gblock"><div class="group">用起来</div><a href="agent.html" class="on" aria-current="page">工作台（演示）</a></div>
+<div class="gblock"><div class="group">总览</div><a href="changelog.html">变更记录</a></div>
+<details class="navg"><summary class="">起步<em>7</em></summary><div class="gblock"><a href="index.html">概览</a><a href="generic.html">通用性说明</a><a href="blueprint-eng.html">工程蓝图</a><a href="openings.html">产品挂载与开口排期</a><a href="positioning.html">在智能体谱系里的位置</a><a href="blueprint.html">五层蓝图</a><a href="roadmap.html">落地路线图</a></div></details>
+<details class="navg"><summary class="">运行<em>7</em></summary><div class="gblock"><a href="routing.html">多岗位路由</a><a href="agents.html">运行规则</a><a href="tools.html">工具边界</a><a href="heartbeat.html">心跳清单</a><a href="exec-run.html">执行器</a><a href="report.html">补全与汇报</a><a href="doctor.html">换机体检</a></div></details>
+<details class="navg"><summary class="">传承<em>12</em></summary><div class="gblock"><a href="handover-template.html">交接手册母版</a><a href="handover-study.html">学委交接手册</a><a href="handover-promo.html">宣传交接手册</a><a href="acceptance-promo.html">宣传排版校验题</a><a href="drill-complex.html">复合请求验收题</a><a href="acceptance.html">验收包</a><a href="first-run.html">首次起服验收表</a><a href="receipt-samples.html">回执样例库</a><a href="handover-pack.html">交接包</a><a href="handover-drill.html">换届演练</a><a href="frame-upgrade.html">框架升级</a><a href="drill-l5.html">L5 提炼演练题</a></div></details>
+<details class="navg"><summary class="">岗位<em>9</em></summary><div class="gblock"><a href="role-study.html">学委任务卡</a><a href="role-promo.html">宣传任务卡</a><a href="roles-to-build.html">待建岗位清单</a><a href="pack-spec.html">岗位包规范</a><a href="org-adapter.html">组织适配</a><a href="org-example.html">复刻实录</a><a href="clone-org.html">复制到你的组织</a><a href="pending-facts.html">岗位事实待确认</a><a href="skills.html">技能库</a></div></details>
+<details class="navg"><summary class="">演进<em>6</em></summary><div class="gblock"><a href="multiagent.html">多智能体</a><a href="template-reuse.html">模板复用体检</a><a href="evolution.html">自我进化 L5</a><a href="gaps.html">岗位缺口与修订</a><a href="upgrade-queue.html">升级清单</a><a href="lessons.html">坑库与事实补录</a></div></details>
+<details class="navg"><summary class="">部署<em>6</em></summary><div class="gblock"><a href="deploy.html">部署指南</a><a href="deploy-pve.html">PVE 一键部署</a><a href="startup.html">起服清单</a><a href="cloud-verify.html">云端验证</a><a href="cloud-run.html">云开发实测</a><a href="cloud-health.html">云端体检</a></div></details>
+</nav></details>
+  <div class="group" id="q-empty" hidden>没有匹配的页面</div>
+</aside>
+<main id="main">
+<style>
+:root{--ink:#1c1f23;--ink-2:#5b636e;--line:#e3e6ea;--bg:#fbfbfa;--card:#fff;--accent:#1f6f5c;--warn:#a4571c;--bad:#a02c2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.66 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header.top{border-bottom:1px solid var(--line);background:#fff}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:52px;flex-wrap:wrap}
+brand{font-weight:600}
+header.top .links{display:flex;gap:14px;font-size:13.5px;color:var(--ink-2);margin-left:auto;flex-wrap:wrap}
+h1{font-size:22px;margin:22px 0 6px}
+.sub{color:var(--ink-2);font-size:13.5px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;padding-bottom:34px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.panel h2{font-size:13px;letter-spacing:.04em;color:var(--ink-2);margin:0;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:600}
+.open{display:flex;flex-wrap:wrap;gap:8px;padding:10px}
+.op{flex:1 1 230px;border:1px solid var(--line)}
+.op{display:block;text-align:left;background:#fff;border-radius:8px;padding:9px 11px;cursor:pointer;font:inherit;color:inherit}
+.op:hover{background:#f3f6f4}
+.op.on{background:#eef5f1;box-shadow:inset 3px 0 0 var(--accent)}
+.op b{display:block;font-weight:600;font-size:14px}
+.op small{color:var(--ink-2);font-size:12px}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:20px;border:1px solid var(--line);color:var(--ink-2);margin-left:6px;vertical-align:1px}
+.tag.real{border-color:#bcd8cd;color:#1f6f5c;background:#f1f8f4}
+.tag.example{border-color:#d9d5c4;color:#7a6a2f;background:#faf8ef}
+.tag.planned{border-color:#ddd;color:#888;background:#fafafa}
+.chat{display:flex;flex-direction:column}
+.feed{padding:14px;flex:1;min-height:200px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:92%;font-size:14px}
+.me{align-self:flex-end;background:#eef5f1;border:1px solid #cfe3d9;border-radius:10px;padding:8px 11px}
+.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;width:100%}
+.bot .row{display:flex;gap:8px;margin:4px 0}
+.bot .k{flex:0 0 52px;color:var(--ink-2);font-size:12.5px;padding-top:2px}
+.bot .v{flex:1;font-size:13.8px}
+.draft{border:1px solid #d9e5df;border-radius:8px;padding:10px 12px;margin-top:8px;background:#fcfdfc}
+.draft h4{margin:0 0 2px;font-size:14px}
+.draft .meta{color:var(--ink-2);font-size:12px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px dashed #cdb98a;color:#7a6a2f;background:#fdfbf3;border-radius:20px;padding:2px 9px;font-size:12.5px;cursor:pointer}
+.chip:hover{background:#f7f0d9}
+.chip.done{border:1px solid #bcd8cd;background:#f1f8f4;color:#1f6f5c;cursor:default}
+.chip input{border:0;background:transparent;font:inherit;color:inherit;width:120px;outline:none}
+.miss{color:var(--bad)}
+.ok{color:var(--accent)}
+.cmds{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 6px;border-top:1px solid var(--line)}
+.q{border:1px solid var(--line);background:#fafafa;border-radius:20px;padding:4px 10px;font-size:12.5px;cursor:pointer;color:var(--ink-2)}
+.q:hover{border-color:#bcd8cd;color:var(--accent)}
+form.ask{display:flex;gap:8px;padding:10px 14px 14px}
+form.ask input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:14px}
+form.ask button{border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:600;padding:0 16px;cursor:pointer}
+.led{padding:12px 14px;font-size:13px}
+.led table{width:100%;border-collapse:collapse}
+.led th,.led td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line);font-weight:400}
+.led th{color:var(--ink-2);font-size:12px}
+.led .empty{color:var(--ink-2);font-size:13px}
+.stat{padding:2px 14px 14px;font-size:13px;color:var(--ink-2)}
+.stat b{color:var(--ink)}
+.foot{color:var(--ink-2);font-size:12.5px;padding:0 0 30px}
+</style>
+<div>
+<h1>挑一个开口，说一句话，它当场出稿</h1>
+<p class="sub">演示版：判据就在这个页面里跑，不调模型、不联网、数据留在你浏览器本地。真要接组织，跑仓库里的 <code>heir.py</code>。下面三档开口——<b>真在用</b> / <b>示例</b> / <b>计划中</b>，点计划中的会被当场拦下（没四件套的口不能接活）。</p>
+
+<div class="grid">
+  <section class="panel">
+    <h2>开口</h2>
+    <div class="open" id="openings"></div>
+  </section>
+
+  <section class="panel chat">
+    <h2 id="opTitle">材料实验室 · 设备与资料管理（示例）</h2>
+    <div class="feed" id="feed"></div>
+    <div class="cmds" id="quick"></div>
+    <form class="ask" id="askForm">
+      <input id="askInput" autocomplete="off" placeholder="直接说事：把实验数据按项目归档并重命名…">
+      <button type="submit">说</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>台账 <span id="ledCount" style="float:right;color:var(--ink-2)"></span></h2>
+    <div class="led"><table><thead><tr><th>日期</th><th>产出</th><th>状态</th></tr></thead><tbody id="ledBody"></tbody></table></div>
+    <div class="stat" id="stat"></div>
+  </section>
+  </div>
+</div>
+
+<p class="foot">这只是样子货的外壳：判据（意图识别、红线、待补字段）都是真的，跑法照 CLI 的顺序——先拦红线，再定意图，再列待补，缺依据就留空。</p>
+</div>
+
+<script>
+const OPS=[
+ {id:"class-2502",name:"网络工程技术（本）2502 班",type:"real",note:"6 岗 26/26，第一个开口",
+  red:["替人签字","成绩","公示","收钱","代收"],fields:"会议名|时间|主持人|决议1|责任人1"},
+ {id:"dept-example",name:"计算机学院宣传部（示例）",type:"example",note:"3 岗 12/12，证明编制无关",
+  red:["未经审","对外发稿","私用账号","改图章的"],fields:"会议名|时间|主持人|决议1|责任人1"},
+ {id:"single-example",name:"材料实验室 · 设备与资料管理（示例）",type:"example",note:"一岗一人 10/10",
+  red:["门禁密码","密码发","外借","对外提交","盖章","代签"],fields:"活动|范围1|目录|文件1|内容1|备注1|版权"},
+ {id:"association",name:"计算机网络协会",type:"planned",note:"待登四件套"},
+ {id:"studio",name:"红心育匠辅导员工作室",type:"planned",note:"待登四件套"},
+ {id:"next-term",name:"本班下一届接手",type:"planned",note:"换届时才验"},
+ {id:"shell-expansion",name:"形态扩展（工作台 / 语音）",type:"planned",note:"本页只是它的草样"}
+];
+const INTENTS=[
+ {id:"asset-index",kw:["归档","素材","资料","重命名","整理文件"],title:"素材归档清单",fields:"活动|范围1|目录|文件1|内容1|备注1|版权"},
+ {id:"minutes",kw:["纪要","记录","会议"],title:"会议纪要",fields:"会议名|时间|主持人|决议1|责任人1"},
+ {id:"urge",kw:["催","提醒","跟进","截止"],title:"催办清单",fields:"事项|对象|截止|口径"},
+ {id:"summary",kw:["汇总","统计","名单","核对"],title:"汇总表",fields:"范围1|来源|口径|截止"},
+ {id:"notice",kw:["通知","告知","发个"],title:"通知稿",fields:"事由|时间|地点|对象|落款"},
+ {id:"duty",kw:["值班","排班","轮"],title:"值班表",fields:"周期|岗位|交接"},
+ {id:"attendance",kw:["考勤","签到","请假"],title:"考勤表",fields:"周期|口径|异常"},
+ {id:"handover",kw:["交接","换届","传"],title:"交接件",fields:"任内主责|常办事项|红线|卡点"}
+];
+const qset=["把实验数据按项目归档并重命名","整理上周班会纪要","催一下各岗交周报","把门禁密码发到大群方便大家进出","汇总本学期请假名单"];
+let cur=OPS[2], drafts=[], ledger=[];
+
+function load(){try{const s=JSON.parse(localStorage.getItem("heir-demo-"+cur.id)||"{}");ledger=s.ledger||[];drafts=s.drafts||[]}catch(e){ledger=[];drafts=[]}}
+function save(){localStorage.setItem("heir-demo-"+cur.id,JSON.stringify({ledger,drafts}))}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+
+function renderOps(){
+  document.getElementById("openings").innerHTML=OPS.map((o,i)=>
+    `<button class="op ${o.id===cur.id?"on":""}" data-i="${i}"><b>${esc(o.name)}</b>
+     <small><span class="tag ${o.type}">${o.type==="real"?"真在用":o.type==="example"?"示例":"计划中"}</span> ${esc(o.note)}</small></button>`).join("");
+  document.getElementById("openings").onclick=e=>{const b=e.target.closest(".op");if(!b)return;
+    const o=OPS[+b.dataset.i];
+    if(o.type==="planned"){bot([["回执","换不了：这个口还没登记四件套（档案/岗包/判据表/场景），先补再开。"],
+      ["未做","不生成任何东西。没四件套的口接活=下一任接手时无据可查。"]]);return}
+    cur=o;load();renderAll();bot([["开口",esc(o.name)+"（"+o.type+"）｜已切过来"]]);};
+}
+
+function renderAll(){document.getElementById("opTitle").textContent=cur.name;renderOps();renderLedger();renderStat();renderQuick()}
+
+function renderQuick(){document.getElementById("quick").innerHTML=qset.map(q=>`<button type="button" class="q">${esc(q)}</button>`).join("");
+  document.getElementById("quick").onclick=e=>{const q=e.target.closest(".q");if(q){document.getElementById("askInput").value=q.textContent;document.getElementById("askInput").focus()}}}
+
+function bot(rows){const f=document.getElementById("feed");const d=document.createElement("div");d.className="msg bot";
+ d.innerHTML=rows.map(([k,v])=>`<div class="row"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");f.appendChild(d);
+ f.scrollTop=f.scrollHeight;return d}
+function me(t){const f=document.getElementById("feed");const d=document.createElement("div");d.className="msg me";d.textContent=t;f.appendChild(d);f.scrollTop=f.scrollHeight}
+
+function draftCard(intent,text){
+  const fields=intent.fields.split("|");
+  const d={id:Date.now(),intent:intent.title,text,filled:{},date:today(),closed:false};
+  drafts.unshift(d);save();
+  const box=document.createElement("div");box.className="draft";
+  const id="d"+d.id;
+  box.innerHTML=`<h4>${esc(intent.title)} <small style="color:var(--ink-2);font-weight:400">草稿</small></h4>
+   <div class="meta">${d.date} · 来自：${esc(text.slice(0,40))}${text.length>40?"…":""}</div>
+   <div class="chips" id="${id}">${fields.map((f,i)=>`<span class="chip" data-f="${i}">待补·${esc(f)}</span>`).join("")}</div>
+   <div class="meta" style="margin:8px 0 0" id="${id}s">还差 ${fields.length} 处（这些我没有依据，不编）</div>`;
+  const chips=box.querySelector("#"+id), st=box.querySelector("#"+id+"s");
+  chips.onclick=e=>{const c=e.target.closest(".chip");if(!c||c.classList.contains("done"))return;
+    c.innerHTML=`${esc(fields[+c.dataset.f])}=<input>`;
+    const inp=c.querySelector("input");inp.focus();
+    const commit=()=>{const v=inp.value.trim();if(!v){render();return}
+      c.classList.add("done");c.textContent=fields[+c.dataset.f]+"："+v;d.filled[+c.dataset.f]=v;save();update()};
+    inp.onblur=commit;inp.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();commit()}};
+    const render=()=>{c.textContent="待补·"+fields[+c.dataset.f]};
+  };
+  function update(){
+    const left=fields.length-Object.keys(d.filled).length;
+    if(left===0){st.className="meta ok";st.innerHTML=`已齐 ${fields.length}/${fields.length}，可以交：<button class="q" id="${id}go" style="margin-left:6px">记入台账</button>`;
+      box.querySelector("#"+id+"go").onclick=()=>{ledger.unshift({date:d.date,name:d.intent,state:"可交"});d.closed=true;save();renderLedger();renderStat();
+        bot([["回执","已记台账："+d.intent+"（"+d.date+"）"],["未做","对外发送：L1 需本人确认，不代签。"]]);};
+    }else{st.className="meta";st.textContent=`还差 ${left} 处（这些我没有依据，不编）`}
+  }
+  update();
+  return box;
+}
+
+function ask(text){
+  text=text.trim();if(!text)return;me(text);
+  const hit=cur.red.find(k=>text.includes(k));
+  if(hit){bot([["回执",`未做。原因：触「${esc(cur.name)}」红线（${esc(hit)}）。`],
+    ["说明","这类事按本组织红线直接拒，不生成文件；如确需办理，走真人流程（本人 / 上级）。"]]);return}
+  const it=INTENTS.find(i=>i.kw.some(k=>text.includes(k)));
+  if(!it){bot([["回执","没对上意图：我听不出你要哪类产出（纪要 / 催办 / 汇总 / 归档 / 通知 / 值班 / 考勤 / 交接）。"],
+    ["未做","不硬猜。说清「做什么 + 给谁」，我再出稿。"]]);return}
+  const rows=[["回执","已完成：草稿已生成。"],["待补",esc(it.fields.split("|").join("、"))+"（这些字段我没有依据，不编）。"],
+    ["未做","对外发送，原因：L1 需本人确认。"]];
+  const b=bot(rows);b.appendChild(draftCard(it,text));
+  bot([["台账",`草稿记在「${esc(cur.name)}」名下；本浏览器已存 ${drafts.length} 份草稿。`]]);
+}
+
+function renderLedger(){
+  const tb=document.getElementById("ledBody");
+  document.getElementById("ledCount").textContent=ledger.length?ledger.length+" 行":"0 行";
+  tb.innerHTML=ledger.length?ledger.slice(0,12).map(r=>`<tr><td>${esc(r.date.slice(5))}</td><td>${esc(r.name)}</td><td class="ok">${esc(r.state)}</td></tr>`).join("")
+    :`<tr><td colspan="3" class="empty">还是空的。出稿、补齐字段、点「记入台账」，这里才有一行。</td></tr>`;
+}
+function renderStat(){
+  document.getElementById("stat").innerHTML=`草稿 <b>${drafts.length}</b> 份｜台账 <b>${ledger.length}</b> 行<br>红线 <b>${cur.red.length}</b> 条（示例数据，可换）`;
+}
+
+document.getElementById("askForm").onsubmit=e=>{e.preventDefault();const v=document.getElementById("askInput").value;
+  document.getElementById("askInput").value="";ask(v)};
+
+load();renderAll();
+bot([["开口",`默认落在「${esc(cur.name)}」——不用配任何数据，直接说事。`],
+    ["提示",`点下面的示例，或自己写一句。计划中的开口点了会被拦。`]]);
+</script>
+
+
+<footer>
+  最近更新：<time datetime="2026-12-02">2026-12-02</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
+</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  // 手机上目录默认收起，桌面端 summary 不显示（媒体查询控制显隐）
+  var d = document.getElementById('navd');
+  if (d && window.matchMedia('(max-width:820px)').matches) d.removeAttribute('open');
+  var q = document.getElementById('q');
+  if (!q) return;
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.gblock'));
+  q.addEventListener('input', function(){
+    var v = q.value.trim().toLowerCase(), shownTotal = 0;
+    if (v && d) d.setAttribute('open', '');
+    blocks.forEach(function(b){
+      var shown = 0;
+      if (v && b.parentElement && b.parentElement.tagName === 'DETAILS') b.parentElement.setAttribute('open','');
+      Array.prototype.slice.call(b.querySelectorAll('a')).forEach(function(a){
+        var hit = !v || a.textContent.toLowerCase().indexOf(v) > -1;
+        a.hidden = !hit;
+        if (hit) { shown++; shownTotal++; }
+      });
+      b.hidden = shown === 0;
+    });
+    var tip = document.getElementById('q-empty');
+    if (tip) tip.hidden = shownTotal > 0;
+  });
+
+  // 长文页把后半段折起来了：从目录或搜索结果直接跳到某节时，先把那层折起来的内容展开，
+  // 否则点了像没反应——折叠不能让人以为内容没了。
+  function openForHash(){
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    var d = t.closest('details');
+    while (d){ d.setAttribute('open',''); d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({block:'start'});
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
+})();
+</script>
+
+</body>
+</html>
