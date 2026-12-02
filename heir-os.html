@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>继承者 OS 蓝图 · 继承者 HeirAgent</title>
-<meta name="description" content="1. 可复现：判据与红线是可断言文本，换模型、换温度不漂移。回归 40 项就是这条的护栏。">
+<meta name="description" content="1. 可复现：判据与红线是可断言文本，换模型、换温度不漂移。回归 41 项就是这条的护栏。">
 <link rel="canonical" href="https://medianigray.github.io/heir-agent-site/heir-os.html">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="继承者 HeirAgent">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="继承者 OS 蓝图 · 继承者 HeirAgent">
-<meta property="og:description" content="1. 可复现：判据与红线是可断言文本，换模型、换温度不漂移。回归 40 项就是这条的护栏。">
+<meta property="og:description" content="1. 可复现：判据与红线是可断言文本，换模型、换温度不漂移。回归 41 项就是这条的护栏。">
 <meta property="og:url" content="https://medianigray.github.io/heir-agent-site/heir-os.html">
 <meta property="og:image" content="https://medianigray.github.io/heir-agent-site/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -166,7 +166,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <h2 id="一-八件套-继承向改造">一、八件套 × 继承向改造</h2>
 <div class="tw"><table><thead><tr><th scope="col">子系统</th><th scope="col">通用版必须有</th><th scope="col">继承向改造（我们的差异点）</th><th scope="col">现状</th></tr></thead><tbody><tr><td>接口层</td><td>CLI、Web、SDK、编辑器/手机多端、语音</td><td>第一屏不是聊天框，是<strong>开口 + 当前任期</strong>：本岗职责、红线、待补、交接倒计时。换人只换口径，界面读的是另一个人</td><td>网页工作台 + CLI 已有；多端、语音缺</td></tr><tr><td>Agent 循环</td><td>调模型→跑工具→观察→再决定；停止条件、重试、并发</td><td>循环里嵌<strong>任期状态机</strong>：定位岗 → 查先例 → 出稿 → 自检（待补/红线/签字）→ 记账 →（交接期）出交接件。停止条件不是"答完"，是<strong>落账或挂起</strong></td><td>无循环，关键词判意图</td></tr><tr><td>模型集成</td><td>多模型路由、流式、缓存、token 预算、降级</td><td>模型只干三件事：<strong>抽取、解释、归类提议</strong>。判据以工具形式暴露（<code>judge()</code>），模型不得直写事实；每条结论带出处，没出处标"未证"</td><td>零调用，<code>API_KEY</code> 仍占位</td></tr><tr><td>记忆与上下文</td><td>会话日志、压缩、缓存、检索、跨会话记忆</td><td>三层记忆：<strong>任期记忆</strong>（台账/产出）、<strong>岗位记忆</strong>（包/判据/坑库）、<strong>组织记忆</strong>（先例/决议）。压缩只压会话，<strong>绝不压判据</strong>；交接=任期记忆归档 + 岗位记忆增补；上下文按岗裁剪</td><td>文件齐全，靠人选</td></tr><tr><td>工具与动作</td><td>读写、shell、搜索、MCP、并行、可逆性分级</td><td>工具分三类：查询（只读，自由）/ 产出（写草稿，可回滚）/ 动作（对外发送、盖章、付款，<strong>L1 起必须人签</strong>）。每个动作记"经办人 + 任期"，不留匿名操作</td><td>47 py / 16 sh，固定命令</td></tr><tr><td>安全与权限</td><td>deny-first、审批模式、沙箱、hook 拦截</td><td>权限按<strong>岗位 + 任期</strong>授予：岗在权在，<strong>离任即失效</strong>；代签拦截；越岗转派需上级；红线从岗位包读，不写死</td><td>L0–L3 + 红线断言已有；任期绑定缺</td></tr><tr><td>扩展机制</td><td>MCP / 插件 / 技能 / hooks</td><td>扩展单位是<strong>开口包</strong>：一个组织 = 一个插件包（档案+岗包+判据表+场景）。新组织接入=装包，不改内核；包升级必须过"换人演练"才许发布</td><td>开口登记 + 模板已有；插件体系缺</td></tr><tr><td>编排</td><td>子代理、并行、任务分解</td><td>子代理 = <strong>岗位实例</strong>；主控 = 当前负责人；跨岗必须显式转派并留痕；<strong>同一岗不许并行两个实例</strong>（防两个人各签一半）</td><td>每岗一包静态，无运行时转派</td></tr></tbody></table></div>
 <h2 id="二-四项非功能-缺一项-前面全白搭">二、四项非功能（缺一项，前面全白搭）</h2>
-<ol><li><strong>可复现</strong>：判据与红线是可断言文本，换模型、换温度不漂移。回归 40 项就是这条的护栏。</li><li><strong>可审计</strong>：双账——业务账（台账/补全记录）+ 运行账（模型看到什么、调了什么、被什么拦住）。只有业务账，接手的人查不清"这数字谁填的"。</li><li><strong>可迁移</strong>：纯文本 + 零依赖能跑；换机器、断网、换一届，复制目录即可。</li><li><strong>成本</strong>：按岗设 token 预算，超预算先降级（只读工具 + 规则判据），不许为了"聪明"烧掉交接预算。</li></ol>
+<ol><li><strong>可复现</strong>：判据与红线是可断言文本，换模型、换温度不漂移。回归 41 项就是这条的护栏。</li><li><strong>可审计</strong>：双账——业务账（台账/补全记录）+ 运行账（模型看到什么、调了什么、被什么拦住）。只有业务账，接手的人查不清"这数字谁填的"。</li><li><strong>可迁移</strong>：纯文本 + 零依赖能跑；换机器、断网、换一届，复制目录即可。</li><li><strong>成本</strong>：按岗设 token 预算，超预算先降级（只读工具 + 规则判据），不许为了"聪明"烧掉交接预算。</li></ol>
 <h2 id="三-里程碑与验收-按关卡-不按日历">三、里程碑与验收（按关卡，不按日历）</h2>
 <div class="tw"><table><thead><tr><th scope="col">关</th><th scope="col">做什么</th><th scope="col">验收（可核）</th></tr></thead><tbody><tr><td>M1 接壳</td><td>以 DeepSeek Harness（MIT、可换模型、可离线）为运行时，把现有脚本注册成工具，跑通"读材料 → 岗位包草稿"</td><td>草稿每句带出处；无出处标"未证"；红线一条不许模型改写</td></tr><tr><td>M2 嵌状态机</td><td>循环里加任期状态机与出稿自检</td><td>出稿必落账或挂起；红线和签字位拦截率 100%（既有语料回归）</td></tr><tr><td>M3 任期权限</td><td>权限绑定岗位与任期，离任即失效</td><td>离任后同一账号签发被拒；代签必被拦</td></tr><tr><td>M4 编排</td><td>岗位实例并行 + 跨岗转派留痕</td><td>三岗并行不串职；一次跨届交接演练通过（新人零原任在场）</td></tr><tr><td>M5 通用对齐</td><td>多端、语音、插件市场、轨迹回放</td><td>与四家通用功能逐项对齐，且每项都能回答"换人还成立吗"</td></tr></tbody></table></div>
 <details class="toc"><summary>其余 4 节<em>四、三条风险，先写死应对 / 五、不做的事 / 六、2026-12-02 情报校准：五家最新动向，改我们五处 …</em></summary><h2 id="四-三条风险-先写死应对">四、三条风险，先写死应对</h2>
