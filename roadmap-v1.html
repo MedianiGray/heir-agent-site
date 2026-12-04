@@ -178,14 +178,18 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:v
 <ul><li>交付：<code>deploy/scripts/install-skill.py</code>（把 <code>skills/&lt;开口&gt;/&lt;岗位&gt;</code> 复制到目标壳的技能目录，<code>--target claude|codex|workbuddy|dsh</code>）；<code>docs/外装指南.md</code>。</li><li>验收：同一份包在两家壳里读到的红线条数与触发词完全一致；不一致即失败。</li><li>依据：Codex 支持仓库级 <code>.codex/skills</code>；Agent Skills 目录规范。</li></ul>
 <h3 id="v0-82-技能准入-外部技能默认待审-cli-外壳白名单-已交付-2026-12-03">v0.82 · 技能准入：外部技能默认待审 + CLI 外壳白名单（已交付 2026-12-03）</h3>
 <ul><li>交付：<code>deploy/skill-pool.json</code>（只登记外部技能，进来 pending）、<code>deploy/cli-shells.json</code>（4 条 approved + 危险字符表）、<code>deploy/scripts/skill_pool.py</code>（检索/审批/取用/CLI 判定四件事共用一份判据）；<code>heir-mcp</code> 7 → 10 工具（<code>heir_skill_search</code> / <code>heir_skill_audit</code> / <code>heir_cli_shells</code>）；第 42 项回归。</li><li>验收：<code>check-skill-pool.py</code> 六类断言全过——内部包全 approved、外部默认 pending、未审取不到正文、无签字人不受理、签字记账后才放行、CLI 未登记命令/参数/危险字符三类全 deny。</li><li>口径：外部技能只进"待审池"，<strong>人签才入包</strong>；CLI 白名单<strong>只回答能不能规划调用，不执行</strong>。</li><li>依据：CLI-Anything 把桌面软件包成命令行的思路（借壳，不自建 GUI 自动化）；Agent Skills 生态扩张后"技能本身也是供应链"。</li></ul>
-<h3 id="v0-83-主动面-到点自己开口-可选-最后做">v0.83 · 主动面：到点自己开口（可选，最后做）</h3>
+<h3 id="v0-83-本地模型只做措辞-已交付-2026-12-04">v0.83 · 本地模型只做措辞（已交付 2026-12-04）</h3>
+<ul><li>交付：<code>deploy/model.json</code>（端点登记，只写怎么连）、<code>llm_local.py</code>（标准库客户端：模型名现查、文件锁排队、SSE 拼装、不可用即降级）、<code>polish.py</code>（模型改写 + 校验器两道，数字/待补/承诺词/签字位任一不过就退原文）；第 43 项回归。</li><li>验收：<code>check-llm.py</code> 18 个断言全过——含"两路并发时端点侧最大并发为 1""连不上必须降级""编造数字必须被拦""调用账不存正文"。</li><li>实测结论（本机）：端点会换模型（3B 起不来就回滚 1.5B），所以模型名只能现查；并发会被服务端断连，所以只能排队；这条路的产出是"措辞"，不是"判断"。</li><li>依据：本地 3B/1.5B 的算术不可靠，但把句子说顺够用；把判据交给它才是错的。</li></ul>
+<h3 id="v0-84-任期状态机-离任即失效-下一块">v0.84 · 任期状态机：离任即失效（下一块）</h3>
+<ul><li>交付：<code>workspace/term.yaml</code>（人、岗、起止、交接人）；<code>heir_judge</code> 增 <code>term</code> 维度；离任后工具调用返回 <code>expired</code>；<code>check-term.py</code> 造三任同一岗，第二任离任当天再调必须被拒。</li><li>验收：三任演练里，离任那天的调用被拒、交接包自动带上一任台账摘要。</li><li>依据："岗位换人后仍成立"这句要落地，先得让权限跟着任期走。</li></ul>
+<h3 id="v0-85-主动面-到点自己开口-可选-最后做">v0.85 · 主动面：到点自己开口（可选，最后做）</h3>
 <ul><li>交付：<code>scheduler.py</code>（只做"到点提醒/到点收数"，不代替人签字）；接 cron；<code>heir-mcp</code> 读调度表（只登记到点事项与接收人，不代替人发送）。</li><li>验收：每周一 8:00 提醒学委收作业；到点不自动发群，只出草稿等人点发送。</li><li>依据：个人 Agent 八连发都在卷"主动"，我们只卷"主动到边界为止"。</li></ul>
 <h3 id="v1-0-五关齐-m1-m5">v1.0 · 五关齐（M1–M5）</h3>
 <p>M1 协议可装 · M2 判据可拦 · M3 任期可换 · M4 记忆可查 · M5 跨届可演。五关各有一条命令、一份记录，缺一不算到。</p>
 <h2 id="明确不做">明确不做</h2>
 <ul><li>不自建第四个 harness、不做云端电脑、不做 7×24 常驻（那是 QBot/TRAE 宝的战场）。</li><li>不做模型训练与微调；模型只做抽取与措辞，judge 永远在工具里。</li><li>不做"主动替人发消息"；发出前必须有人点。</li></ul>
-<h2 id="卡点-不解决就跳过的部分">卡点（不解决就跳过的部分）</h2>
-<div class="tw"><table><thead><tr><th scope="col">卡点</th><th scope="col">影响</th><th scope="col">绕过</th></tr></thead><tbody><tr><td>模型密钥仍是占位</td><td>草稿的"写正文"只能走模板</td><td>先用模板跑通全链，密钥到位只换这一段</td></tr><tr><td>四个草案岗缺事实</td><td>班长/纪律/生活/团支书红线不全</td><td>保持 draft，判据只认已写部分，宁缺不编</td></tr><tr><td>未定运行时壳</td><td>外装演练只能逐家试</td><td>先 Claude Code + Codex 两家，WorkBuddy/DSH 后补</td></tr></tbody></table></div>
+<details class="toc"><summary>其余 1 节<em>卡点（不解决就跳过的部分）</em></summary><h2 id="卡点-不解决就跳过的部分">卡点（不解决就跳过的部分）</h2>
+<div class="tw"><table><thead><tr><th scope="col">卡点</th><th scope="col">影响</th><th scope="col">绕过</th></tr></thead><tbody><tr><td>模型密钥仍是占位</td><td>草稿的"写正文"只能走模板</td><td>先用模板跑通全链，密钥到位只换这一段</td></tr><tr><td>四个草案岗缺事实</td><td>班长/纪律/生活/团支书红线不全</td><td>保持 draft，判据只认已写部分，宁缺不编</td></tr><tr><td>未定运行时壳</td><td>外装演练只能逐家试</td><td>先 Claude Code + Codex 两家，WorkBuddy/DSH 后补</td></tr></tbody></table></div></details>
 <div class="pager"><a href="roadmap.html">← 落地路线图</a><a href="market-options.html">情报：市面方案怎么选 →</a></div>
 <footer>
   最近更新：<time datetime="2026-12-03">2026-12-03</time> · 由仓库 Markdown 生成；线上只收可公开文档，个人档案与验收答案不在站内。
